@@ -23,14 +23,11 @@ data class Recipe(
     val ingredients: List<Ingredient> =
         listOf(Units.Metric, Units.Imperial, Units.Parts).firstNotNullOfOrNull { written[it] }.orEmpty().map(Ingredient::parse)
 
-    // As written if we have it in these units, and otherwise converted. Parts are a ratio, so
-    // they're the same for any number of drinks.
-    fun lines(units: Units, drinks: Int): List<Pair<Ingredient, String>> {
-        val own = written[units]
-        if (own != null && (drinks == 1 || units == Units.Parts)) return own.map { Ingredient.parse(it) to it }
-        val from = own?.map(Ingredient::parse) ?: ingredients
-        val partMl = partSize(from)
-        return from.map { it to it.show(units, partMl, drinks) }
+    // As written if we have it in these units, and otherwise converted.
+    fun lines(units: Units): List<Pair<Ingredient, String>> {
+        written[units]?.let { own -> return own.map { Ingredient.parse(it) to it } }
+        val partMl = partSize(ingredients)
+        return ingredients.map { it to it.show(units, partMl) }
     }
 
     companion object {

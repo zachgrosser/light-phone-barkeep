@@ -74,17 +74,17 @@ class RecipesTest {
 
     // Units
 
-    private fun shown(units: Units, drinks: Int, vararg lines: String): List<String> {
+    private fun shown(units: Units, vararg lines: String): List<String> {
         val parsed = lines.map(Ingredient::parse)
-        return parsed.map { it.show(units, partSize(parsed), drinks) }
+        return parsed.map { it.show(units, partSize(parsed)) }
     }
 
     @Test
     fun convertsUnits() {
         val daiquiri = arrayOf("2 oz white rum", "1 oz lime juice", "3/4 oz simple syrup")
-        assertEquals(listOf("60 ml white rum", "30 ml lime juice", "22.5 ml simple syrup"), shown(Units.Metric, 1, *daiquiri))
-        assertEquals(listOf("2 oz white rum", "1 oz lime juice", "¾ oz simple syrup"), shown(Units.Imperial, 1, *daiquiri))
-        assertEquals(listOf("2 parts white rum", "1 part lime juice", "¾ part simple syrup"), shown(Units.Parts, 1, *daiquiri))
+        assertEquals(listOf("60 ml white rum", "30 ml lime juice", "22.5 ml simple syrup"), shown(Units.Metric, *daiquiri))
+        assertEquals(listOf("2 oz white rum", "1 oz lime juice", "¾ oz simple syrup"), shown(Units.Imperial, *daiquiri))
+        assertEquals(listOf("2 parts white rum", "1 part lime juice", "¾ part simple syrup"), shown(Units.Parts, *daiquiri))
     }
 
     @Test
@@ -93,11 +93,10 @@ class RecipesTest {
             "Daiquiri", Category.Rum,
             mapOf(Units.Parts to listOf("8 parts white rum", "3 parts lime juice"), Units.Metric to listOf("60 ml white rum", "22 ml lime juice")),
         )
-        fun lines(units: Units, drinks: Int) = recipe.lines(units, drinks).map { it.second }
-        assertEquals(listOf("60 ml white rum", "22 ml lime juice"), lines(Units.Metric, 1))
-        assertEquals(listOf("120 ml white rum", "44 ml lime juice"), lines(Units.Metric, 2))
-        assertEquals(listOf("8 parts white rum", "3 parts lime juice"), lines(Units.Parts, 4))
-        assertEquals(listOf("2 oz white rum", "¾ oz lime juice"), lines(Units.Imperial, 1))
+        fun lines(units: Units) = recipe.lines(units).map { it.second }
+        assertEquals(listOf("60 ml white rum", "22 ml lime juice"), lines(Units.Metric))
+        assertEquals(listOf("8 parts white rum", "3 parts lime juice"), lines(Units.Parts))
+        assertEquals(listOf("2 oz white rum", "¾ oz lime juice"), lines(Units.Imperial))
     }
 
     // The three lists have to be the same drink.
@@ -111,16 +110,16 @@ class RecipesTest {
 
     @Test
     fun partsUseTheSimplestRatio() {
-        assertEquals(listOf("1 part gin", "1 part Campari"), shown(Units.Parts, 1, "3/4 oz gin", "3/4 oz Campari"))
-        assertEquals(listOf("5 parts gin", "1 part dry vermouth"), shown(Units.Parts, 1, "2 1/2 oz gin", "1/2 oz dry vermouth"))
-        assertEquals(listOf("2 parts gin", "1 part lemon juice"), shown(Units.Parts, 1, "50 ml gin", "25 ml lemon juice"))
+        assertEquals(listOf("1 part gin", "1 part Campari"), shown(Units.Parts, "3/4 oz gin", "3/4 oz Campari"))
+        assertEquals(listOf("5 parts gin", "1 part dry vermouth"), shown(Units.Parts, "2 1/2 oz gin", "1/2 oz dry vermouth"))
+        assertEquals(listOf("2 parts gin", "1 part lemon juice"), shown(Units.Parts, "50 ml gin", "25 ml lemon juice"))
     }
 
     @Test
-    fun scalesPoursAndCounts() {
+    fun leavesCountsAlone() {
         assertEquals(
-            listOf("8 oz rye", "4 dashes Angostura bitters", "4 × sugar cube", "32 mint leaves", "soda water"),
-            shown(Units.Imperial, 4, "2 oz rye", "1 dash Angostura bitters", "1 sugar cube", "8 mint leaves", "soda water"),
+            listOf("60 ml rye", "1 dash Angostura bitters", "1 sugar cube", "8 mint leaves", "soda water"),
+            shown(Units.Metric, "2 oz rye", "1 dash Angostura bitters", "1 sugar cube", "8 mint leaves", "soda water"),
         )
     }
 
@@ -131,13 +130,12 @@ class RecipesTest {
             "22.5ml lime juice" to ("lime juice" to "22.5 ml"),
             "1 1/2 oz. gin" to ("gin" to "1 1/2 oz."),
             "¾ oz simple syrup" to ("simple syrup" to "¾ oz"),
-            "3 parts white rum" to ("white rum" to "3 parts"),
+            "3 parts white rum" to ("white rum" to "3"),
             "2 dashes Angostura bitters" to ("Angostura bitters" to "2 dashes"),
             "2–3 dashes orange bitters" to ("orange bitters" to "2–3 dashes"),
             "2 to 3 dashes orange bitters" to ("orange bitters" to "2 to 3 dashes"),
             "1 slice of orange" to ("orange" to "1 slice"),
             "1 sugar cube" to ("sugar cube" to "1"),
-            "4 × sugar cube" to ("sugar cube" to "4"),
             "8 mint leaves" to ("mint leaves" to "8"),
             "1 barspoon water (optional)" to ("water (optional)" to "1 barspoon"),
             "soda water (to top)" to ("soda water" to "to top"),

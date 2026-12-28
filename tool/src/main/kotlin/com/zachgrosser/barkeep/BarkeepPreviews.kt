@@ -72,7 +72,7 @@ private fun RecipesPreview() = BarTheme { RecipesContent(RecipesState(RecipeView
 @LightDevicePreviews
 @Composable
 private fun RecipePreview() = BarTheme {
-    RecipeContent(BOOK.recipes[0], BOOK, BAR, Units.Metric, 1, {}, {}, {}, {}, {}, {})
+    RecipeContent(BOOK.recipes[0], BOOK, BAR, Units.Metric, {}, {}, {}, {}, {})
 }
 
 @LightDevicePreviews

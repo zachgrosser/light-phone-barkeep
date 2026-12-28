@@ -4,10 +4,11 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.round
 
-enum class Units(val detail: String) {
-    Parts("2 parts, 1 part"),
-    Metric("60 ml, 30 ml"),
-    Imperial("2 oz, 1 oz"),
+// [symbol] is the switch at the bottom of a recipe.
+enum class Units(val symbol: String, val detail: String) {
+    Parts("#", "2, 1, ¾"),
+    Metric("ml", "60 ml, 30 ml, 22.5 ml"),
+    Imperial("⅓", "2 oz, 1 oz, ¾ oz"),
 }
 
 // Bartenders' ounce, so 3/4 oz is 22.5 ml.
@@ -104,18 +105,13 @@ fun partSize(ingredients: List<Ingredient>): Double {
     }
 }
 
-// The line as shown. Parts are a ratio, so [drinks] only changes them for things that are counted.
-fun Ingredient.show(units: Units, partMl: Double, drinks: Int = 1): String {
+// The line in other units.
+fun Ingredient.show(units: Units, partMl: Double): String {
     val tail = if (note.isEmpty()) "" else " ($note)"
     val end = tail + if (optional) ", optional" else ""
     if (amount == null) return rest + end
-    if (pour == null) {
-        val low = amount * drinks
-        val count = range(low, upper?.times(drinks), ::fraction)
-        return "$count ${plural(rest, amount, low)}$end"
-    }
-    val scale = if (units == Units.Parts) 1 else drinks
-    fun measure(value: Double): Double = value * pour.ml * scale / when (units) {
+    if (pour == null) return "${range(amount, upper, ::fraction)} $rest$end"
+    fun measure(value: Double): Double = value * pour.ml / when (units) {
         Units.Parts -> partMl
         Units.Metric -> 1.0
         Units.Imperial -> ML_PER_OZ
@@ -134,16 +130,16 @@ private val LEADING_NUMBER = Regex("^[\\d¼½¾⅐-⅞][\\d¼½¾⅐-⅞./\\s]*(
 private val ONLY_NOTE = Regex("^(.+?)\\s*\\((to top|top|to taste|to rinse|rinse)\\)$", RegexOption.IGNORE_CASE)
 
 // A shown line as the two sides of a table: "2 dashes orange bitters" is "orange bitters" and
-// "2 dashes", and "soda water (to top)" is "soda water" and "to top".
+// "2 dashes", and "soda water (to top)" is "soda water" and "to top". Parts are only a number.
 fun columns(line: String): Pair<String, String> {
     val number = LEADING_NUMBER.find(line)?.value
         ?: return ONLY_NOTE.find(line)?.destructured?.let { (name, note) -> name to note } ?: (line to "")
     var amount = number.trim()
-    var name = line.removePrefix(number).trim().removePrefix("× ")
+    var name = line.removePrefix(number).trim()
     if (name.startsWith("fl")) name = name.removePrefix("fl.").removePrefix("fl ").trim()
     val word = name.substringBefore(' ')
     if (' ' in name && (Pour.of(word) != null || counts(word))) {
-        amount += " $word"
+        if (Pour.of(word) != Pour.Part) amount += " $word"
         name = name.substringAfter(' ').removePrefix("of ")
     }
     return name to amount
@@ -151,14 +147,6 @@ fun columns(line: String): Pair<String, String> {
 
 private fun range(low: Double, high: Double?, format: (Double) -> String) =
     if (high == null) format(low) else "${format(low)}–${format(high)}"
-
-// "1 dash" becomes "4 dashes" for four drinks. Things without a counting word stay as written.
-private fun plural(rest: String, written: Double, now: Double): String {
-    if (written > 1 || now <= 1) return rest
-    val word = rest.substringBefore(' ')
-    val more = PLURALS[word.lowercase()] ?: if (word.lowercase() in COUNTED) word + "s" else return "× $rest"
-    return if (' ' in rest) more + " " + rest.substringAfter(' ') else more
-}
 
 private val FRACTIONS = listOf(
     0.0 to "", 1 / 8.0 to "⅛", 1 / 4.0 to "¼", 1 / 3.0 to "⅓", 3 / 8.0 to "⅜", 1 / 2.0 to "½",

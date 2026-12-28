@@ -156,7 +156,7 @@ fun ListRow(
 
 // The ingredient on the left and how much of it on the right, so the amounts line up.
 @Composable
-fun IngredientRow(name: String, amount: String, detail: String?, onClick: (() -> Unit)?) {
+fun IngredientRow(name: String, amount: String, onClick: (() -> Unit)?) {
     val unit = 1.2f.gridUnitsAsDp()
     Row(
         modifier = Modifier
@@ -164,12 +164,7 @@ fun IngredientRow(name: String, amount: String, detail: String?, onClick: (() ->
             .then(if (onClick != null) Modifier.lightClickable(onClick = onClick) else Modifier)
             .padding(top = unit * 0.5f, bottom = unit * 0.5f, end = unit),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            LightText(text = name, variant = LightTextVariant.Copy, lineHeight = 1.2.em)
-            if (detail != null) {
-                LightText(text = detail, variant = LightTextVariant.Detail, lighten = true, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            }
-        }
+        LightText(text = name, variant = LightTextVariant.Copy, lineHeight = 1.2.em, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(unit))
         LightText(text = amount, variant = LightTextVariant.Copy, lineHeight = 1.2.em)
     }
