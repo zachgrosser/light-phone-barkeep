@@ -12,7 +12,7 @@ annotation class LightDevicePreviews
 private val BOTTLES = listOf(
     Bottle(
         "1", "Lagavulin 16", Category.Whiskey, "Single malt Scotch", "Lagavulin", "Scotland", "Islay", abv = "43", size = "750 ml",
-        yearPurchased = "2024", rating = 5, nose = "Peat smoke, iodine", details = mapOf(AGE to "16 years"), opened = 1, openedAt = 1,
+        yearPurchased = "2024", rating = 5, nose = "Peat smoke, iodine", details = mapOf(AGE to "16 years"), opened = 1, openedAt = System.currentTimeMillis() - 100 * 86_400_000L,
     ),
     Bottle("2", "Buffalo Trace", Category.Whiskey, "Bourbon", "Buffalo Trace", sealed = 2),
     Bottle("3", "Beefeater", Category.Gin, "London dry"),

@@ -257,7 +257,7 @@ internal fun BottleContent(
             }
             else -> {
                 Counter("Unopened", "", bottle.sealed) { n -> onChange { it.copy(sealed = n) } }
-                Counter("Open", openFor(bottle.openedAt, now), bottle.opened) { n ->
+                Counter("Open", openFor(bottle.openedAt, now).removePrefix("open "), bottle.opened) { n ->
                     onChange { it.copy(opened = n, openedAt = if (n == 0) 0 else if (n > it.opened) now else it.openedAt) }
                 }
                 if (bottle.sealed > 0) ActionRow("Open one") { onChange { it.open(now) } }

@@ -112,8 +112,11 @@ object Csv {
         val header = rows.firstOrNull()?.map { it.trim() } ?: throw NoNameColumnException()
         val columns = mutableMapOf<Column, Int>()
         val details = mutableMapOf<String, Int>()
+        val exact = header.map { it.lowercase() }.toSet()
         header.forEachIndexed { index, name ->
-            val column = Column.of(name.lowercase())
+            // "Type" is the category in most spreadsheets, but in ours, next to a Category column,
+            // it's a wine's type. So another name only counts when the real one isn't there.
+            val column = Column.of(name.lowercase())?.takeIf { it.header == name.lowercase() || it.header !in exact }
             when {
                 column != null -> columns.putIfAbsent(column, index)
                 name.isNotEmpty() -> details[name.replaceFirstChar { it.uppercase() }] = index

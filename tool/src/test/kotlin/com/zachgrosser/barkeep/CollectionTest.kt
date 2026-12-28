@@ -72,7 +72,7 @@ class CollectionTest {
         val two = Bottle("1", "Campari", Category.Liqueur, sealed = 2)
         val opened = two.open(1000)
         assertEquals(Triple(1, 1, 1000L), Triple(opened.sealed, opened.opened, opened.openedAt))
-        assertEquals("Open, Unopened", stock(opened))
+        assertEquals("1 open, 1 unopened", stock(opened))
         val done = opened.finish().open(2000).finish()
         assertTrue(done.finished)
         assertTrue(BottleView.Finished.includes(done))
@@ -134,9 +134,12 @@ class CollectionTest {
 
     @Test
     fun exportsAndImportsTheSameThing() {
-        val bottles = some + Bottle(
-            "4", "Odd, \"one\"", Category.Mezcal, notes = "two\nlines", owned = false,
-            details = mapOf("Agave" to "Tobalá", "Gift from" to "Sam"),
+        val bottles = some + listOf(
+            Bottle(
+                "4", "Odd, \"one\"", Category.Mezcal, notes = "two\nlines", owned = false,
+                details = mapOf("Agave" to "Tobalá", "Gift from" to "Sam"),
+            ),
+            Bottle("5", "Punt e Mes", Category.Wine, "Fortified", details = mapOf(TYPE to "Sweet vermouth", SERVE_AS to "Aperitif")),
         )
         val result = Csv.merge(bottles, Csv.encode(bottles), { "new" }, 0)
         assertEquals(0, result.added)

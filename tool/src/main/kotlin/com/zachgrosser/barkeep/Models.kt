@@ -164,6 +164,7 @@ fun bottles(n: Int) = if (n == 1) "1 bottle" else "$n bottles"
 fun stock(bottle: Bottle): String = when {
     !bottle.owned -> "On your wishlist"
     bottle.finished -> "Finished"
+    bottle.opened > 0 && bottle.sealed > 0 -> "${bottle.opened} open, ${bottle.sealed} unopened"
     else -> listOfNotNull(
         when (bottle.opened) { 0 -> null; 1 -> "Open"; else -> "${bottle.opened} open" },
         when (bottle.sealed) { 0 -> null; 1 -> "Unopened"; else -> "${bottle.sealed} unopened" },
