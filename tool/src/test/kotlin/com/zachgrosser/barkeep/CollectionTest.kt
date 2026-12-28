@@ -93,6 +93,24 @@ class CollectionTest {
         listOf("Whisky", "whiskey", "Whisk(e)y", "Whiskies").forEach { assertEquals(Category.Whiskey, Category.parse(it)) }
     }
 
+    @Test
+    fun aBottleShowsOnlyWhatIsFilledIn() {
+        val day = 86_400_000L
+        val plain = Bottle("1", "Campari", Category.Liqueur)
+        assertEquals(listOf("Unopened" to "1", "Category" to "Liqueurs"), facts(plain, 0))
+        val vermouth = Bottle(
+            "2", "Punt e Mes", Category.Wine, "Fortified", country = "Italy", region = "Turin", abv = "16", rating = 4,
+            details = mapOf(TYPE to "Sweet vermouth", SERVE_AS to "Aperitif"), sealed = 0, opened = 2, openedAt = day,
+        )
+        assertEquals(
+            listOf("Open" to "2, 10 days", "Style" to "Sweet vermouth", "From" to "Turin, Italy", "ABV" to "16%", SERVE_AS to "Aperitif", "Rating" to "4 of 5"),
+            facts(vermouth, 11 * day),
+        )
+        assertEquals("today", facts(vermouth.copy(opened = 1), day).first().second)
+        assertEquals("On your wishlist", facts(plain.copy(owned = false), 0).first().first)
+        assertEquals("Finished", facts(plain.copy(sealed = 0), 0).first().first)
+    }
+
     // Sorting
 
     private val some = listOf(

@@ -170,6 +170,39 @@ fun IngredientRow(name: String, amount: String, onClick: (() -> Unit)?) {
     }
 }
 
+// A quiet label on the left and what it says on the right, which gets the room if it's long.
+@Composable
+fun FactRow(label: String, value: String) {
+    val unit = 1.2f.gridUnitsAsDp()
+    Row(modifier = Modifier.fillMaxWidth().padding(top = unit * 0.35f, bottom = unit * 0.35f, end = unit)) {
+        LightText(text = label, variant = LightTextVariant.Copy, lighten = true, lineHeight = 1.2.em)
+        Spacer(Modifier.width(unit))
+        LightText(
+            text = value,
+            variant = LightTextVariant.Copy,
+            align = TextAlign.End,
+            lineHeight = 1.2.em,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+// One or two things to do, at the bottom of the screen.
+@Composable
+fun BottomActions(actions: List<Pair<String, () -> Unit>>) {
+    val unit = 1f.gridUnitsAsDp()
+    Row(modifier = Modifier.fillMaxWidth().padding(vertical = unit * 0.5f)) {
+        actions.forEach { (label, onClick) ->
+            LightText(
+                text = label,
+                variant = LightTextVariant.Copy,
+                align = TextAlign.Center,
+                modifier = Modifier.weight(1f).lightClickable(onClick = onClick).padding(vertical = unit * 0.5f),
+            )
+        }
+    }
+}
+
 // LightOS settings style: a small label over the value. Tapping edits it.
 @Composable
 fun Field(label: String, value: String, placeholder: String, onClick: (() -> Unit)?) {

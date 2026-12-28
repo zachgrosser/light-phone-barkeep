@@ -49,7 +49,13 @@ private fun EmptyCollectionPreview() = BarTheme {
 @LightDevicePreviews
 @Composable
 private fun BottlePreview() = BarTheme {
-    BottleContent(BottleState(true, BOTTLES[0], BOTTLES), BOTTLES[0], {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+    BottleContent(BOTTLES[0], BOOK.recipes.take(1), {}, {}, {}, {})
+}
+
+@LightDevicePreviews
+@Composable
+private fun EditBottlePreview() = BarTheme {
+    EditBottleContent(EditBottleState(true, BOTTLES[0], BOTTLES), BOTTLES[0], {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }
 
 @LightDevicePreviews
