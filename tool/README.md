@@ -1,0 +1,100 @@
+# Barkeep
+
+A home bar for the Light Phone III: the bottles you have, and what to make with them.
+
+## Using it
+
+- **Home** has two tiles, Collections and Recipes. The gear opens Settings: the units recipes open in (metric, unless you change it), checking for new recipes, and how export, import and privacy work.
+- **Collections** lists what you have by category, then alphabetically. The list icon (or the title) sorts it another way or shows only part of it. **Wishlist** and **Finished** are lists of their own, at the bottom.
+- **Add** with +: scan the barcode, type it, or type the name. Barkeep reads what it can out of the name (category, style, distiller, country, age, ABV, size) and shows it before anything is added. If you already have the bottle, it offers to add another one to it.
+- **A bottle's screen** counts how many are unopened and open. **Open one** and **Finished one** move them along and note the date. Below that are your rating and tasting notes, the details for its category, any details you add yourself, and the cocktails it's in. **Serve as** marks an aperitif or digestif, so searching for either finds them in any category.
+- **Recipes** works the same way, with bookmarked ones on top. It can also show just what you **can make now**, or what's **one bottle short**.
+- **A recipe's screen** can be switched between parts, metric and imperial at the bottom, and scales to 2, 4 or 8 drinks. Tap an ingredient to see the bottles you have for it. The star bookmarks it.
+- **Search** copes with typos. In recipes it knows families, so "citrus" finds lemon, lime, grapefruit and orange.
+
+## Categories
+
+| Category | Styles offered |
+|---|---|
+| Whisk(e)y | Bourbon, Rye, Tennessee, American single malt, Single malt Scotch, Blended Scotch, Irish whiskey, Japanese, Canadian |
+| Rum | White, Gold, Aged, Dark, Jamaican, Demerara, Overproof, Agricole, Spiced, Cachaça |
+| Gin | London dry, Old Tom, Plymouth, Navy strength, Contemporary, Genever, Sloe |
+| Vodka | Potato, Grain, Fruit, Other |
+| Mezcal | Mezcal, and Blanco, Reposado and Añejo tequila |
+| Brandy | Cognac, Armagnac, Apple brandy, Calvados, Pisco |
+| Wine | Red, White, Orange, Rosé, Sparkling, Dessert, Fortified, Aromatized |
+| Malt | Lager, Ale, Stout, Malt liquor |
+| Liqueurs | Amaro, Orange, Maraschino, Herbal, Elderflower, Coffee, Amaretto, Cream, Fruit |
+| Bitters | Aromatic, Orange, Creole, Chocolate, Celery |
+| Other | Absinthe, Pastis, Aquavit, Sake |
+
+You can type your own style too. Wine also has a **Type**, because recipes need to tell a sweet vermouth from a dry one.
+
+## Adding recipes
+
+Recipes live in [`src/main/assets/recipes.csv`](src/main/assets/recipes.csv), one per row:
+
+| Column | |
+|---|---|
+| Name | Keep it the same once it's published: bookmarks and notes go by name |
+| Category | One of the categories above |
+| Parts, Imperial, Metric | The whole ingredient list in each, one per line and in the same order: `22.5 ml lime juice`, `2 dashes orange bitters`, `soda water (to top)`. Write `bourbon or rye` when either works, and `(optional)` when it can be left out |
+| Instructions, Background, Glass, Ice, Garnish, Source | Leave empty what you don't need, and it isn't shown |
+| Tags | Separated by commas, for search |
+| Added | Filled in by the script |
+
+For one drink, the app shows each list just as it's written. Leave one or two of them empty and they're converted from another: ounces, milliliters, centiliters and parts change, and everything else (dashes, barspoons, leaves) stays the same.
+
+```bash
+scripts/recipes.py ~/Downloads/recipes.csv
+./gradlew :tool:testDebugUnitTest -DlightSdk.toolOnly=true
+```
+
+The script takes the whole sheet, checks it and says what's new, changed or removed. The tests fail if an ingredient isn't in [`ingredients.csv`](src/main/assets/ingredients.csv), so add it there:
+
+| Column | |
+|---|---|
+| Ingredient, Also | Its name and other names, separated by `;` |
+| Bottle | The categories it's found in. Empty for juice, sugar and the like |
+| Matches | Words a bottle needs in its name, style, type or producer. `;` separates alternatives, and `-word` rules a bottle out. Empty means any bottle in the category |
+| Groups | Families it's found under in search |
+
+Once it's on `main`, phones pick it up within a day of Recipes being opened. No new version of the app is needed, so check the file before merging: it goes to everyone.
+
+## Where things are
+
+| File | What it does |
+|---|---|
+| `Models.kt` | Categories and bottles |
+| `Sorting.kt` | The orders and views of both lists |
+| `Units.kt` | Reading ingredient lines, converting and scaling them |
+| `Recipes.kt` | Reading the recipes, matching ingredients to bottles, searching |
+| `RecipeLibrary.kt` | The recipes that came with the app, and fetching newer ones |
+| `BottleName.kt` | Reading a bottle's details out of its name, with `producers.csv` |
+| `Web.kt` | Looking up barcodes |
+| `Csv.kt` | Reading and writing CSVs |
+| `BarStore.kt` | Everything you enter, saved as one JSON file |
+| `CollectionFiles.kt`, `BarkeepEntryPoint.kt` | The Tool Manager folders |
+| `*Screen.kt` | The screens, starting at `HomeScreen.kt`. `BarkeepPreviews.kt` shows them at both screen sizes |
+
+## Requests
+
+- `GET https://world.openfoodfacts.org/api/v2/product/<barcode>.json` for a barcode. It knows many spirits by name but rarely their strength.
+- `GET https://api.upcitemdb.com/prod/trial/lookup?upc=<barcode>` when that finds nothing. The free plan allows about 100 lookups a day per internet connection.
+- `GET https://raw.githubusercontent.com/zachgrosser/light-phone-barkeep/main/tool/src/main/assets/recipes.csv` and `ingredients.csv`, at most once a day when Recipes is opened, or when asked in Settings.
+
+No free source we found has barrels, mash bills or tasting notes, so those are typed in.
+
+## The CSV
+
+The Collection folder in the Tool Manager has `collection.csv`:
+
+```
+id,name,category,style,producer,country,region,abv,size,unopened,open,opened on,wishlist,year purchased,price,place,rating,nose,palate,finish,notes,barcode
+```
+
+followed by a column for each detail in use, like Age or Barrel. An import needs a **Name** column and the rest are optional. A row updates the bottle with the same id, barcode, or name and category, and otherwise adds one. Only columns in the file change, columns Barkeep doesn't know become details, and nothing is ever removed. A file without a Name column is renamed `… (not imported).csv`.
+
+## Data
+
+Everything is in `files/bar.json` in the tool's private storage. If it can't be read, it's renamed `bar-unreadable-<time>.json` rather than overwritten. Downloaded recipes are in `files/recipes`. The Tool Manager folders are `files/shared/collection` (read only, and backed up if you turn Barkeep on in Settings → Backups → Sources) and `files/shared/import`. Bookmarks and recipe notes aren't in the CSV.

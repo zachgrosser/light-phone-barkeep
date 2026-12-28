@@ -1,0 +1,167 @@
+Ingredient,Also,Bottle,Matches,Groups
+whiskey,whisky,Whisk(e)y,,
+bourbon,bourbon whiskey,Whisk(e)y,bourbon,whiskey
+rye,rye whiskey; rye whisky,Whisk(e)y,rye,whiskey
+scotch,scotch whisky; blended scotch,Whisk(e)y,scotch,whiskey
+islay scotch,islay whisky; islay single malt; smoky scotch; peated scotch,Whisk(e)y,islay; peated; smoky,whiskey
+irish whiskey,,Whisk(e)y,irish,whiskey
+japanese whisky,,Whisk(e)y,japanese,whiskey
+tennessee whiskey,,Whisk(e)y,tennessee,whiskey
+canadian whisky,,Whisk(e)y,canadian,whiskey
+rum,,Rum,,
+white rum,light rum; silver rum,Rum,white; silver; light; blanco; blanc; plata,
+gold rum,golden rum; amber rum,Rum,gold; golden; amber; aged,
+aged rum,anejo rum,Rum,aged; anejo; gold,
+dark rum,black rum,Rum,dark; black; aged,
+jamaican rum,jamaica rum,Rum,jamaican; jamaica,
+demerara rum,guyanese rum,Rum,demerara; guyana; guyanese,
+overproof rum,navy strength rum; 151 rum,Rum,overproof; navy; 151,
+rhum agricole,agricole rum; agricole; rhum,Rum,agricole; rhum,
+spiced rum,,Rum,spiced,
+cachaca,,Rum,cachaca,
+gin,,Gin,-sloe,
+london dry gin,dry gin,Gin,london dry; dry -sloe,
+old tom gin,,Gin,old tom,
+plymouth gin,,Gin,plymouth -sloe,
+genever,jenever,Gin,genever; jenever,
+navy strength gin,,Gin,navy,
+sloe gin,,Gin; Liqueurs,sloe,
+vodka,,Vodka,,
+citrus vodka,lemon vodka; vodka citron,Vodka,citrus; citron; lemon,
+mezcal,,Mezcal,-tequila,agave
+tequila,,Mezcal,tequila,agave
+blanco tequila,silver tequila; tequila blanco; white tequila,Mezcal,tequila blanco; tequila silver; tequila plata,agave
+reposado tequila,tequila reposado,Mezcal,tequila reposado,agave
+anejo tequila,tequila anejo; aged tequila,Mezcal,tequila anejo,agave
+brandy,,Brandy,,
+cognac,,Brandy,cognac,brandy
+armagnac,,Brandy,armagnac,brandy
+apple brandy,applejack; calvados,Brandy,apple; applejack; calvados,brandy
+pisco,,Brandy,pisco,brandy
+apricot brandy,apricot liqueur,Liqueurs; Brandy,apricot,
+cherry brandy,cherry liqueur; cherry heering; heering,Liqueurs; Brandy,cherry; heering,
+sweet vermouth,red vermouth; italian vermouth; rosso vermouth; vermouth rosso,Wine,vermouth sweet; vermouth rosso; vermouth red; vermouth rouge; antica formula; punt mes,vermouth
+dry vermouth,french vermouth; vermouth dry,Wine,vermouth dry; vermouth extra dry,vermouth
+blanc vermouth,bianco vermouth; white vermouth,Wine,vermouth blanc; vermouth bianco,vermouth
+vermouth,,Wine,vermouth,
+sherry,,Wine,sherry,
+fino sherry,manzanilla sherry; manzanilla,Wine,fino; manzanilla,sherry
+amontillado sherry,amontillado,Wine,amontillado,sherry
+oloroso sherry,oloroso,Wine,oloroso,sherry
+port,ruby port; tawny port; port wine,Wine,port; porto,
+madeira,,Wine,madeira,
+lillet blanc,lillet; cocchi americano,Wine,lillet; cocchi americano,
+champagne,sparkling wine; prosecco; cava; cremant,Wine,champagne; sparkling; prosecco; cava; cremant,
+red wine,,Wine,red -vermouth,
+white wine,,Wine,white -vermouth -port,
+beer,,Malt,,
+lager,pilsner,Malt,lager; pilsner,
+ale,ipa,Malt,ale; ipa,
+stout,guinness,Malt,stout; guinness,
+absinthe,,Other; Liqueurs,absinthe,
+pastis,pernod; ricard,Other; Liqueurs,pastis; pernod; ricard,
+aquavit,akvavit,Other,aquavit; akvavit,
+sake,,Other; Wine,sake,
+campari,red bitter,Liqueurs,campari; red bitter,amaro
+aperol,,Liqueurs,aperol,amaro
+cynar,,Liqueurs,cynar,amaro
+fernet branca,fernet,Liqueurs,fernet,amaro
+amaro,amaro nonino; amaro montenegro; averna,Liqueurs,amaro; averna; montenegro; nonino; ramazzotti; meletti,
+suze,gentian liqueur; salers,Liqueurs,suze; salers; gentian,
+orange liqueur,triple sec; cointreau; curacao; dry curacao; orange curacao; grand marnier,Liqueurs,orange; triple sec; cointreau; curacao; grand marnier,
+blue curacao,,Liqueurs,blue curacao,
+maraschino liqueur,maraschino; luxardo maraschino,Liqueurs,maraschino,
+green chartreuse,,Liqueurs,chartreuse green; chartreuse verte,herbal
+yellow chartreuse,,Liqueurs,chartreuse yellow; chartreuse jaune,herbal
+benedictine,b&b,Liqueurs,benedictine,herbal
+drambuie,,Liqueurs,drambuie,
+amaretto,,Liqueurs,amaretto; disaronno,
+coffee liqueur,kahlua; mr black,Liqueurs,coffee; kahlua; mr black,coffee
+irish cream,baileys,Liqueurs,irish cream; baileys,
+elderflower liqueur,st germain,Liqueurs,elderflower; st germain,
+creme de cassis,cassis,Liqueurs,cassis,
+creme de cacao,white creme de cacao; dark creme de cacao; chocolate liqueur,Liqueurs,cacao; chocolate,
+creme de menthe,green creme de menthe; white creme de menthe,Liqueurs,menthe,mint
+creme de violette,violette,Liqueurs,violette,
+creme de mure,blackberry liqueur; chambord; raspberry liqueur,Liqueurs,mure; blackberry; chambord; raspberry,berry
+peach liqueur,creme de peche; peach schnapps,Liqueurs,peach; peche,
+banana liqueur,creme de banane,Liqueurs,banana; banane,
+allspice dram,pimento dram,Liqueurs,allspice; pimento,
+falernum,velvet falernum,Liqueurs,falernum,
+galliano,,Liqueurs,galliano,
+strega,,Liqueurs,strega,
+limoncello,,Liqueurs,limoncello,
+ginger liqueur,,Liqueurs,ginger; canton,ginger
+angostura bitters,aromatic bitters; bitters; angostura,Bitters,angostura; aromatic,
+orange bitters,,Bitters,orange,
+peychauds bitters,peychaud's bitters; peychaud's; creole bitters,Bitters,peychaud; creole,
+chocolate bitters,mole bitters,Bitters,chocolate; mole,
+celery bitters,,Bitters,celery,
+grapefruit bitters,,Bitters,grapefruit,
+lemon bitters,,Bitters,lemon,
+lemon,lemon juice; lemon wedge; lemon wheel; lemon slice; lemon peel; lemon twist,,,citrus; fruit
+lime,lime juice; lime wedge; lime wheel; lime peel; lime cordial,,,citrus; fruit
+orange,orange juice; blood orange; orange slice; orange peel; orange twist,,,citrus; fruit
+grapefruit,grapefruit juice; grapefruit peel; grapefruit twist,,,citrus; fruit
+yuzu,yuzu juice,,,citrus; fruit
+grapefruit soda,squirt; paloma mix,,,citrus; soda
+lemonade,lemon soda,,,citrus; soda
+pineapple,pineapple juice,,,tropical; fruit
+passion fruit,passion fruit syrup; passion fruit puree; passionfruit,,,tropical; fruit
+coconut cream,cream of coconut; coconut milk; coconut water,,,tropical
+mango,mango puree,,,tropical; fruit
+cranberry juice,cranberry,,,berry; fruit
+strawberry,strawberries,,,berry; fruit
+raspberry,raspberries; raspberry syrup,,,berry; fruit
+blackberry,blackberries,,,berry; fruit
+blueberry,blueberries,,,berry; fruit
+cherry,cherries; maraschino cherry; brandied cherry; luxardo cherry,,,fruit
+apple,apple juice; apple cider; cider,,,fruit
+peach,peach puree; peach juice,,,fruit
+pomegranate,pomegranate juice,,,fruit
+tomato juice,tomato,,,
+watermelon,watermelon juice,,,fruit
+cucumber,,,,
+grenadine,,,,sweetener
+simple syrup,rich simple syrup; syrup; sugar syrup,,,sweetener
+demerara syrup,rich demerara syrup; brown sugar syrup,,,sweetener
+gum syrup,gomme syrup,,,sweetener
+honey,honey syrup,,,sweetener
+agave syrup,agave nectar; agave,,,sweetener
+maple syrup,,,,sweetener
+orgeat,almond syrup,,,sweetener; nut
+cinnamon syrup,,,,sweetener; spice
+ginger syrup,,,,sweetener; ginger
+vanilla syrup,vanilla; vanilla extract,,,sweetener
+sugar,sugar cube; superfine sugar; brown sugar; demerara sugar; powdered sugar,,,sweetener
+ginger beer,,,,ginger; soda
+ginger ale,,,,ginger; soda
+ginger,fresh ginger; ginger juice,,,ginger; spice
+soda water,club soda; sparkling water; seltzer; soda,,,soda
+tonic water,tonic,,,soda
+cola,coke; coca cola,,,soda
+water,hot water; ice water; crushed ice; ice,,,
+coffee,espresso; cold brew,,,coffee
+tea,black tea; green tea; earl grey,,,
+egg white,egg whites; aquafaba,,,egg
+egg,whole egg; egg yolk,,,egg
+cream,heavy cream; half and half; whipped cream,,,dairy
+milk,whole milk,,,dairy
+butter,,,,dairy
+mint,mint leaf; mint leaves; mint sprig,,,herb
+basil,basil leaf; basil leaves,,,herb
+rosemary,rosemary sprig,,,herb
+thyme,thyme sprig,,,herb
+sage,sage leaf; sage leaves,,,herb
+salt,saline; saline solution; salt rim,,,
+pepper,black pepper,,,spice
+cinnamon,cinnamon stick,,,spice
+nutmeg,,,,spice
+clove,cloves,,,spice
+orange flower water,orange blossom water,,,
+rose water,,,,
+hot sauce,tabasco,,,spice
+worcestershire,worcestershire sauce,,,
+celery salt,celery,,,
+olive,olive brine; olives,,,
+chili,jalapeno; chile,,,spice

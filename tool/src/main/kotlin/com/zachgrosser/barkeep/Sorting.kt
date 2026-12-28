@@ -1,0 +1,106 @@
+package com.zachgrosser.barkeep
+
+import kotlin.random.Random
+
+data class Section<T>(val title: String?, val items: List<T>)
+
+enum class BottleSort(val title: String, val detail: String) {
+    Category("Category", "Then alphabetical"),
+    Name("Alphabetical", "Without categories"),
+    Newest("Newest added", "Latest first"),
+    Oldest("Oldest added", "Earliest first"),
+    Viewed("Recently viewed", "Last looked at first"),
+    Opened("Recently opened", "Last opened first"),
+    OpenLongest("Open longest", "What to finish next"),
+    Rating("Rating", "Your favorites first"),
+    Age("Age", "Oldest whiskies, rums and so on first"),
+    Abv("Strength", "Highest ABV first"),
+    Country("Country", "Then alphabetical"),
+    Random("Random", "Shuffled each time"),
+}
+
+enum class BottleView(val title: String, val detail: String, val empty: String) {
+    All("Collections", "Everything you have", "Nothing here yet. Tap + to add a bottle by scanning its barcode or typing its name."),
+    Open("Open", "Bottles you've started", "Nothing open."),
+    Unopened("Unopened", "Bottles still sealed", "Nothing unopened."),
+    Wishlist("Wishlist", "Bottles you'd like to get", "Bottles you'd like to get go here. Tap +, find one and choose Add to wishlist."),
+    Finished("Finished", "Bottles you've had", "Finished bottles are kept here with your notes.");
+
+    fun includes(bottle: Bottle) = when (this) {
+        All -> bottle.inStock
+        Open -> bottle.owned && bottle.opened > 0
+        Unopened -> bottle.owned && bottle.sealed > 0
+        Wishlist -> !bottle.owned
+        Finished -> bottle.finished
+    }
+}
+
+private val byName: Comparator<Bottle> = compareBy { sortKey(it.name) }
+
+fun sortBottles(bottles: List<Bottle>, sort: BottleSort, seed: Int): List<Section<Bottle>> {
+    val named = bottles.sortedWith(byName)
+    // Bottles without the detail being sorted by go in a section of their own at the end.
+    fun ranked(missing: String, value: (Bottle) -> Double?): List<Section<Bottle>> {
+        val (with, without) = named.partition { value(it) != null }
+        return listOf(Section(null, with.sortedByDescending { value(it) }), Section(missing, without))
+    }
+    return when (sort) {
+        BottleSort.Category -> Category.entries.map { c -> Section(c.title, named.filter { it.category == c }) }
+        BottleSort.Name -> listOf(Section(null, named))
+        BottleSort.Newest -> listOf(Section(null, named.sortedByDescending { it.addedAt }))
+        BottleSort.Oldest -> listOf(Section(null, named.sortedBy { it.addedAt }))
+        BottleSort.Viewed -> ranked("Not viewed yet") { b -> b.viewedAt.takeIf { it > 0 }?.toDouble() }
+        BottleSort.Opened -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble() }
+        BottleSort.OpenLongest -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble()?.unaryMinus() }
+        BottleSort.Rating -> ranked("Not rated") { b -> b.rating.takeIf { it > 0 }?.toDouble() }
+        BottleSort.Age -> ranked("No age") { it.age }
+        BottleSort.Abv -> ranked("No ABV") { numberIn(it.abv) }
+        BottleSort.Country -> named.groupBy { it.country.trim() }.toList()
+            .sortedWith(compareBy({ it.first.isEmpty() }, { it.first.lowercase() }))
+            .map { (country, items) -> Section(country.ifEmpty { "No country" }, items) }
+        BottleSort.Random -> listOf(Section(null, named.shuffled(Random(seed))))
+    }.filter { it.items.isNotEmpty() }
+}
+
+enum class RecipeSort(val title: String, val detail: String) {
+    Category("Category", "Then alphabetical"),
+    Name("Alphabetical", "Without categories"),
+    Newest("Newest added", "Latest first"),
+    Oldest("Oldest added", "Earliest first"),
+    Viewed("Recently viewed", "Last looked at first"),
+    Simplest("Fewest ingredients", "Simplest first"),
+    Random("Random", "Shuffled each time"),
+}
+
+enum class RecipeView(val title: String, val detail: String, val empty: String) {
+    All("Recipes", "Every cocktail", "No recipes yet."),
+    CanMake("Can make now", "You have every bottle", "Nothing yet. Add your bottles to Collections and what you can make shows up here."),
+    OneShort("One bottle short", "You're missing just one", "Nothing is one bottle away."),
+    Bookmarked("Bookmarked", "Only the ones you've starred", "Open a recipe and tap the star to keep it here."),
+}
+
+// Bookmarks stay on top whatever the order, and aren't repeated below.
+fun sortRecipes(
+    recipes: List<Recipe>,
+    sort: RecipeSort,
+    bookmarks: Set<String>,
+    viewed: Map<String, Long>,
+    seed: Int,
+): List<Section<Recipe>> {
+    val named = recipes.sortedBy { sortKey(it.name) }
+    fun order(list: List<Recipe>): List<Recipe> = when (sort) {
+        RecipeSort.Category, RecipeSort.Name -> list
+        RecipeSort.Newest -> list.sortedByDescending { it.added }
+        RecipeSort.Oldest -> list.sortedBy { it.added }
+        RecipeSort.Viewed -> list.sortedByDescending { viewed[it.key] ?: 0 }
+        RecipeSort.Simplest -> list.sortedBy { it.ingredients.size }
+        RecipeSort.Random -> list.shuffled(Random(seed))
+    }
+    val (starred, rest) = named.partition { it.key in bookmarks }
+    val sections = if (sort == RecipeSort.Category) {
+        Category.entries.map { c -> Section(c.title, rest.filter { it.category == c }) }
+    } else {
+        listOf(Section(if (starred.isEmpty()) null else "Everything else", order(rest)))
+    }
+    return (listOf(Section("Bookmarked", order(starred))) + sections).filter { it.items.isNotEmpty() }
+}

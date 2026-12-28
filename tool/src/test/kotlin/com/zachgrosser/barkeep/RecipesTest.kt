@@ -1,0 +1,215 @@
+package com.zachgrosser.barkeep
+
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class RecipesTest {
+
+    private val recipes = File("src/main/assets/recipes.csv").readText()
+    private val ingredients = File("src/main/assets/ingredients.csv").readText()
+    private val kinds = RecipeBook.parseKinds(ingredients)
+    private val real = RecipeBook.parse(recipes, ingredients)
+
+    private fun book(vararg rows: Pair<String, String>) = RecipeBook(
+        rows.map { (name, lines) -> Recipe(name, Category.Other, mapOf(Units.Imperial to lines.split('|'))) },
+        kinds,
+    )
+
+    private fun bottle(name: String, category: Category, style: String = "", type: String = "", sealed: Int = 1) =
+        Bottle(name, name, category, style, sealed = sealed, details = if (type.isEmpty()) emptyMap() else mapOf(TYPE to type))
+
+    // What ships with the app
+
+    @Test
+    fun everyRowOfTheRecipesIsRead() {
+        val rows = Csv.table(recipes)
+        assertEquals(rows.map { it["name"] }, real.recipes.map { it.name })
+        rows.forEach { assertTrue(Regex("\\d{4}-\\d{2}-\\d{2}").matches(it.getValue("added")), "${it["name"]} needs an Added date") }
+    }
+
+    @Test
+    fun everyIngredientInTheRecipesIsKnown() {
+        val unknown = real.recipes.flatMap { r -> r.ingredients.filter { real.kindsOf(it).isEmpty() }.map { "${r.name}: ${it.name}" } }
+        assertEquals(emptyList(), unknown, "Add these to ingredients.csv")
+    }
+
+    @Test
+    fun everyBottleColumnIsACategory() {
+        Csv.table(ingredients).forEach { row ->
+            val named = row.getValue("bottle").split(';').map { it.trim() }.filter { it.isNotEmpty() }
+            named.forEach { assertNotNull(Category.parse(it), "${row["ingredient"]}: $it") }
+        }
+    }
+
+    // Reading ingredient lines
+
+    @Test
+    fun readsAmounts() {
+        assertEquals(Ingredient(0.75, null, Pour.Oz, "lime juice", "", false), Ingredient.parse("3/4 oz lime juice"))
+        assertEquals(Ingredient(1.5, null, Pour.Oz, "gin", "", false), Ingredient.parse("1 1/2 oz. gin"))
+        assertEquals(Ingredient(1.5, null, Pour.Oz, "gin", "", false), Ingredient.parse("1½ oz gin"))
+        assertEquals(Ingredient(22.5, null, Pour.Ml, "gin", "", false), Ingredient.parse("22.5ml gin".replace("ml", " ml")))
+        assertEquals(Ingredient(2.0, 3.0, null, "dashes orange bitters", "", false), Ingredient.parse("2-3 dashes orange bitters"))
+        assertEquals(Ingredient(1.0, null, null, "barspoon water", "", true), Ingredient.parse("1 barspoon water (optional)"))
+        assertEquals(Ingredient(null, null, null, "soda water", "to top", false), Ingredient.parse("soda water (to top)"))
+    }
+
+    @Test
+    fun readsAmountsWithoutASpace() {
+        assertEquals(Ingredient(30.0, null, Pour.Ml, "gin", "", false), Ingredient.parse("30ml gin"))
+        assertEquals(Ingredient(2.0, null, Pour.Oz, "gin", "", false), Ingredient.parse("2oz gin"))
+    }
+
+    @Test
+    fun namesLeaveOutCountingWords() {
+        assertEquals("Angostura bitters", Ingredient.parse("2 dashes Angostura bitters").name)
+        assertEquals("sugar cube", Ingredient.parse("1 sugar cube").name)
+        assertEquals(listOf("bourbon", "rye"), Ingredient.parse("2 oz bourbon or rye").choices)
+    }
+
+    // Units
+
+    private fun shown(units: Units, drinks: Int, vararg lines: String): List<String> {
+        val parsed = lines.map(Ingredient::parse)
+        return parsed.map { it.show(units, partSize(parsed), drinks) }
+    }
+
+    @Test
+    fun convertsUnits() {
+        val daiquiri = arrayOf("2 oz white rum", "1 oz lime juice", "3/4 oz simple syrup")
+        assertEquals(listOf("60 ml white rum", "30 ml lime juice", "22.5 ml simple syrup"), shown(Units.Metric, 1, *daiquiri))
+        assertEquals(listOf("2 oz white rum", "1 oz lime juice", "¾ oz simple syrup"), shown(Units.Imperial, 1, *daiquiri))
+        assertEquals(listOf("2 parts white rum", "1 part lime juice", "¾ part simple syrup"), shown(Units.Parts, 1, *daiquiri))
+    }
+
+    @Test
+    fun showsWhatWasWrittenAndConvertsTheRest() {
+        val recipe = Recipe(
+            "Daiquiri", Category.Rum,
+            mapOf(Units.Parts to listOf("8 parts white rum", "3 parts lime juice"), Units.Metric to listOf("60 ml white rum", "22 ml lime juice")),
+        )
+        fun lines(units: Units, drinks: Int) = recipe.lines(units, drinks).map { it.second }
+        assertEquals(listOf("60 ml white rum", "22 ml lime juice"), lines(Units.Metric, 1))
+        assertEquals(listOf("120 ml white rum", "44 ml lime juice"), lines(Units.Metric, 2))
+        assertEquals(listOf("8 parts white rum", "3 parts lime juice"), lines(Units.Parts, 4))
+        assertEquals(listOf("2 oz white rum", "¾ oz lime juice"), lines(Units.Imperial, 1))
+    }
+
+    // The three lists have to be the same drink.
+    @Test
+    fun everyColumnOfARecipeHasTheSameIngredients() {
+        real.recipes.forEach { r ->
+            val names = r.written.values.map { lines -> lines.map { Ingredient.parse(it).name.lowercase() } }.distinct()
+            assertEquals(1, names.size, "${r.name}: $names")
+        }
+    }
+
+    @Test
+    fun partsUseTheSimplestRatio() {
+        assertEquals(listOf("1 part gin", "1 part Campari"), shown(Units.Parts, 1, "3/4 oz gin", "3/4 oz Campari"))
+        assertEquals(listOf("5 parts gin", "1 part dry vermouth"), shown(Units.Parts, 1, "2 1/2 oz gin", "1/2 oz dry vermouth"))
+        assertEquals(listOf("2 parts gin", "1 part lemon juice"), shown(Units.Parts, 1, "50 ml gin", "25 ml lemon juice"))
+    }
+
+    @Test
+    fun scalesPoursAndCounts() {
+        assertEquals(
+            listOf("8 oz rye", "4 dashes Angostura bitters", "4 × sugar cube", "32 mint leaves", "soda water"),
+            shown(Units.Imperial, 4, "2 oz rye", "1 dash Angostura bitters", "1 sugar cube", "8 mint leaves", "soda water"),
+        )
+    }
+
+    // Matching bottles
+
+    @Test
+    fun theMostSpecificKindWins() {
+        val book = book()
+        assertEquals("orange bitters", book.kindOf("orange bitters")?.name)
+        assertEquals("orange", book.kindOf("fresh orange juice")?.name)
+        assertEquals("ginger beer", book.kindOf("ginger beer")?.name)
+        assertEquals("sweet vermouth", book.kindOf("sweet vermouth")?.name)
+        assertEquals("peychauds bitters", book.kindOf("Peychaud’s bitters")?.name)
+        assertNull(book.kindOf("unobtainium"))
+    }
+
+    @Test
+    fun bottlesFitWhatTheyShould() {
+        fun fits(line: String, bottle: Bottle) = book().bottlesFor(Ingredient.parse(line), listOf(bottle)).isNotEmpty()
+        val sweet = bottle("Carpano Antica Formula", Category.Wine, "Fortified", "Sweet vermouth")
+        assertTrue(fits("1 oz sweet vermouth", sweet))
+        assertFalse(fits("1 oz dry vermouth", sweet))
+        assertFalse(fits("5 oz red wine", sweet))
+        assertTrue(fits("1 oz fino sherry", bottle("Tio Pepe", Category.Wine, "Fortified", "Fino sherry")))
+        assertTrue(fits("top champagne", bottle("Pol Roger", Category.Wine, "Sparkling", "Champagne")))
+        val tequila = bottle("Fortaleza", Category.Mezcal, "Blanco tequila")
+        val mezcal = bottle("Del Maguey Vida", Category.Mezcal, "Mezcal")
+        assertTrue(fits("2 oz tequila", tequila))
+        assertFalse(fits("2 oz mezcal", tequila))
+        assertTrue(fits("2 oz mezcal", mezcal))
+        assertFalse(fits("2 oz tequila", mezcal))
+        assertTrue(fits("2 oz bourbon or rye", bottle("Rittenhouse", Category.Whiskey, "Rye")))
+        assertFalse(fits("2 oz bourbon", bottle("Lagavulin 16", Category.Whiskey, "Single malt Scotch")))
+        assertTrue(fits("2 oz gin", bottle("Beefeater", Category.Gin, "London dry")))
+        assertFalse(fits("2 oz gin", bottle("Plymouth Sloe", Category.Gin, "Sloe")))
+        assertTrue(fits("1 oz Campari", bottle("Campari", Category.Liqueur, "Amaro")))
+    }
+
+    @Test
+    fun canMakeNeedsEveryBottleInStock() {
+        val gin = bottle("Beefeater", Category.Gin)
+        val campari = bottle("Campari", Category.Liqueur)
+        val vermouth = bottle("Punt e Mes", Category.Wine, "Fortified", "Sweet vermouth")
+        fun names(view: RecipeView, vararg bottles: Bottle) = real.view(view, bottles.toList(), emptySet()).map { it.name }
+        assertTrue("Negroni" in names(RecipeView.CanMake, gin, campari, vermouth))
+        assertTrue("Negroni" in names(RecipeView.OneShort, gin, campari))
+        assertTrue("Negroni" in names(RecipeView.OneShort, gin, campari, vermouth.copy(sealed = 0)))
+        assertTrue("Negroni" in names(RecipeView.OneShort, gin, campari, vermouth.copy(owned = false)))
+    }
+
+    @Test
+    fun aBottleListsItsCocktails() {
+        assertEquals(listOf("Negroni"), real.recipesWith(bottle("Campari", Category.Liqueur, "Amaro")).map { it.name })
+    }
+
+    // Searching
+
+    @Test
+    fun citrusFindsEveryCitrusFruitAndNothingElse() {
+        val book = book(
+            "A" to "1 oz lemon juice", "B" to "1 oz lime juice", "C" to "1 oz grapefruit juice", "D" to "1 oz orange juice",
+            "E" to "2 dashes orange bitters", "F" to "1 oz Cointreau", "G" to "1 oz grenadine",
+        )
+        assertEquals(listOf("A", "B", "C", "D"), book.search("citrus").map { it.name })
+        assertEquals(listOf("A", "B", "C", "D"), book.search("Citris").map { it.name })
+    }
+
+    @Test
+    fun searchesByNameSpiritAndSeveralWords() {
+        val book = book("Mule" to "2 oz vodka|4 oz ginger beer", "Martini" to "2 oz gin|1/2 oz dry vermouth", "Gin Gin Mule" to "2 oz gin|1 oz ginger beer|1 oz lime juice")
+        assertEquals(setOf("Martini", "Gin Gin Mule"), book.search("gin").map { it.name }.toSet())
+        assertEquals(listOf("Gin Gin Mule"), book.search("gin citrus").map { it.name })
+        assertEquals("Old Fashioned", real.search("whiskey").single().name)
+        assertEquals("Negroni", real.search("negrni").first().name)
+    }
+
+    @Test
+    fun bookmarksStayOnTopAndAreNotRepeated() {
+        RecipeSort.entries.forEach { sort ->
+            val sections = sortRecipes(real.recipes, sort, setOf("negroni"), emptyMap(), 1)
+            assertEquals("Bookmarked", sections.first().title)
+            assertEquals(listOf("Negroni"), sections.first().items.map { it.name })
+            assertEquals(real.recipes.size, sections.sumOf { it.items.size })
+        }
+    }
+
+    @Test
+    fun badRowsAreLeftOut() {
+        val csv = "Name,Category,Imperial\nGood,Gin,1 oz gin\n,Gin,1 oz gin\nNo category,Soup,1 oz gin\nEmpty,Gin,\n"
+        assertEquals(listOf("Good"), RecipeBook.parseRecipes(csv).map { it.name })
+    }
+}

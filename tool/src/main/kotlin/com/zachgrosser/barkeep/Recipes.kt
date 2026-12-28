@@ -1,0 +1,152 @@
+package com.zachgrosser.barkeep
+
+data class Recipe(
+    val name: String,
+    val category: Category,
+    // The ingredient lines as written, for whichever units the recipe has them in.
+    val written: Map<Units, List<String>>,
+    val instructions: String = "",
+    val background: String = "",
+    val glass: String = "",
+    val ice: String = "",
+    val garnish: String = "",
+    val tags: List<String> = emptyList(),
+    val source: String = "",
+    // "2026-12-28", which also sorts.
+    val added: String = "",
+) {
+    // Bookmarks and notes are kept by name, so capitals and accents can be fixed without losing them.
+    val key: String get() = keyOf(name)
+
+    // One way of writing them, for matching bottles and searching.
+    val ingredients: List<Ingredient> =
+        listOf(Units.Metric, Units.Imperial, Units.Parts).firstNotNullOfOrNull { written[it] }.orEmpty().map(Ingredient::parse)
+
+    // As written if we have it in these units, and otherwise converted. Parts are a ratio, so
+    // they're the same for any number of drinks.
+    fun lines(units: Units, drinks: Int): List<Pair<Ingredient, String>> {
+        val own = written[units]
+        if (own != null && (drinks == 1 || units == Units.Parts)) return own.map { Ingredient.parse(it) to it }
+        val from = own?.map(Ingredient::parse) ?: ingredients
+        val partMl = partSize(from)
+        return from.map { it to it.show(units, partMl, drinks) }
+    }
+
+    companion object {
+        fun keyOf(name: String) = Fuzzy.plain(name.trim())
+    }
+}
+
+// Something a recipe can ask for. [bottles] are the categories it's found in, empty for juice,
+// sugar and other things that aren't in the collection. [matches] are the words a bottle needs.
+data class Kind(
+    val name: String,
+    val phrases: List<List<String>>,
+    val bottles: List<Category>,
+    val matches: List<Match>,
+    val groups: List<String>,
+) {
+    data class Match(val needs: List<String>, val not: List<String>)
+
+    fun fits(bottle: Bottle): Boolean {
+        if (bottle.category !in bottles) return false
+        if (matches.isEmpty()) return true
+        val words = Fuzzy.tokens("${bottle.name} ${bottle.style} ${bottle.details[TYPE].orEmpty()} ${bottle.producer}").toSet()
+        return matches.any { m -> m.needs.all { it in words } && m.not.none { it in words } }
+    }
+}
+
+class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
+
+    // The most specific kind named in the text: "fresh lime juice" is lime, "orange bitters" is
+    // orange bitters rather than orange.
+    fun kindOf(text: String): Kind? {
+        val words = Fuzzy.tokens(text)
+        return kinds.flatMap { kind -> kind.phrases.map { kind to it } }
+            .filter { (_, phrase) -> phrase.isNotEmpty() && words.windowed(phrase.size).any { it == phrase } }
+            .maxWithOrNull(compareBy({ it.second.size }, { it.second.sumOf(String::length) }))
+            ?.first
+    }
+
+    // Any one of these will do.
+    fun kindsOf(ingredient: Ingredient): List<Kind> = ingredient.choices.mapNotNull(::kindOf)
+
+    fun bottlesFor(ingredient: Ingredient, bottles: List<Bottle>): List<Bottle> {
+        val kinds = kindsOf(ingredient)
+        return bottles.filter { b -> kinds.any { it.fits(b) } }.sortedBy { sortKey(it.name) }
+    }
+
+    // True for spirits, liqueurs, wine and bitters, unless something from the kitchen would do.
+    fun needsBottle(ingredient: Ingredient): Boolean {
+        val kinds = kindsOf(ingredient)
+        return !ingredient.optional && kinds.isNotEmpty() && kinds.all { it.bottles.isNotEmpty() }
+    }
+
+    fun missing(recipe: Recipe, bottles: List<Bottle>): List<Ingredient> {
+        val inStock = bottles.filter { it.inStock }
+        return recipe.ingredients.filter { needsBottle(it) && bottlesFor(it, inStock).isEmpty() }
+    }
+
+    fun recipesWith(bottle: Bottle): List<Recipe> =
+        recipes.filter { r -> r.ingredients.any { bottlesFor(it, listOf(bottle)).isNotEmpty() } }.sortedBy { sortKey(it.name) }
+
+    fun view(view: RecipeView, bottles: List<Bottle>, bookmarks: Set<String>): List<Recipe> = when (view) {
+        RecipeView.All -> recipes
+        RecipeView.CanMake -> recipes.filter { missing(it, bottles).isEmpty() }
+        RecipeView.OneShort -> recipes.filter { missing(it, bottles).size == 1 }
+        RecipeView.Bookmarked -> recipes.filter { it.key in bookmarks }
+    }
+
+    // Looks at names, ingredients, tags and categories. Groups make "citrus" find lemon, lime,
+    // grapefruit and orange.
+    fun search(query: String): List<Recipe> = Fuzzy.search(query, recipes, { it.name }) { r ->
+        r.tags + r.category.title + r.category.name + r.glass +
+            r.ingredients.flatMap { i ->
+                val kinds = kindsOf(i)
+                listOf(i.name) + kinds.map { it.name } + kinds.flatMap { it.groups } + kinds.flatMap { k -> k.bottles.map { it.name } }
+            }
+    }
+
+    companion object {
+        fun parse(recipesCsv: String, ingredientsCsv: String) = RecipeBook(parseRecipes(recipesCsv), parseKinds(ingredientsCsv))
+
+        // Rows without a name, a category we know or any ingredients are left out.
+        fun parseRecipes(csv: String): List<Recipe> = Csv.table(csv).mapNotNull { row ->
+            fun cell(name: String) = row[name]?.trim().orEmpty()
+            val written = Units.entries.associateWith { units ->
+                cell(units.name.lowercase()).lines().map { it.trim() }.filter { it.isNotEmpty() }
+            }.filterValues { it.isNotEmpty() }
+            val category = Category.parse(cell("category"))
+            if (cell("name").isEmpty() || category == null || written.isEmpty()) return@mapNotNull null
+            Recipe(
+                name = cell("name"),
+                category = category,
+                written = written,
+                instructions = cell("instructions"),
+                background = cell("background"),
+                glass = cell("glass"),
+                ice = cell("ice"),
+                garnish = cell("garnish"),
+                tags = cell("tags").split(',').map { it.trim() }.filter { it.isNotEmpty() },
+                source = cell("source"),
+                added = cell("added"),
+            )
+        }.distinctBy { it.key }
+
+        fun parseKinds(csv: String): List<Kind> = Csv.table(csv).mapNotNull { row ->
+            fun list(name: String) = row[name].orEmpty().split(';').map { it.trim() }.filter { it.isNotEmpty() }
+            val name = row["ingredient"]?.trim().orEmpty()
+            if (name.isEmpty()) return@mapNotNull null
+            Kind(
+                name = name,
+                phrases = (listOf(name) + list("also")).map(Fuzzy::tokens),
+                bottles = list("bottle").mapNotNull(Category::parse),
+                matches = list("matches").map { match ->
+                    val (not, needs) = match.split(' ').partition { it.startsWith("-") }
+                    Kind.Match(needs.flatMap(Fuzzy::tokens), not.flatMap(Fuzzy::tokens))
+                },
+                groups = list("groups"),
+            )
+        }
+    }
+}

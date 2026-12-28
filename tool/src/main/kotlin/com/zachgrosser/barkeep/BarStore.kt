@@ -1,0 +1,107 @@
+package com.zachgrosser.barkeep
+
+import java.io.File
+import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+// Everything the owner puts in. Recipes are only known by their key here; the recipes themselves
+// come with the app (RecipeLibrary).
+@Serializable
+data class Bar(
+    val bottles: List<Bottle> = emptyList(),
+    val bookmarks: Set<String> = emptySet(),
+    val recipeNotes: Map<String, String> = emptyMap(),
+    val recipesViewed: Map<String, Long> = emptyMap(),
+    // What recipes open in.
+    val units: Units = Units.Metric,
+    val bottleSort: BottleSort = BottleSort.Category,
+    val recipeSort: RecipeSort = RecipeSort.Category,
+)
+
+// One JSON file in the tool's private storage. [onBottles] gets the collection whenever it
+// changes, so the CSV can follow.
+class BarStore(filesDir: File, private val onBottles: (List<Bottle>) -> Unit = {}) {
+
+    private val file = File(filesDir, "bar.json")
+
+    suspend fun bar(): Bar = withContext(Dispatchers.IO) { lock.withLock { read() } }
+
+    suspend fun update(change: (Bar) -> Bar): Bar = withContext(Dispatchers.IO) {
+        val (before, after) = lock.withLock {
+            val before = read()
+            before to change(before).also { if (it != before) write(it) }
+        }
+        if (after != before) {
+            changes.value++
+            if (after.bottles != before.bottles) onBottles(after.bottles)
+        }
+        after
+    }
+
+    suspend fun add(candidate: Candidate, category: Category, owned: Boolean): Bottle {
+        val bottle = candidate.toBottle(newId(), category, owned, System.currentTimeMillis())
+        update { it.copy(bottles = it.bottles + bottle) }
+        return bottle
+    }
+
+    suspend fun edit(id: String, change: (Bottle) -> Bottle) {
+        update { bar -> bar.copy(bottles = bar.bottles.map { if (it.id == id) change(it) else it }) }
+    }
+
+    suspend fun remove(id: String) {
+        update { bar -> bar.copy(bottles = bar.bottles.filterNot { it.id == id }) }
+    }
+
+    suspend fun importCsv(text: String): Csv.ImportResult {
+        var result: Csv.ImportResult? = null
+        update { bar ->
+            val merged = Csv.merge(bar.bottles, text, ::newId, System.currentTimeMillis())
+            result = merged
+            bar.copy(bottles = merged.bottles)
+        }
+        return result!!
+    }
+
+    private fun read(): Bar {
+        if (!file.exists()) return Bar()
+        return runCatching { json.decodeFromString(Bar.serializer(), file.readText()) }.getOrElse {
+            // Keep an unreadable file instead of overwriting it on the next save.
+            file.renameTo(File(file.parentFile, "bar-unreadable-${System.currentTimeMillis()}.json"))
+            Bar()
+        }
+    }
+
+    private fun write(bar: Bar) = replaceFile(file, json.encodeToString(Bar.serializer(), bar))
+
+    companion object {
+        private val lock = Mutex()
+        private val json = Json {
+            ignoreUnknownKeys = true
+            coerceInputValues = true
+        }
+
+        // Bumped on every save, so open screens can reload.
+        private val changes = MutableStateFlow(0)
+        val changed: StateFlow<Int> = changes
+
+        fun newId(): String = UUID.randomUUID().toString()
+    }
+}
+
+// Written next to it first, so a crash halfway doesn't lose the old one.
+fun replaceFile(file: File, text: String) {
+    file.parentFile?.mkdirs()
+    val temp = File(file.parentFile, "${file.name}.tmp")
+    temp.writeText(text)
+    if (!temp.renameTo(file)) {
+        file.delete()
+        temp.renameTo(file)
+    }
+}
