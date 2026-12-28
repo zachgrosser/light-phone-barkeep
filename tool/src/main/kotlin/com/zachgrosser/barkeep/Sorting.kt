@@ -76,7 +76,7 @@ enum class RecipeView(val title: String, val detail: String, val empty: String) 
     All("Recipes", "Every cocktail", "No recipes yet."),
     CanMake("Can make now", "You have every bottle", "Nothing yet. Add your bottles to Collections and what you can make shows up here."),
     OneShort("One bottle short", "You're missing just one", "Nothing is one bottle away."),
-    Bookmarked("Bookmarked", "Only the ones you've starred", "Open a recipe and tap the star to keep it here."),
+    Bookmarked("Bookmarked", "Only the ones you've saved", "Open a recipe and tap the bookmark to keep it here."),
 }
 
 // Bookmarks stay on top whatever the order, and aren't repeated below.
@@ -96,11 +96,11 @@ fun sortRecipes(
         RecipeSort.Simplest -> list.sortedBy { it.ingredients.size }
         RecipeSort.Random -> list.shuffled(Random(seed))
     }
-    val (starred, rest) = named.partition { it.key in bookmarks }
+    val (saved, rest) = named.partition { it.key in bookmarks }
     val sections = if (sort == RecipeSort.Category) {
         Category.entries.map { c -> Section(c.title, rest.filter { it.category == c }) }
     } else {
-        listOf(Section(if (starred.isEmpty()) null else "Everything else", order(rest)))
+        listOf(Section(if (saved.isEmpty()) null else "Everything else", order(rest)))
     }
-    return (listOf(Section("Bookmarked", order(starred))) + sections).filter { it.items.isNotEmpty() }
+    return (listOf(Section("Bookmarked", order(saved))) + sections).filter { it.items.isNotEmpty() }
 }

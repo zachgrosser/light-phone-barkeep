@@ -14,7 +14,6 @@ import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.textentry.LightTextEditResult
 import com.thelightphone.sdk.ui.LightBarButton
-import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
 import com.thelightphone.sdk.ui.gridUnitsAsDp
@@ -138,8 +137,8 @@ internal fun RecipeContent(
     BarPage(
         title = recipe.category.title,
         onBack = onBack,
-        rightButton = LightBarButton.LightIcon(
-            icon = if (bookmarked) LightIcons.STAR else LightIcons.STAR_OUTLINE,
+        rightButton = LightBarButton.Icon(
+            painter = bookmarkPainter(filled = bookmarked),
             onClick = onBookmark,
             contentDescription = if (bookmarked) "Remove bookmark" else "Bookmark",
         ),

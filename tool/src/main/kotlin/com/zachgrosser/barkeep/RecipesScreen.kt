@@ -164,7 +164,7 @@ internal fun RecipesContent(
                 },
                 onClick = { onRecipe(recipe) },
                 trailing = if (recipe.key in state.bar.bookmarks) {
-                    { LightIcon(icon = LightIcons.STAR, contentDescription = "Bookmarked") }
+                    { BookmarkIcon() }
                 } else {
                     null
                 },
