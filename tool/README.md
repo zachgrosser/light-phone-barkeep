@@ -9,7 +9,7 @@ A home bar for the Light Phone III: the bottles you have, and what to make with 
 - **Add** with +: scan the barcode, type it, or type the name. Barkeep reads what it can out of the name (category, style, distiller, country, age, ABV, size) and shows it before anything is added. If you already have the bottle, it offers to add another one to it.
 - **A bottle's screen** counts how many are unopened and open. **Open one** and **Finished one** move them along and note the date. Below that are your rating and tasting notes, the details for its category, any details you add yourself, and the cocktails it's in. **Serve as** marks an aperitif or digestif, so searching for either finds them in any category.
 - **Recipes** works the same way, with bookmarked ones on top. It can also show just what you **can make now**, or what's **one bottle short**.
-- **A recipe's screen** can be switched between parts, metric and imperial at the bottom, and scales to 2, 4 or 8 drinks. Tap an ingredient to see the bottles you have for it. The bookmark at the top saves it.
+- **A recipe's screen** can be switched between parts, metric and imperial at the bottom, and scales to 2, 4 or 8 drinks. Ingredients are on the left and amounts on the right. Tap an ingredient to see the bottles you have for it. The bookmark at the top saves it.
 - **Search** copes with typos. In recipes it knows families, so "citrus" finds lemon, lime, grapefruit and orange.
 
 ## Categories

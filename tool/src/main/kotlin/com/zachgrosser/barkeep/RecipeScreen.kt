@@ -147,15 +147,16 @@ internal fun RecipeContent(
         Summary(recipe.name)
         recipe.lines(units, drinks).forEach { (ingredient, line) ->
             val fits = book.bottlesFor(ingredient, bar.bottles.filter { it.inStock })
-            ListRow(
-                title = line,
+            val (name, amount) = columns(line)
+            IngredientRow(
+                name = name,
+                amount = amount,
                 detail = when {
                     fits.isNotEmpty() -> fits.joinToString(", ") { it.name }
                     // Only worth saying once there's a collection to compare with.
                     bar.bottles.isNotEmpty() && book.needsBottle(ingredient) -> "Not in your collection"
                     else -> null
                 },
-                titleLines = Int.MAX_VALUE,
                 onClick = if (fits.isEmpty()) null else ({ onIngredient(fits) }),
             )
         }

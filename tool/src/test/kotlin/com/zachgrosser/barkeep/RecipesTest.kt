@@ -124,6 +124,27 @@ class RecipesTest {
         )
     }
 
+    @Test
+    fun splitsLinesIntoIngredientAndAmount() {
+        mapOf(
+            "60 ml white rum" to ("white rum" to "60 ml"),
+            "22.5ml lime juice" to ("lime juice" to "22.5 ml"),
+            "1 1/2 oz. gin" to ("gin" to "1 1/2 oz."),
+            "¾ oz simple syrup" to ("simple syrup" to "¾ oz"),
+            "3 parts white rum" to ("white rum" to "3 parts"),
+            "2 dashes Angostura bitters" to ("Angostura bitters" to "2 dashes"),
+            "2–3 dashes orange bitters" to ("orange bitters" to "2–3 dashes"),
+            "2 to 3 dashes orange bitters" to ("orange bitters" to "2 to 3 dashes"),
+            "1 slice of orange" to ("orange" to "1 slice"),
+            "1 sugar cube" to ("sugar cube" to "1"),
+            "4 × sugar cube" to ("sugar cube" to "4"),
+            "8 mint leaves" to ("mint leaves" to "8"),
+            "1 barspoon water (optional)" to ("water (optional)" to "1 barspoon"),
+            "soda water (to top)" to ("soda water" to "to top"),
+            "tonic" to ("tonic" to ""),
+        ).forEach { (line, sides) -> assertEquals(sides, columns(line), line) }
+    }
+
     // Matching bottles
 
     @Test

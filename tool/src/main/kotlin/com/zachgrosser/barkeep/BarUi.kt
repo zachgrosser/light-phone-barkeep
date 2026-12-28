@@ -124,7 +124,6 @@ fun ListRow(
     title: String,
     onClick: (() -> Unit)?,
     detail: String? = null,
-    titleLines: Int = 2,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val unit = 1.2f.gridUnitsAsDp()
@@ -139,7 +138,7 @@ fun ListRow(
             LightText(
                 text = title,
                 variant = LightTextVariant.Copy,
-                maxLines = titleLines,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 // In em, because the SDK scales the text to the screen but not a line height we pass.
                 lineHeight = 1.2.em,
@@ -152,6 +151,27 @@ fun ListRow(
             Spacer(Modifier.width(unit))
             Box(modifier = Modifier.height(unit * 2f), contentAlignment = Alignment.Center) { trailing() }
         }
+    }
+}
+
+// The ingredient on the left and how much of it on the right, so the amounts line up.
+@Composable
+fun IngredientRow(name: String, amount: String, detail: String?, onClick: (() -> Unit)?) {
+    val unit = 1.2f.gridUnitsAsDp()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.lightClickable(onClick = onClick) else Modifier)
+            .padding(top = unit * 0.5f, bottom = unit * 0.5f, end = unit),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            LightText(text = name, variant = LightTextVariant.Copy, lineHeight = 1.2.em)
+            if (detail != null) {
+                LightText(text = detail, variant = LightTextVariant.Detail, lighten = true, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        Spacer(Modifier.width(unit))
+        LightText(text = amount, variant = LightTextVariant.Copy, lineHeight = 1.2.em)
     }
 }
 

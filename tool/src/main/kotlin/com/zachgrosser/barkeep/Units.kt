@@ -29,6 +29,10 @@ enum class Pour(val ml: Double, vararg val names: String) {
 private val PLURALS = mapOf("dash" to "dashes", "splash" to "splashes", "pinch" to "pinches", "leaf" to "leaves")
 private val COUNTED = setOf("barspoon", "teaspoon", "tablespoon", "drop", "slice", "sprig", "cube", "wedge", "scoop", "piece")
 
+private fun counts(word: String): Boolean = word.lowercase().let {
+    it in PLURALS || it in PLURALS.values || it.removeSuffix("s") in COUNTED || it == "tsp" || it == "tbsp"
+}
+
 // One line of a recipe. [amount] is null for things like "soda water, to top".
 data class Ingredient(
     val amount: Double?,
@@ -42,9 +46,7 @@ data class Ingredient(
     // Without a counting word in front: "Angostura bitters".
     val name: String
         get() {
-            val first = rest.substringBefore(' ').lowercase()
-            val counting = first in PLURALS || first in PLURALS.values || first.removeSuffix("s") in COUNTED || first in setOf("tsp", "tbsp")
-            return if (counting && ' ' in rest) rest.substringAfter(' ').removePrefix("of ") else rest
+            return if (' ' in rest && counts(rest.substringBefore(' '))) rest.substringAfter(' ').removePrefix("of ") else rest
         }
 
     // "bourbon or rye"
@@ -126,6 +128,25 @@ fun Ingredient.show(units: Units, partMl: Double, drinks: Int = 1): String {
         Units.Imperial -> "oz"
     }
     return "${range(low, high, if (units == Units.Metric) ::milliliters else ::fraction)} $unit $rest$end"
+}
+
+private val LEADING_NUMBER = Regex("^[\\d¼½¾⅐-⅞][\\d¼½¾⅐-⅞./\\s]*(?:(?:-|–|to\\s)[\\d¼½¾⅐-⅞./\\s]+)?")
+private val ONLY_NOTE = Regex("^(.+?)\\s*\\((to top|top|to taste|to rinse|rinse)\\)$", RegexOption.IGNORE_CASE)
+
+// A shown line as the two sides of a table: "2 dashes orange bitters" is "orange bitters" and
+// "2 dashes", and "soda water (to top)" is "soda water" and "to top".
+fun columns(line: String): Pair<String, String> {
+    val number = LEADING_NUMBER.find(line)?.value
+        ?: return ONLY_NOTE.find(line)?.destructured?.let { (name, note) -> name to note } ?: (line to "")
+    var amount = number.trim()
+    var name = line.removePrefix(number).trim().removePrefix("× ")
+    if (name.startsWith("fl")) name = name.removePrefix("fl.").removePrefix("fl ").trim()
+    val word = name.substringBefore(' ')
+    if (' ' in name && (Pour.of(word) != null || counts(word))) {
+        amount += " $word"
+        name = name.substringAfter(' ').removePrefix("of ")
+    }
+    return name to amount
 }
 
 private fun range(low: Double, high: Double?, format: (Double) -> String) =
