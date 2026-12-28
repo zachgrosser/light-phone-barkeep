@@ -1,5 +1,7 @@
 package com.zachgrosser.barkeep
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,6 +13,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.em
 import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.LightViewModel
@@ -129,7 +132,7 @@ internal fun RecipeContent(
 ) {
     val bookmarked = recipe.key in bar.bookmarks
     BarPage(
-        title = recipe.category.title,
+        title = recipe.name,
         onBack = onBack,
         rightButton = LightBarButton.Icon(
             painter = bookmarkPainter(filled = bookmarked),
@@ -138,15 +141,13 @@ internal fun RecipeContent(
         ),
         bottomBar = { UnitsBar(units, onUnits) },
     ) {
-        Summary(recipe.name)
         recipe.lines(units).forEach { (ingredient, line) ->
             val fits = book.bottlesFor(ingredient, bar.bottles.filter { it.inStock })
             val (name, amount) = columns(line)
             IngredientRow(name, amount, onClick = if (fits.isEmpty()) null else ({ onIngredient(fits) }))
         }
         if (recipe.instructions.isNotEmpty()) {
-            ListHeading("Method")
-            Note(recipe.instructions)
+            Steps(recipe.instructions)
         }
         listOf("Glass" to recipe.glass, "Ice" to recipe.ice, "Garnish" to recipe.garnish)
             .filter { it.second.isNotEmpty() }
@@ -161,6 +162,21 @@ internal fun RecipeContent(
         }
         Field("Your notes", bar.recipeNotes[recipe.key].orEmpty(), "Less syrup next time…", onClick = onNotes)
         if (recipe.source.isNotEmpty()) Field("From", recipe.source, "", onClick = null)
+    }
+}
+
+// Set apart by space instead of a heading. Each line is a step, with a gap between them so it's
+// clear where one ends when they wrap.
+@Composable
+private fun Steps(instructions: String) {
+    val unit = 1f.gridUnitsAsDp()
+    Column(
+        modifier = Modifier.padding(top = unit * 1.5f, bottom = unit * 0.5f, end = unit),
+        verticalArrangement = Arrangement.spacedBy(unit * 0.5f),
+    ) {
+        instructions.lines().filter { it.isNotBlank() }.forEach { step ->
+            LightText(text = step.trim(), variant = LightTextVariant.Copy, lineHeight = 1.2.em)
+        }
     }
 }
 
