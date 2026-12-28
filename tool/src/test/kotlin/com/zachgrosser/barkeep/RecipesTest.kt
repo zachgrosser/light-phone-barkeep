@@ -193,7 +193,7 @@ class RecipesTest {
         val book = book("Mule" to "2 oz vodka|4 oz ginger beer", "Martini" to "2 oz gin|1/2 oz dry vermouth", "Gin Gin Mule" to "2 oz gin|1 oz ginger beer|1 oz lime juice")
         assertEquals(setOf("Martini", "Gin Gin Mule"), book.search("gin").map { it.name }.toSet())
         assertEquals(listOf("Gin Gin Mule"), book.search("gin citrus").map { it.name })
-        assertEquals("Old Fashioned", real.search("whiskey").single().name)
+        assertTrue(real.search("whiskey").any { it.name.startsWith("Old Fashioned") })
         assertEquals("Negroni", real.search("negrni").first().name)
     }
 

@@ -6,6 +6,7 @@ data class Recipe(
     // The ingredient lines as written, for whichever units the recipe has them in.
     val written: Map<Units, List<String>>,
     val instructions: String = "",
+    val substitutions: String = "",
     val background: String = "",
     val glass: String = "",
     val ice: String = "",
@@ -123,6 +124,7 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
                 category = category,
                 written = written,
                 instructions = cell("instructions"),
+                substitutions = cell("substitutions"),
                 background = cell("background"),
                 glass = cell("glass"),
                 ice = cell("ice"),

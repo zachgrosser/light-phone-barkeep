@@ -17,7 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SealedLightContext
@@ -124,6 +124,7 @@ fun ListRow(
     title: String,
     onClick: (() -> Unit)?,
     detail: String? = null,
+    titleLines: Int = 2,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val unit = 1.2f.gridUnitsAsDp()
@@ -138,9 +139,10 @@ fun ListRow(
             LightText(
                 text = title,
                 variant = LightTextVariant.Copy,
-                maxLines = 2,
+                maxLines = titleLines,
                 overflow = TextOverflow.Ellipsis,
-                lineHeight = 24.sp,
+                // In em, because the SDK scales the text to the screen but not a line height we pass.
+                lineHeight = 1.2.em,
             )
             detail?.takeIf { it.isNotEmpty() }?.let {
                 LightText(text = it, variant = LightTextVariant.Detail, lighten = true, maxLines = 2, overflow = TextOverflow.Ellipsis)

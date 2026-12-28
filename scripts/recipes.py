@@ -9,14 +9,20 @@ wrong. Afterwards run the tests, which check that every ingredient is in ingredi
 
 import csv
 import datetime
+import fractions
 import io
 import pathlib
+import re
 import sys
 import unicodedata
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "tool/src/main/assets/recipes.csv"
-COLUMNS = ["Name", "Category", "Parts", "Imperial", "Metric", "Instructions", "Background", "Glass", "Ice", "Garnish", "Tags", "Source", "Added"]
+COLUMNS = ["Name", "Category", "Parts", "Imperial", "Metric", "Instructions", "Substitutions", "Background", "Glass", "Ice", "Garnish", "Tags", "Source", "Added"]
 UNITS = ["Metric", "Imperial", "Parts"]
+HEADERS = {
+    "Ingredients (Metric)": "Metric", "Ingredients (Imperial)": "Imperial",
+    "Ingredients (Part)": "Parts", "Ingredients (Parts)": "Parts", "Steps": "Instructions",
+}
 CATEGORIES = ["Whisky", "Rum", "Gin", "Vodka", "Mezcal", "Brandy", "Wine", "Malt", "Liqueurs", "Bitters", "Other"]
 ALSO = {"whiskey": "Whisky", "whisk(e)y": "Whisky", "liqueur": "Liqueurs"}
 
@@ -26,10 +32,52 @@ def key(name):
     return "".join(c for c in plain if not unicodedata.combining(c))
 
 
+AMOUNT = re.compile(r"(\d+ \d+/\d+|\d+/\d+|\d*\.\d+|\d+)\s*(ml|cl|oz|parts?)?\b\s*(.*)", re.I)
+
+
+def amount(line):
+    """The number a line starts with, its unit and the rest: (60.0, "ml", "white rum")."""
+    match = AMOUNT.match(line.strip())
+    if not match:
+        return None, "", line
+    number = float(sum(fractions.Fraction(piece) for piece in match[1].split()))
+    return number, (match[2] or "").lower(), match[3]
+
+
+def poured(lines):
+    """Which lines are measured in ml, cl or oz, going by the other columns."""
+    known = [lines[units] for units in ("Metric", "Imperial") if units in lines]
+    return [any(amount(line)[1] for line in same) for same in zip(*known)]
+
+
+def name_parts(lines):
+    """Turns "3 white rum" into "3 parts white rum", but leaves "1 sugar cube" alone."""
+    out = []
+    for line, pour in zip(lines["Parts"], poured(lines)):
+        number, unit, rest = amount(line)
+        if pour and number is not None and not unit:
+            line = f"{line[:len(line) - len(rest)].strip()} {'part' if number <= 1 else 'parts'} {rest}"
+        out.append(line)
+    return out
+
+
+def disagreements(lines):
+    """Columns whose proportions are different drinks. Rounding, like 20 ml for 3/4 oz, is fine."""
+    out = []
+    names = list(lines)
+    for i, first in enumerate(names):
+        for second in names[i + 1:]:
+            pairs = [(amount(a), amount(b)) for a, b in zip(lines[first], lines[second])]
+            ratios = [a[0] / b[0] for a, b in pairs if a[1] and b[1] and a[0] and b[0]]
+            if ratios and max(ratios) / min(ratios) > 1.2:
+                out.append(f"{first} and {second}")
+    return out
+
+
 def read(path):
     with open(path, encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
-    return [{(k or "").strip().title(): (v or "").replace("\r\n", "\n").strip() for k, v in row.items() if isinstance(v, str)} for row in rows]
+    return [{HEADERS.get((k or "").strip().title(), (k or "").strip().title()): (v or "").replace("\r\n", "\n").strip() for k, v in row.items() if isinstance(v, str)} for row in rows]
 
 
 def main():
@@ -38,7 +86,10 @@ def main():
     rows = [row for row in read(sys.argv[1]) if any(row.values())]
     old = {key(row["Name"]): row for row in read(APP)}
 
-    problems, seen, recipes = [], set(), []
+    problems, warnings, seen, recipes = [], [], set(), []
+    unknown = sorted({column for row in rows for column in row if column and column not in COLUMNS})
+    if unknown:
+        problems.append(f"columns the app doesn't have: {', '.join(unknown)}")
     for number, row in enumerate(rows, start=1):
         name = row.get("Name", "")
         label = name or f"Recipe {number}"
@@ -56,6 +107,10 @@ def main():
         if len({len(written) for written in lines.values()}) > 1:
             counts = ", ".join(f"{len(written)} in {units}" for units, written in lines.items())
             problems.append(f"{label}: the columns don't have the same number of ingredients ({counts})")
+        elif "Parts" in lines and len(lines) > 1:
+            lines["Parts"] = name_parts(lines)
+            row["Parts"] = "\n".join(lines["Parts"])
+        warnings += [f"{label}: {pair} have different proportions" for pair in disagreements(lines)]
         seen.add(key(name))
         added = row.get("Added") or old.get(key(name), {}).get("Added") or datetime.date.today().isoformat()
         recipes.append({**{c: row.get(c, "") for c in COLUMNS}, "Category": category, "Added": added})
@@ -80,6 +135,8 @@ def main():
     for title, names in groups.items():
         if names:
             print(f"{title}: {', '.join(names)}")
+    for warning in warnings:
+        print(f"Check {warning}")
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ Recipes live in [`src/main/assets/recipes.csv`](src/main/assets/recipes.csv), on
 | Name | Keep it the same once it's published: bookmarks and notes go by name |
 | Category | One of the categories above |
 | Parts, Imperial, Metric | The whole ingredient list in each, one per line and in the same order: `22.5 ml lime juice`, `2 dashes orange bitters`, `soda water (to top)`. Write `bourbon or rye` when either works, and `(optional)` when it can be left out |
-| Instructions, Background, Glass, Ice, Garnish, Source | Leave empty what you don't need, and it isn't shown |
+| Instructions, Substitutions, Background, Glass, Ice, Garnish, Source | Leave empty what you don't need, and it isn't shown |
 | Tags | Separated by commas, for search |
 | Added | Filled in by the script |
 
@@ -50,7 +50,7 @@ scripts/recipes.py ~/Downloads/recipes.csv
 ./gradlew :tool:testDebugUnitTest -DlightSdk.toolOnly=true
 ```
 
-The script takes the whole sheet, checks it and says what's new, changed or removed. The tests fail if an ingredient isn't in [`ingredients.csv`](src/main/assets/ingredients.csv), so add it there:
+The script takes the whole sheet, checks it and says what's new, changed or removed. It also accepts Steps for Instructions, headings like Ingredients (Metric), and parts without the word (`3 white rum`), and points out columns whose proportions don't match. The tests fail if an ingredient isn't in [`ingredients.csv`](src/main/assets/ingredients.csv), so add it there:
 
 | Column | |
 |---|---|

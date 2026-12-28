@@ -155,6 +155,7 @@ internal fun RecipeContent(
                     bar.bottles.isNotEmpty() && book.needsBottle(ingredient) -> "Not in your collection"
                     else -> null
                 },
+                titleLines = Int.MAX_VALUE,
                 onClick = if (fits.isEmpty()) null else ({ onIngredient(fits) }),
             )
         }
@@ -167,6 +168,10 @@ internal fun RecipeContent(
         listOf("Glass" to recipe.glass, "Ice" to recipe.ice, "Garnish" to recipe.garnish)
             .filter { it.second.isNotEmpty() }
             .forEach { (label, value) -> Field(label, value, "", onClick = null) }
+        if (recipe.substitutions.isNotEmpty()) {
+            ListHeading("Substitutions")
+            Note(recipe.substitutions)
+        }
         if (recipe.background.isNotEmpty()) {
             ListHeading("Background")
             Note(recipe.background)

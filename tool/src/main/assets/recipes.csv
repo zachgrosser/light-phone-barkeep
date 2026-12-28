@@ -1,24 +1,26 @@
-Name,Category,Parts,Imperial,Metric,Instructions,Background,Glass,Ice,Garnish,Tags,Source,Added
-Daiquiri,Rum,"2 parts white rum
-1 part lime juice
-3/4 part simple syrup","2 oz white rum
+Name,Category,Parts,Imperial,Metric,Instructions,Substitutions,Background,Glass,Ice,Garnish,Tags,Source,Added
+Daiquiri,Rum,"3 parts white rum
+2 parts lime juice
+1 part simple syrup","2 oz white rum
 1 oz lime juice
 3/4 oz simple syrup","60 ml white rum
 30 ml lime juice
-22.5 ml simple syrup","Shake everything with ice until very cold.
-Strain into a chilled coupe.",,Coupe,None,Lime wheel,"classic, sour",,2026-12-28
+20 ml simple syrup","Shake with ice and strain
+Garnish with lime","Different rums can work great here too, like Gold Rum",Created by Jennings Stockton Cox Jr. while working as an engineer in Cuba.,,,,,,2026-12-28
 Negroni,Gin,"1 part gin
 1 part Campari
 1 part sweet vermouth","1 oz gin
 1 oz Campari
 1 oz sweet vermouth","30 ml gin
 30 ml Campari
-30 ml sweet vermouth","Stir with ice.
-Strain over a large cube.",,Rocks,Large cube,Orange peel,"classic, bitter",,2026-12-28
-Old Fashioned,Whisky,,"2 oz bourbon or rye
+30 ml sweet vermouth","Build in glass over a large ice cube
+Garnish with an orange peel","Campari is an Italian bitter, any other Bitter works great here too.",,,,,,,2026-12-28
+Old Fashioned: Classic,Whisky,"1 part bourbon or rye
 1 sugar cube
-2 dashes Angostura bitters
-1 barspoon water (optional)","60 ml bourbon or rye
+2 dashes Angostura bitters","2 oz bourbon or rye
 1 sugar cube
-2 dashes Angostura bitters
-1 barspoon water (optional)",,,Rocks,Large cube,Orange peel,classic,,2026-12-28
+2 dashes Angostura bitters","60 ml bourbon or rye
+1 sugar cube
+2 dashes Angostura bitters","Stir with ice
+Strain over a large ice cube
+Garnish with an orange peel",,"In the late 1800s, as cocktails became more complex, drinkers accustomed to simpler cocktails began to ask bartenders for something, ""old fashioned,"" like the pre-1850s drinks they were used to.",,,,,,2026-12-28
