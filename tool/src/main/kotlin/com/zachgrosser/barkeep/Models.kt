@@ -8,13 +8,13 @@ import kotlinx.serialization.Serializable
 // [extras] are the details only some bottles have, and [styles] the ones offered in the picker.
 enum class Category(val title: String, val extras: List<String>, val styles: List<String>, private vararg val also: String) {
     Whiskey(
-        "Whisk(e)y",
+        "Whisky",
         listOf(AGE, BARREL, "Mash bill", "Cask strength"),
         listOf(
             "Bourbon", "Rye", "Tennessee", "American single malt", "Single malt Scotch", "Blended Scotch",
             "Irish whiskey", "Japanese", "Canadian",
         ),
-        "whiskey", "whisky", "bourbon", "rye", "scotch",
+        "whiskey", "whisk(e)y", "whiskies", "bourbon", "rye", "scotch",
     ),
     Rum(
         "Rum",

@@ -17,7 +17,8 @@ import unicodedata
 APP = pathlib.Path(__file__).resolve().parent.parent / "tool/src/main/assets/recipes.csv"
 COLUMNS = ["Name", "Category", "Parts", "Imperial", "Metric", "Instructions", "Background", "Glass", "Ice", "Garnish", "Tags", "Source", "Added"]
 UNITS = ["Metric", "Imperial", "Parts"]
-CATEGORIES = ["Whisk(e)y", "Rum", "Gin", "Vodka", "Mezcal", "Brandy", "Wine", "Malt", "Liqueurs", "Bitters", "Other"]
+CATEGORIES = ["Whisky", "Rum", "Gin", "Vodka", "Mezcal", "Brandy", "Wine", "Malt", "Liqueurs", "Bitters", "Other"]
+ALSO = {"whiskey": "Whisky", "whisk(e)y": "Whisky", "liqueur": "Liqueurs"}
 
 
 def key(name):
@@ -41,7 +42,8 @@ def main():
     for number, row in enumerate(rows, start=1):
         name = row.get("Name", "")
         label = name or f"Recipe {number}"
-        category = next((c for c in CATEGORIES if c.lower() == row.get("Category", "").lower()), None)
+        wanted = row.get("Category", "").lower()
+        category = ALSO.get(wanted) or next((c for c in CATEGORIES if c.lower() == wanted), None)
         if not name:
             problems.append(f"{label}: no name")
         if key(name) in seen:

@@ -1,13 +1,13 @@
 Ingredient,Also,Bottle,Matches,Groups
-whiskey,whisky,Whisk(e)y,,
-bourbon,bourbon whiskey,Whisk(e)y,bourbon,whiskey
-rye,rye whiskey; rye whisky,Whisk(e)y,rye,whiskey
-scotch,scotch whisky; blended scotch,Whisk(e)y,scotch,whiskey
-islay scotch,islay whisky; islay single malt; smoky scotch; peated scotch,Whisk(e)y,islay; peated; smoky,whiskey
-irish whiskey,,Whisk(e)y,irish,whiskey
-japanese whisky,,Whisk(e)y,japanese,whiskey
-tennessee whiskey,,Whisk(e)y,tennessee,whiskey
-canadian whisky,,Whisk(e)y,canadian,whiskey
+whiskey,whisky,Whisky,,
+bourbon,bourbon whiskey,Whisky,bourbon,whiskey
+rye,rye whiskey; rye whisky,Whisky,rye,whiskey
+scotch,scotch whisky; blended scotch,Whisky,scotch,whiskey
+islay scotch,islay whisky; islay single malt; smoky scotch; peated scotch,Whisky,islay; peated; smoky,whiskey
+irish whiskey,,Whisky,irish,whiskey
+japanese whisky,,Whisky,japanese,whiskey
+tennessee whiskey,,Whisky,tennessee,whiskey
+canadian whisky,,Whisky,canadian,whiskey
 rum,,Rum,,
 white rum,light rum; silver rum,Rum,white; silver; light; blanco; blanc; plata,
 gold rum,golden rum; amber rum,Rum,gold; golden; amber; aged,

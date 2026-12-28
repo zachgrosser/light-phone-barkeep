@@ -88,6 +88,11 @@ class CollectionTest {
         assertEquals(1, wished.buy(0).sealed)
     }
 
+    @Test
+    fun whiskyCanBeSpelledAnyWay() {
+        listOf("Whisky", "whiskey", "Whisk(e)y", "Whiskies").forEach { assertEquals(Category.Whiskey, Category.parse(it)) }
+    }
+
     // Sorting
 
     private val some = listOf(
@@ -100,7 +105,7 @@ class CollectionTest {
 
     @Test
     fun sorts() {
-        assertEquals(listOf("Whisk(e)y", "Gin"), sortBottles(some, BottleSort.Category, 0).map { it.title })
+        assertEquals(listOf("Whisky", "Gin"), sortBottles(some, BottleSort.Category, 0).map { it.title })
         assertEquals(listOf("3", "2", "1"), order(BottleSort.Category))
         assertEquals(listOf("3", "1", "2"), order(BottleSort.Name))
         assertEquals(listOf("1", "3", "2"), order(BottleSort.Newest))

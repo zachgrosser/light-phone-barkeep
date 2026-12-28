@@ -16,7 +16,7 @@ A home bar for the Light Phone III: the bottles you have, and what to make with 
 
 | Category | Styles offered |
 |---|---|
-| Whisk(e)y | Bourbon, Rye, Tennessee, American single malt, Single malt Scotch, Blended Scotch, Irish whiskey, Japanese, Canadian |
+| Whisky | Bourbon, Rye, Tennessee, American single malt, Single malt Scotch, Blended Scotch, Irish whiskey, Japanese, Canadian |
 | Rum | White, Gold, Aged, Dark, Jamaican, Demerara, Overproof, Agricole, Spiced, Cachaça |
 | Gin | London dry, Old Tom, Plymouth, Navy strength, Contemporary, Genever, Sloe |
 | Vodka | Potato, Grain, Fruit, Other |
