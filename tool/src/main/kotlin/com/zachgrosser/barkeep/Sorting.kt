@@ -12,7 +12,7 @@ enum class BottleSort(val title: String, val detail: String) {
     Viewed("Recently viewed", "Last looked at first"),
     Opened("Recently opened", "Last opened first"),
     OpenLongest("Open longest", "What to finish next"),
-    AlmostOut("Almost out & finished", "What you're running low on"),
+    AlmostOut("Running low", "Almost out & finished"),
     Rating("Rating", "Your favorites first"),
     Age("Age", "Oldest whiskies, rums and so on first"),
     Abv("Strength", "Highest ABV first"),

@@ -199,7 +199,7 @@ private fun bottleDetail(bottle: Bottle, state: CollectionState, now: Long): Str
         BottleSort.Abv -> if (bottle.abv.isEmpty()) "" else "${bottle.abv}%"
         else -> ""
     }
-    // In Almost out it's the heading already.
+    // In Running low it's the heading already.
     val tag = if (bottle.dontBuyAgain && (state.sort != BottleSort.AlmostOut || state.view != BottleView.All || state.query.isNotEmpty())) DONT_BUY else ""
     return listOf(style, sorted, stock, tag).filter { it.isNotEmpty() }.joinToString(" · ")
 }
