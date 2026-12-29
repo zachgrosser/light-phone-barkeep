@@ -211,7 +211,7 @@ class RecipesTest {
     fun aStyleOfWineGetsItsOwnHeading() {
         val recipes = RecipeBook.parseRecipes("Name,Category,Imperial\nKir,Wine,5 oz white wine\nBellini,Sparkling,5 oz prosecco\nMartini,Gin,2 oz gin")
         assertEquals(Category.Wine, recipes.first { it.name == "Bellini" }.category)
-        assertEquals(listOf("Gin", "Wine", "Sparkling"), sortRecipes(recipes, RecipeSort.Category, emptySet(), emptyMap(), 1).map { it.title })
+        assertEquals(listOf("Gin", "Sparkling", "Wine"), sortRecipes(recipes, RecipeSort.Category, emptySet(), emptyMap(), 1).map { it.title })
     }
 
     @Test

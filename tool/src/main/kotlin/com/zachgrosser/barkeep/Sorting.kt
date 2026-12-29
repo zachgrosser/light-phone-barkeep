@@ -98,9 +98,7 @@ fun sortRecipes(
     }
     val saved = named.filter { it.key in bookmarks }
     val sections = if (sort == RecipeSort.Category) {
-        Category.entries.flatMap { c ->
-            named.filter { it.category == c }.groupBy { it.section }.map { (title, items) -> Section(title, items) }.sortedBy { it.title != c.title }
-        }
+        named.groupBy { it.section }.map { (title, items) -> Section(title, items) }.sortedBy { it.title }
     } else {
         listOf(Section(if (saved.isEmpty()) null else "All recipes", order(named)))
     }
