@@ -363,8 +363,11 @@ class CollectionTest {
 
     @Test
     fun sorts() {
-        assertEquals(listOf("Whisky", "Gin"), sortBottles(some, BottleSort.Category, 0).map { it.title })
-        assertEquals(listOf("3", "2", "1"), order(BottleSort.Category))
+        assertEquals(listOf("Gin", "Whisky"), sortBottles(some, BottleSort.Category, 0).map { it.title })
+        assertEquals(listOf("1", "3", "2"), order(BottleSort.Category))
+        val every = Category.entries.map { Bottle(it.name, it.name, it) }
+        val titles = "Bitters, Brandy, Gin, Liqueurs, Malt, Mezcal, Rum, Vodka, Whisky, Wine, Other"
+        assertEquals(titles, sortBottles(every, BottleSort.Category, 0).joinToString { it.title.orEmpty() })
         assertEquals(listOf("3", "1", "2"), order(BottleSort.Name))
         assertEquals(listOf("1", "3", "2"), order(BottleSort.Newest))
         assertEquals(listOf("2", "3", "1"), order(BottleSort.Oldest))

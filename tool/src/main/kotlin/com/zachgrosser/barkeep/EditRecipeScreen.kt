@@ -36,7 +36,7 @@ class EditRecipeViewModel(private val store: BarStore, private val library: Reci
                     it.copy(
                         own = bar.ownRecipes.firstOrNull { r -> r.key == key },
                         recipe = book.recipes.firstOrNull { r -> r.key == key },
-                        headings = (Category.entries.map { c -> c.title } + book.recipes.map { r -> r.section }).distinct().sorted(),
+                        headings = (Category.entries.map { c -> c.title } + book.recipes.map { r -> r.section }).distinct().sortedWith(Category.order),
                     )
                 }
             }

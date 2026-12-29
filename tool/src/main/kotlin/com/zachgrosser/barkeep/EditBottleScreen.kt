@@ -201,7 +201,7 @@ class EditBottleScreen(sealedActivity: SealedLightActivity, private val id: Stri
     }
 
     private fun pickCategory(bottle: Bottle) {
-        navigateTo({ ChoiceScreen(it, "Category", Category.entries.map { c -> Choice(c.name, c.title) }, bottle.category.name) }) { name ->
+        navigateTo({ ChoiceScreen(it, "Category", Category.listed.map { c -> Choice(c.name, c.title) }, bottle.category.name) }) { name ->
             viewModel.edit { it.copy(category = Category.valueOf(name)) }
         }
     }

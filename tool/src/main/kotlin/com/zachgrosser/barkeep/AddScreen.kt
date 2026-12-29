@@ -247,7 +247,7 @@ class PreviewScreen(sealedActivity: SealedLightActivity, private val name: Strin
     }
 
     private fun pickCategory(then: ((Category) -> Unit)?) {
-        navigateTo({ ChoiceScreen(it, "What is it?", Category.entries.map { c -> Choice(c.name, c.title) }) }) { picked ->
+        navigateTo({ ChoiceScreen(it, "What is it?", Category.listed.map { c -> Choice(c.name, c.title) }) }) { picked ->
             val category = Category.valueOf(picked)
             if (then != null) then(category) else viewModel.setCategory(category)
         }

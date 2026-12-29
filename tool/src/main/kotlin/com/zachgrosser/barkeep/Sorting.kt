@@ -46,7 +46,7 @@ fun sortBottles(bottles: List<Bottle>, sort: BottleSort, seed: Int): List<Sectio
         return listOf(Section(null, with.sortedByDescending { value(it) }), Section(missing, without))
     }
     return when (sort) {
-        BottleSort.Category -> Category.entries.map { c -> Section(c.title, named.filter { it.category == c }) }
+        BottleSort.Category -> Category.listed.map { c -> Section(c.title, named.filter { it.category == c }) }
         BottleSort.Name -> listOf(Section(null, named))
         BottleSort.Newest -> listOf(Section(null, named.sortedByDescending { it.addedAt }))
         BottleSort.Oldest -> listOf(Section(null, named.sortedBy { it.addedAt }))
@@ -113,7 +113,7 @@ fun sortRecipes(
     }
     val saved = named.filter { it.key in bookmarks }
     val sections = if (sort == RecipeSort.Category) {
-        named.groupBy { it.section }.map { (title, items) -> Section(title, items) }.sortedBy { it.title }
+        named.groupBy { it.section }.map { (title, items) -> Section(title, items) }.sortedWith(compareBy(Category.order) { it.title.orEmpty() })
     } else {
         listOf(Section(if (saved.isEmpty()) null else "All recipes", order(named)))
     }

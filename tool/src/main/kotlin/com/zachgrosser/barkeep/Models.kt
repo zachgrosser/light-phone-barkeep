@@ -75,6 +75,10 @@ enum class Category(val title: String, val extras: List<String>, val styles: Lis
     fun styled(text: String): String = styles.firstOrNull { it.equals(text.trim(), ignoreCase = true) } ?: text.trim()
 
     companion object {
+        // Alphabetical, with Other at the end.
+        val order: Comparator<String> = compareBy({ it == Other.title }, { it })
+        val listed: List<Category> get() = entries.sortedWith(compareBy(order) { it.title })
+
         fun parse(text: String?): Category? {
             val wanted = text?.trim().orEmpty()
             if (wanted.isEmpty()) return null

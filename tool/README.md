@@ -16,16 +16,16 @@ A home bar for the Light Phone III: the bottles you have, and what to make with 
 
 | Category | Styles offered |
 |---|---|
-| Whisky | Bourbon, Rye, Tennessee, American Single Malt, Single Malt Scotch, Blended Scotch, Irish Whiskey, Japanese, Canadian |
-| Rum | White, Gold, Aged, Dark, Jamaican, Demerara, Overproof, Agricole, Spiced, Cachaça |
-| Gin | London Dry, Old Tom, Plymouth, Navy Strength, Contemporary, Genever, Sloe |
-| Vodka | Potato, Grain, Fruit, Other |
-| Mezcal | Mezcal, and Blanco, Reposado and Añejo Tequila |
-| Brandy | Cognac, Armagnac, Apple Brandy, Calvados, Pisco |
-| Wine | Red, White, Orange, Rosé, Sparkling, Dessert, Fortified, Aromatized |
-| Malt | Lager, Ale, Stout, Malt Liquor |
-| Liqueurs | Amaro, Orange, Maraschino, Herbal, Elderflower, Coffee, Amaretto, Cream, Fruit |
 | Bitters | Aromatic, Orange, Creole, Chocolate, Celery |
+| Brandy | Cognac, Armagnac, Apple Brandy, Calvados, Pisco |
+| Gin | London Dry, Old Tom, Plymouth, Navy Strength, Contemporary, Genever, Sloe |
+| Liqueurs | Amaro, Orange, Maraschino, Herbal, Elderflower, Coffee, Amaretto, Cream, Fruit |
+| Malt | Lager, Ale, Stout, Malt Liquor |
+| Mezcal | Mezcal, and Blanco, Reposado and Añejo Tequila |
+| Rum | White, Gold, Aged, Dark, Jamaican, Demerara, Overproof, Agricole, Spiced, Cachaça |
+| Vodka | Potato, Grain, Fruit, Other |
+| Whisky | Bourbon, Rye, Tennessee, American Single Malt, Single Malt Scotch, Blended Scotch, Irish Whiskey, Japanese, Canadian |
+| Wine | Red, White, Orange, Rosé, Sparkling, Dessert, Fortified, Aromatized |
 | Other | Absinthe, Pastis, Aquavit, Sake |
 
 You can type your own style too. Wine also has a **Type**, because recipes need to tell a sweet vermouth from a dry one.
