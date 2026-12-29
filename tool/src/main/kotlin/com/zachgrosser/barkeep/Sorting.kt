@@ -12,6 +12,7 @@ enum class BottleSort(val title: String, val detail: String) {
     Viewed("Recently viewed", "Last looked at first"),
     Opened("Recently opened", "Last opened first"),
     OpenLongest("Open longest", "What to finish next"),
+    AlmostOut("Almost out", "What to buy more of"),
     Rating("Rating", "Your favorites first"),
     Age("Age", "Oldest whiskies, rums and so on first"),
     Abv("Strength", "Highest ABV first"),
@@ -52,6 +53,12 @@ fun sortBottles(bottles: List<Bottle>, sort: BottleSort, seed: Int): List<Sectio
         BottleSort.Viewed -> ranked("Not viewed yet") { b -> b.viewedAt.takeIf { it > 0 }?.toDouble() }
         BottleSort.Opened -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble() }
         BottleSort.OpenLongest -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble()?.unaryMinus() }
+        // Emptiest first. With another one behind it there's no rush.
+        BottleSort.AlmostOut -> {
+            val (open, sealed) = named.partition { it.owned && it.opened > 0 }
+            val (spare, last) = open.sortedBy { it.level }.partition { it.opened + it.sealed > 1 }
+            listOf(Section(null, last), Section("You have another", spare), Section("Not open", sealed))
+        }
         BottleSort.Rating -> ranked("Not rated") { b -> b.rating.takeIf { it > 0 }?.toDouble() }
         BottleSort.Age -> ranked("No age") { it.age }
         BottleSort.Abv -> ranked("No ABV") { numberIn(it.abv) }

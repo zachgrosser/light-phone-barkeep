@@ -177,12 +177,19 @@ private fun bottleDetail(bottle: Bottle, state: CollectionState, now: Long): Str
     }
     val sorted = when (state.sort) {
         BottleSort.Opened, BottleSort.OpenLongest -> openFor(bottle.openedAt, now)
+        BottleSort.AlmostOut -> if (bottle.owned && bottle.opened > 0) left(bottle) else ""
         BottleSort.Rating -> if (bottle.rating > 0) "${bottle.rating} of 10" else ""
         BottleSort.Age -> bottle.details[AGE].orEmpty()
         BottleSort.Abv -> if (bottle.abv.isEmpty()) "" else "${bottle.abv}%"
         else -> ""
     }
     return listOf(style, sorted, stock).filter { it.isNotEmpty() }.joinToString(" · ")
+}
+
+private fun left(bottle: Bottle) = when (bottle.level) {
+    0 -> "Empty"
+    100 -> "Full"
+    else -> "${bottle.level}% left"
 }
 
 class BottleListScreen(sealedActivity: SealedLightActivity, private val view: BottleView, private val sort: BottleSort) :

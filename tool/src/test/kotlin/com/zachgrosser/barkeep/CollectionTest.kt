@@ -12,7 +12,7 @@ import kotlinx.coroutines.runBlocking
 
 class CollectionTest {
 
-    private val names = BottleNames.parse(File("src/main/assets/producers.csv").readText(), File("src/main/assets/bottles.csv").readText())
+    private val names = BottleNames.parse(File("src/main/assets/producers.csv").readText(), File("src/main/assets/bottles.csv").readText(), File("src/main/assets/labels.csv").readText())
 
     // Reading names
 
@@ -56,6 +56,79 @@ class CollectionTest {
         assertEquals("Sparkling", names.read("Pol Roger Champagne").style)
     }
 
+    // Name to what it should say: category, style, made of, region, country, vintage.
+    private fun facts(name: String) = names.read(name).let { c ->
+        listOf(c.category?.title.orEmpty(), c.style, Labels.madeOfLabel(c.category)?.let { c.details[it] }.orEmpty(), c.region, c.country, c.details[VINTAGE].orEmpty())
+            .joinToString("|")
+    }
+
+    @Test
+    fun readsWineLabels() {
+        mapOf(
+            "Ridge Lytton Springs Zinfandel 2021" to "Wine|Red|Zinfandel|California|United States|2021",
+            "Domaine Tempier Bandol Rosé 2022" to "Wine|Rosé||Provence|France|2022",
+            "William Fèvre Chablis 2020" to "Wine|White|Chardonnay|Burgundy|France|2020",
+            "Sancerre Rouge 2019" to "Wine|Red||Loire|France|2019",
+            "Cloudy Bay Sauvignon Blanc" to "Wine|White|Sauvignon Blanc|Marlborough|New Zealand|",
+            "Marques de Riscal Rioja Reserva 2017" to "Wine|Red|Tempranillo|Rioja|Spain|2017",
+            "Veuve Clicquot Brut Rosé" to "Wine|Sparkling||Champagne|France|",
+            "Vietti Barolo Castiglione 2018" to "Wine|Red|Nebbiolo|Piedmont|Italy|2018",
+            "Gravner Ribolla Gialla Orange Wine" to "Wine|Orange|Ribolla Gialla|||",
+            "Chateau Montelena Cabernet Sauvignon 2016" to "Wine|Red|Cabernet Sauvignon|Napa Valley|United States|2016",
+            "White Zinfandel" to "Wine|Rosé|Zinfandel|||",
+            "Cotes du Rhone Blanc" to "Wine|White||Rhône|France|",
+            "Bourgogne Pinot Noir, since 1859" to "Wine|Red|Pinot Noir|Burgundy|France|",
+            "Graham's 20 Year Old Tawny Port" to "Wine|Fortified||Douro|Portugal|",
+        ).let { all -> assertEquals(all.values.joinToString("\n"), all.keys.joinToString("\n", transform = ::facts)) }
+        assertEquals("Port", names.read("Graham's 20 Year Old Tawny Port").details[TYPE])
+        assertEquals("Champagne", names.read("Veuve Clicquot").details[TYPE])
+    }
+
+    @Test
+    fun readsEverythingElsesLabels() {
+        mapOf(
+            "Islay Mist 10" to "Whisky|Single Malt Scotch||Islay|Scotland|",
+            "Unknown Speyside Blended Malt" to "Whisky|Blended Scotch||Speyside|Scotland|",
+            "Mystery Highland Single Malt Scotch Whisky" to "Whisky|Single Malt Scotch||Highlands|Scotland|",
+            "Benromach Mystery Cask" to "Whisky|Single Malt Scotch||Speyside|Scotland|",
+            "Bourbon Barrel Aged Imperial Stout" to "Malt|Stout||||",
+            "Rey Campero Tepextate" to "Mezcal|Mezcal|Tepeztate|Oaxaca|Mexico|",
+            "Village Espadín from Oaxaca" to "Mezcal||Espadín|Oaxaca|Mexico|",
+            "Small Farm Potato Vodka" to "Vodka|Potato|Potato|||",
+            "Barbados Pot Still Rum 2009" to "Rum||Pot still||Barbados|",
+            "Local Hazy IPA" to "Malt|Ale||||",
+            "Orval" to "Malt|Ale|||Belgium|",
+            "Crème de Cassis de Dijon" to "Liqueurs|Fruit|Blackcurrant||France|",
+            "Some Coffee Liqueur" to "Liqueurs|Coffee|Coffee|||",
+            "Black Walnut Bitters" to "Bitters||Walnut|||",
+            "Dassai 45 Junmai Daiginjo" to "Other|Sake||Yamaguchi|Japan|",
+            "Nardini Grappa" to "Brandy|Grappa|Grape pomace|Veneto|Italy|",
+            "Navy Strength Gin" to "Gin|Navy Strength||||",
+            "Four Roses" to "Whisky|Bourbon||Kentucky|United States|",
+        ).let { all -> assertEquals(all.values.joinToString("\n"), all.keys.joinToString("\n", transform = ::facts)) }
+    }
+
+    // A name that only sounds like a wine, or a place.
+    @Test
+    fun ordinaryWordsDoNotCount() {
+        listOf("Mystery Bottle", "Orange Ridge", "Highland Red", "Uncle Zebulon's Moonlight", "Grandma's Port").forEach { assertEquals("", names.read(it).category?.title.orEmpty(), it) }
+        assertEquals("Gin", names.read("Domaine Gin aged in Bordeaux casks").category?.title)
+        assertEquals("Ginger", names.read("Domaine de Canton").style)
+        assertEquals("Whisky", names.read("Macallan 25 Year Old Sherry Oak").category?.title)
+        assertEquals("Bitters", names.read("Angostura Cocoa Bitters").category?.title)
+        assertEquals("Sangiovese", names.read("Antinori Tignanello 2019").details["Grape"])
+    }
+
+    @Test
+    fun spellsLabelsRight() {
+        assertEquals("Ridge Zinfandel 2021", names.corrected("Ridge Zinfendel 2021"))
+        assertEquals("Trimbach Riesling", names.corrected("Trimbach Reisling"))
+        // What's right already stays the way it is.
+        val right = Csv.table(File("src/main/assets/bottles.csv").readText()).map { it.getValue("name") } +
+            Csv.table(File("src/main/assets/producers.csv").readText()).map { it.getValue("producer") } + "Santa Barbara Gin" + "Chianti Classico"
+        assertEquals(right, right.map(names::corrected))
+    }
+
     // Everything producers.csv says has to be something the pickers offer.
     @Test
     fun producersUseKnownStyles() {
@@ -64,6 +137,10 @@ class CollectionTest {
             category == null || (row.getValue("type").isNotEmpty() && row["type"] !in WINE_TYPES)
         }
         assertEquals(emptyList(), odd)
+        Csv.table(File("src/main/assets/labels.csv").readText()).forEach { row ->
+            assertTrue(Category.parse(row["category"]) != null && row.getValue("type").let { it.isEmpty() || it in WINE_TYPES }, "$row")
+            if (row["category"] == "Wine") assertTrue(row.getValue("style").let { it.isEmpty() || it in Category.Wine.styles }, "$row")
+        }
     }
 
     // Quantities
@@ -248,6 +325,14 @@ class CollectionTest {
     )
 
     private fun order(sort: BottleSort) = sortBottles(some, sort, 1).flatMap { it.items }.map { it.id }
+
+    @Test
+    fun almostOutStartsWithWhatToBuy() {
+        fun open(id: String, level: Int, sealed: Int = 0) = Bottle(id, id, Category.Gin, sealed = sealed, opened = 1, openedAt = 1, level = level)
+        val shelf = listOf(open("half", 50), open("spare", 5, sealed = 1), open("low", 10), Bottle("new", "new", Category.Gin), open("full", 100))
+        val sections = sortBottles(shelf, BottleSort.AlmostOut, 1).map { s -> s.title to s.items.map { it.id } }
+        assertEquals(listOf(null to listOf("low", "half", "full"), "You have another" to listOf("spare"), "Not open" to listOf("new")), sections)
+    }
 
     @Test
     fun sorts() {

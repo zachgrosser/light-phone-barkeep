@@ -1,0 +1,584 @@
+Category,Name,Also,Style,Type,Made of,Region,Country,Alone
+Wine,Cabernet Sauvignon,Cabernet; Cab Sauv,Red,,Cabernet Sauvignon,,,
+Wine,Cabernet Franc,,Red,,Cabernet Franc,,,
+Wine,Merlot,,Red,,Merlot,,,
+Wine,Pinot Noir,Spätburgunder; Pinot Nero,Red,,Pinot Noir,,,
+Wine,Pinot Meunier,Meunier,Red,,Pinot Meunier,,,
+Wine,Syrah,,Red,,Syrah,,,
+Wine,Shiraz,,Red,,Shiraz,,,
+Wine,Petite Sirah,,Red,,Petite Sirah,,,
+Wine,Grenache,,Red,,Grenache,,,
+Wine,Garnacha,,Red,,Garnacha,,,
+Wine,Mourvèdre,Monastrell; Mataro,Red,,Mourvèdre,,,
+Wine,Zinfandel,Old Vine Zinfandel; Old Vines Zinfandel,Red,,Zinfandel,,,
+Wine,Primitivo,,Red,,Primitivo,,,
+Wine,Malbec,,Red,,Malbec,,,
+Wine,Petit Verdot,,Red,,Petit Verdot,,,
+Wine,Carménère,,Red,,Carménère,,,
+Wine,Tempranillo,Tinta de Toro; Tinto Fino,Red,,Tempranillo,,,
+Wine,Mencía,,Red,,Mencía,,,
+Wine,Bobal,,Red,,Bobal,,,
+Wine,Graciano,,Red,,Graciano,,,
+Wine,Carignan,Cariñena; Carignane,Red,,Carignan,,,
+Wine,Cinsault,Cinsaut,Red,,Cinsault,,,
+Wine,Pinotage,,Red,,Pinotage,,,
+Wine,Gamay,,Red,,Gamay,,,
+Wine,Tannat,,Red,,Tannat,,,
+Wine,Trousseau,,Red,,Trousseau,,,
+Wine,Poulsard,,Red,,Poulsard,,,
+Wine,Sangiovese,,Red,,Sangiovese,,,
+Wine,Nebbiolo,,Red,,Nebbiolo,,,
+Wine,Barbera,,Red,,Barbera,,,
+Wine,Dolcetto,,Red,,Dolcetto,,,
+Wine,Corvina,,Red,,Corvina,,,
+Wine,Montepulciano,,Red,,Montepulciano,,,
+Wine,Nero d'Avola,,Red,,Nero d'Avola,,,
+Wine,Aglianico,,Red,,Aglianico,,,
+Wine,Negroamaro,,Red,,Negroamaro,,,
+Wine,Nerello Mascalese,,Red,,Nerello Mascalese,,,
+Wine,Frappato,,Red,,Frappato,,,
+Wine,Lagrein,,Red,,Lagrein,,,
+Wine,Cannonau,,Red,,Cannonau,,,
+Wine,Touriga Nacional,,Red,,Touriga Nacional,,,
+Wine,Baga,,Red,,Baga,,,
+Wine,Blaufränkisch,Lemberger,Red,,Blaufränkisch,,,
+Wine,Zweigelt,,Red,,Zweigelt,,,
+Wine,Xinomavro,,Red,,Xinomavro,,,
+Wine,Agiorgitiko,,Red,,Agiorgitiko,,,
+Wine,Saperavi,,Red,,Saperavi,,,
+Wine,Chardonnay,,White,,Chardonnay,,,
+Wine,Sauvignon Blanc,Fumé Blanc; Sauv Blanc,White,,Sauvignon Blanc,,,
+Wine,Riesling,,White,,Riesling,,,
+Wine,Pinot Grigio,,White,,Pinot Grigio,,,
+Wine,Pinot Gris,,White,,Pinot Gris,,,
+Wine,Pinot Blanc,Pinot Bianco; Weissburgunder,White,,Pinot Blanc,,,
+Wine,Chenin Blanc,Chenin; Steen,White,,Chenin Blanc,,,
+Wine,Viognier,,White,,Viognier,,,
+Wine,Marsanne,,White,,Marsanne,,,
+Wine,Roussanne,,White,,Roussanne,,,
+Wine,Grenache Blanc,Garnacha Blanca,White,,Grenache Blanc,,,
+Wine,Sémillon,,White,,Sémillon,,,
+Wine,Gewürztraminer,,White,,Gewürztraminer,,,
+Wine,Grüner Veltliner,Grüner,White,,Grüner Veltliner,,,
+Wine,Albariño,Alvarinho,White,,Albariño,,,
+Wine,Verdejo,,White,,Verdejo,,,
+Wine,Godello,,White,,Godello,,,
+Wine,Viura,Macabeo,White,,Viura,,,
+Wine,Melon de Bourgogne,,White,,Melon de Bourgogne,,,
+Wine,Aligoté,,White,,Aligoté,,,
+Wine,Picpoul,Piquepoul,White,,Picpoul,,,
+Wine,Savagnin,,White,,Savagnin,,,
+Wine,Silvaner,Sylvaner,White,,Silvaner,,,
+Wine,Furmint,,White,,Furmint,,,
+Wine,Assyrtiko,,White,,Assyrtiko,,,
+Wine,Vermentino,Rolle,White,,Vermentino,,,
+Wine,Garganega,,White,,Garganega,,,
+Wine,Fiano,,White,,Fiano,,,
+Wine,Falanghina,,White,,Falanghina,,,
+Wine,Verdicchio,,White,,Verdicchio,,,
+Wine,Arneis,,White,,Arneis,,,
+Wine,Cortese,,White,,Cortese,,,
+Wine,Trebbiano,,White,,Trebbiano,,,
+Wine,Friulano,,White,,Friulano,,,
+Wine,Ribolla Gialla,,White,,Ribolla Gialla,,,
+Wine,Carricante,,White,,Carricante,,,
+Wine,Grillo,,White,,Grillo,,,
+Wine,Torrontés,,White,,Torrontés,,,
+Wine,Moscatel,,,,Moscatel,,,
+Wine,Muscat,,,,Muscat,,,
+Wine,Moscato,,,,Moscato,,,
+Wine,Glera,,Sparkling,,Glera,,,
+Wine,White Zinfandel,White Zin,Rosé,,Zinfandel,,,
+Wine,Bordeaux,Bordeaux Supérieur,Red,,,Bordeaux,France,
+Wine,Médoc,Haut-Médoc,Red,,,Bordeaux,France,
+Wine,Margaux,,Red,,,Bordeaux,France,
+Wine,Pauillac,,Red,,,Bordeaux,France,
+Wine,Saint-Julien,St Julien,Red,,,Bordeaux,France,
+Wine,Saint-Estèphe,St Estèphe,Red,,,Bordeaux,France,
+Wine,Moulis,Moulis-en-Médoc,Red,,,Bordeaux,France,
+Wine,Listrac,Listrac-Médoc,Red,,,Bordeaux,France,
+Wine,Pessac-Léognan,,Red,,,Bordeaux,France,
+Wine,Saint-Émilion,St Émilion; Saint-Émilion Grand Cru,Red,,,Bordeaux,France,
+Wine,Pomerol,Lalande-de-Pomerol,Red,,,Bordeaux,France,
+Wine,Fronsac,,Red,,,Bordeaux,France,
+Wine,Entre-Deux-Mers,,White,,,Bordeaux,France,
+Wine,Sauternes,,Dessert,,,Bordeaux,France,
+Wine,Barsac,,Dessert,,,Bordeaux,France,
+Wine,Burgundy,Bourgogne,,,,Burgundy,France,
+Wine,Chablis,Petit Chablis; Chablis Premier Cru; Chablis Grand Cru,White,,Chardonnay,Burgundy,France,
+Wine,Gevrey-Chambertin,Chambertin,Red,,Pinot Noir,Burgundy,France,
+Wine,Morey-Saint-Denis,Morey St Denis,Red,,Pinot Noir,Burgundy,France,
+Wine,Chambolle-Musigny,Musigny,Red,,Pinot Noir,Burgundy,France,
+Wine,Vougeot,Clos de Vougeot; Clos Vougeot,Red,,Pinot Noir,Burgundy,France,
+Wine,Vosne-Romanée,,Red,,Pinot Noir,Burgundy,France,
+Wine,Nuits-Saint-Georges,Nuits St Georges,Red,,Pinot Noir,Burgundy,France,
+Wine,Aloxe-Corton,,Red,,Pinot Noir,Burgundy,France,
+Wine,Corton-Charlemagne,,White,,Chardonnay,Burgundy,France,
+Wine,Côte de Nuits,Côte de Nuits-Villages,Red,,Pinot Noir,Burgundy,France,
+Wine,Côte de Beaune,Côte de Beaune-Villages,,,,Burgundy,France,
+Wine,Hautes-Côtes de Beaune,Hautes-Côtes de Nuits,,,,Burgundy,France,
+Wine,Beaune,,,,,Burgundy,France,
+Wine,Pommard,,Red,,Pinot Noir,Burgundy,France,
+Wine,Volnay,,Red,,Pinot Noir,Burgundy,France,
+Wine,Meursault,,White,,Chardonnay,Burgundy,France,
+Wine,Puligny-Montrachet,Montrachet,White,,Chardonnay,Burgundy,France,
+Wine,Chassagne-Montrachet,,White,,Chardonnay,Burgundy,France,
+Wine,Santenay,,Red,,Pinot Noir,Burgundy,France,
+Wine,Mercurey,,Red,,Pinot Noir,Burgundy,France,
+Wine,Givry,,Red,,Pinot Noir,Burgundy,France,
+Wine,Rully,,,,,Burgundy,France,
+Wine,Montagny,,White,,Chardonnay,Burgundy,France,
+Wine,Mâcon,Mâcon-Villages; Mâconnais,White,,Chardonnay,Burgundy,France,
+Wine,Pouilly-Fuissé,Saint-Véran; St Véran; Viré-Clessé,White,,Chardonnay,Burgundy,France,
+Wine,Beaujolais,Beaujolais-Villages; Beaujolais Nouveau,Red,,Gamay,Beaujolais,France,
+Wine,Morgon,,Red,,Gamay,Beaujolais,France,
+Wine,Fleurie,,Red,,Gamay,Beaujolais,France,
+Wine,Moulin-à-Vent,,Red,,Gamay,Beaujolais,France,
+Wine,Brouilly,Côte de Brouilly,Red,,Gamay,Beaujolais,France,
+Wine,Chiroubles,Chénas; Juliénas; Régnié,Red,,Gamay,Beaujolais,France,
+Wine,Champagne,,Sparkling,Champagne,,Champagne,France,
+Wine,Crémant d'Alsace,,Sparkling,Crémant,,Alsace,France,
+Wine,Crémant de Bourgogne,,Sparkling,Crémant,,Burgundy,France,
+Wine,Crémant de Loire,,Sparkling,Crémant,,Loire,France,
+Wine,Crémant de Limoux,Blanquette de Limoux,Sparkling,Crémant,,Languedoc,France,
+Wine,Crémant du Jura,,Sparkling,Crémant,,Jura,France,
+Wine,Alsace,Vin d'Alsace,,,,Alsace,France,
+Wine,Loire,Val de Loire,,,,Loire,France,
+Wine,Sancerre,,White,,Sauvignon Blanc,Loire,France,
+Wine,Pouilly-Fumé,,White,,Sauvignon Blanc,Loire,France,
+Wine,Menetou-Salon,Quincy; Reuilly,White,,Sauvignon Blanc,Loire,France,
+Wine,Muscadet,Muscadet Sèvre et Maine,White,,Melon de Bourgogne,Loire,France,
+Wine,Vouvray,Montlouis; Montlouis-sur-Loire,White,,Chenin Blanc,Loire,France,
+Wine,Savennières,,White,,Chenin Blanc,Loire,France,
+Wine,Chinon,Bourgueil; Saint-Nicolas-de-Bourgueil,Red,,Cabernet Franc,Loire,France,
+Wine,Saumur-Champigny,,Red,,Cabernet Franc,Loire,France,
+Wine,Saumur,Touraine; Anjou,,,,Loire,France,
+Wine,Coteaux du Layon,Quarts de Chaume; Bonnezeaux,Dessert,,Chenin Blanc,Loire,France,
+Wine,Côtes du Rhône,Côtes du Rhône-Villages; Côte du Rhône,Red,,,Rhône,France,
+Wine,Châteauneuf-du-Pape,,Red,,,Rhône,France,
+Wine,Gigondas,Vacqueyras; Rasteau; Cairanne,Red,,,Rhône,France,
+Wine,Côte-Rôtie,Cornas,Red,,Syrah,Rhône,France,
+Wine,Hermitage,Crozes-Hermitage,Red,,Syrah,Rhône,France,
+Wine,Saint-Joseph,St Joseph,Red,,Syrah,Rhône,France,
+Wine,Condrieu,Château-Grillet,White,,Viognier,Rhône,France,
+Wine,Ventoux,Luberon,Red,,,Rhône,France,
+Wine,Tavel,,Rosé,,,Rhône,France,
+Wine,Provence,Côtes de Provence; Coteaux d'Aix-en-Provence,Rosé,,,Provence,France,
+Wine,Bandol,,Red,,Mourvèdre,Provence,France,
+Wine,Languedoc,Corbières; Minervois; Faugères; Saint-Chinian; Pic Saint-Loup; Fitou,Red,,,Languedoc,France,
+Wine,Pays d'Oc,,,,,Languedoc,France,
+Wine,Picpoul de Pinet,,White,,Picpoul,Languedoc,France,
+Wine,Roussillon,Côtes du Roussillon; Côtes du Roussillon-Villages; Collioure,Red,,,Roussillon,France,
+Wine,Banyuls,Maury,Fortified,,,Roussillon,France,
+Wine,Cahors,,Red,,Malbec,Southwest France,France,
+Wine,Madiran,,Red,,Tannat,Southwest France,France,
+Wine,Jurançon,,,,,Southwest France,France,
+Wine,Monbazillac,,Dessert,,,Southwest France,France,
+Wine,Arbois,Jura; Côtes du Jura,,,,Jura,France,
+Wine,Vin Jaune,Château-Chalon,White,,Savagnin,Jura,France,
+Wine,Savoie,Vin de Savoie,,,,Savoie,France,
+Wine,Corsica,Patrimonio; Vin de Corse,,,,Corsica,France,
+Wine,Barolo,Barbaresco,Red,,Nebbiolo,Piedmont,Italy,
+Wine,Langhe,,,,,Piedmont,Italy,
+Wine,Langhe Nebbiolo,Nebbiolo d'Alba,Red,,Nebbiolo,Piedmont,Italy,
+Wine,Barbera d'Asti,Barbera d'Alba,Red,,Barbera,Piedmont,Italy,
+Wine,Dolcetto d'Alba,,Red,,Dolcetto,Piedmont,Italy,
+Wine,Gavi,Gavi di Gavi,White,,Cortese,Piedmont,Italy,
+Wine,Roero Arneis,,White,,Arneis,Piedmont,Italy,
+Wine,Moscato d'Asti,,Sparkling,,Moscato,Piedmont,Italy,
+Wine,Asti Spumante,,Sparkling,,Moscato,Piedmont,Italy,
+Wine,Brachetto d'Acqui,,Sparkling,,Brachetto,Piedmont,Italy,
+Wine,Barolo Chinato,,Aromatized,,Nebbiolo,Piedmont,Italy,
+Wine,Franciacorta,,Sparkling,,,Lombardy,Italy,
+Wine,Valtellina,Sforzato di Valtellina,Red,,Nebbiolo,Lombardy,Italy,
+Wine,Prosecco,Valdobbiadene; Conegliano Valdobbiadene,Sparkling,Prosecco,Glera,Veneto,Italy,
+Wine,Valpolicella,Valpolicella Ripasso; Ripasso,Red,,,Veneto,Italy,
+Wine,Amarone,Amarone della Valpolicella,Red,,,Veneto,Italy,
+Wine,Recioto della Valpolicella,,Dessert,,,Veneto,Italy,
+Wine,Soave,Soave Classico,White,,Garganega,Veneto,Italy,
+Wine,Bardolino,,Red,,,Veneto,Italy,
+Wine,Lugana,,White,,,Lombardy,Italy,
+Wine,Alto Adige,Südtirol,,,,Alto Adige,Italy,
+Wine,Trentino,,,,,Trentino,Italy,
+Wine,Trento DOC,,Sparkling,,,Trentino,Italy,
+Wine,Friuli,Collio; Colli Orientali,,,,Friuli,Italy,
+Wine,Lambrusco,,Sparkling,,Lambrusco,Emilia-Romagna,Italy,
+Wine,Chianti,Chianti Classico; Chianti Classico Riserva; Chianti Rufina,Red,,Sangiovese,Tuscany,Italy,
+Wine,Brunello di Montalcino,Brunello; Rosso di Montalcino,Red,,Sangiovese,Tuscany,Italy,
+Wine,Vino Nobile di Montepulciano,Rosso di Montepulciano,Red,,Sangiovese,Tuscany,Italy,
+Wine,Morellino di Scansano,,Red,,Sangiovese,Tuscany,Italy,
+Wine,Tignanello,,Red,,Sangiovese,Tuscany,Italy,
+Wine,Bolgheri,Super Tuscan,Red,,,Tuscany,Italy,
+Wine,Toscana,Tuscany,Red,,,Tuscany,Italy,
+Wine,Vernaccia di San Gimignano,,White,,Vernaccia,Tuscany,Italy,
+Wine,Vin Santo,,Dessert,,,Tuscany,Italy,
+Wine,Montefalco Sagrantino,Sagrantino di Montefalco,Red,,Sagrantino,Umbria,Italy,
+Wine,Orvieto,,White,,,Umbria,Italy,
+Wine,Verdicchio dei Castelli di Jesi,,White,,Verdicchio,Marche,Italy,
+Wine,Montepulciano d'Abruzzo,,Red,,Montepulciano,Abruzzo,Italy,
+Wine,Cerasuolo d'Abruzzo,,Rosé,,Montepulciano,Abruzzo,Italy,
+Wine,Trebbiano d'Abruzzo,,White,,Trebbiano,Abruzzo,Italy,
+Wine,Frascati,,White,,,Lazio,Italy,
+Wine,Taurasi,,Red,,Aglianico,Campania,Italy,
+Wine,Greco di Tufo,,White,,Greco,Campania,Italy,
+Wine,Fiano di Avellino,,White,,Fiano,Campania,Italy,
+Wine,Aglianico del Vulture,,Red,,Aglianico,Basilicata,Italy,
+Wine,Salento,Puglia,,,,Puglia,Italy,
+Wine,Salice Salentino,,Red,,Negroamaro,Puglia,Italy,
+Wine,Primitivo di Manduria,,Red,,Primitivo,Puglia,Italy,
+Wine,Etna Rosso,,Red,,Nerello Mascalese,Sicily,Italy,
+Wine,Etna Bianco,,White,,Carricante,Sicily,Italy,
+Wine,Cerasuolo di Vittoria,,Red,,"Nero d'Avola, Frappato",Sicily,Italy,
+Wine,Terre Siciliane,Sicilia,,,,Sicily,Italy,
+Wine,Marsala,,Fortified,Marsala,,Sicily,Italy,
+Wine,Vermentino di Sardegna,Vermentino di Gallura,White,,Vermentino,Sardinia,Italy,
+Wine,Cannonau di Sardegna,,Red,,Cannonau,Sardinia,Italy,
+Wine,Rioja,Rioja Alta; Rioja Alavesa,Red,,Tempranillo,Rioja,Spain,
+Wine,Ribera del Duero,,Red,,Tempranillo,Ribera del Duero,Spain,
+Wine,Bierzo,,Red,,Mencía,Bierzo,Spain,
+Wine,Ribeira Sacra,,Red,,Mencía,Galicia,Spain,
+Wine,Valdeorras,,White,,Godello,Galicia,Spain,
+Wine,Rías Baixas,,White,,Albariño,Galicia,Spain,
+Wine,Rueda,,White,,Verdejo,Rueda,Spain,
+Wine,Priorat,Priorato; Montsant,Red,,,Catalonia,Spain,
+Wine,Penedès,,,,,Catalonia,Spain,
+Wine,Corpinnat,Clàssic Penedès,Sparkling,,,Catalonia,Spain,
+Wine,Cava,,Sparkling,Cava,,Catalonia,Spain,
+Wine,Jumilla,Yecla,Red,,Monastrell,Murcia,Spain,
+Wine,Campo de Borja,Calatayud,Red,,Garnacha,Aragón,Spain,
+Wine,Navarra,,,,,Navarra,Spain,
+Wine,Txakoli,Txakolina; Getariako Txakolina,White,,,Basque Country,Spain,
+Wine,Jerez,,,,,Jerez,Spain,
+Wine,Manzanilla,,Fortified,Fino Sherry,Palomino,Jerez,Spain,
+Wine,Fino en Rama,,Fortified,Fino Sherry,Palomino,Jerez,Spain,
+Wine,Pedro Ximénez,,Fortified,Sherry,Pedro Ximénez,,Spain,
+Wine,Vinho Verde,,White,,,Vinho Verde,Portugal,
+Wine,Dão,,Red,,,Dão,Portugal,
+Wine,Bairrada,,Red,,Baga,Bairrada,Portugal,
+Wine,Alentejo,Alentejano,Red,,,Alentejo,Portugal,
+Wine,Porto,Tawny Port; Ruby Port; Vintage Port; Late Bottled Vintage; LBV Port; White Port,Fortified,Port,,Douro,Portugal,
+Wine,Madeira,,Fortified,Madeira,,Madeira,Portugal,
+Wine,Mosel,Mosel-Saar-Ruwer; Moselle,White,,Riesling,Mosel,Germany,
+Wine,Rheingau,,White,,Riesling,Rheingau,Germany,
+Wine,Rheinhessen,,,,,Rheinhessen,Germany,
+Wine,Nahe,,,,,Nahe,Germany,
+Wine,Pfalz,,,,,Pfalz,Germany,
+Wine,Franken,,,,,Franken,Germany,
+Wine,Wachau,Kamptal; Kremstal; Smaragd; Federspiel,White,,,Lower Austria,Austria,
+Wine,Burgenland,,,,,Burgenland,Austria,
+Wine,Tokaji Aszú,Tokay,Dessert,,Furmint,Tokaj,Hungary,
+Wine,Tokaji,,,,Furmint,Tokaj,Hungary,
+Wine,Egri Bikavér,Bull's Blood,Red,,,Eger,Hungary,
+Wine,Santorini,,White,,Assyrtiko,Santorini,Greece,
+Wine,Naoussa,,Red,,Xinomavro,Naoussa,Greece,
+Wine,Nemea,,Red,,Agiorgitiko,Nemea,Greece,
+Wine,Kakheti,,,,,Kakheti,Georgia,
+Wine,Bekaa Valley,Bekaa,Red,,,Bekaa Valley,Lebanon,
+Wine,Napa Valley,,,,,Napa Valley,United States,
+Wine,Oakville,Rutherford; Stags Leap District; Howell Mountain; Spring Mountain; Mount Veeder; Diamond Mountain,Red,,,Napa Valley,United States,
+Wine,Carneros,Los Carneros,,,,Carneros,United States,
+Wine,Sonoma County,Sonoma Coast; Sonoma Valley; Sonoma Mountain,,,,Sonoma,United States,
+Wine,Russian River Valley,Alexander Valley; Dry Creek Valley; Knights Valley,,,,Sonoma,United States,
+Wine,Anderson Valley,,,,,Mendocino,United States,
+Wine,Paso Robles,,,,,Paso Robles,United States,
+Wine,Santa Ynez Valley,Santa Maria Valley; Sta. Rita Hills; Santa Rita Hills,,,,Santa Barbara,United States,
+Wine,Santa Lucia Highlands,,,,,Monterey,United States,
+Wine,Santa Cruz Mountains,,,,,Santa Cruz Mountains,United States,
+Wine,Willamette Valley,Dundee Hills; Eola-Amity Hills; Yamhill-Carlton; Chehalem Mountains,,,,Willamette Valley,United States,
+Wine,Columbia Valley,Walla Walla Valley; Yakima Valley; Red Mountain; Horse Heaven Hills,,,,Washington,United States,
+Wine,Finger Lakes,,,,,Finger Lakes,United States,
+Wine,Okanagan Valley,Okanagan,,,,Okanagan Valley,Canada,
+Wine,Niagara Peninsula,,,,,Niagara Peninsula,Canada,
+Wine,Mendoza,Uco Valley; Valle de Uco; Luján de Cuyo,,,,Mendoza,Argentina,
+Wine,Cafayate,,,,,Salta,Argentina,
+Wine,Colchagua Valley,Colchagua,Red,,,Colchagua Valley,Chile,
+Wine,Maipo Valley,Maipo,Red,,,Maipo Valley,Chile,
+Wine,Casablanca Valley,,,,,Casablanca Valley,Chile,
+Wine,Itata,Itata Valley,,,,Itata Valley,Chile,
+Wine,Barossa Valley,Barossa,Red,,,Barossa Valley,Australia,
+Wine,McLaren Vale,,Red,,,McLaren Vale,Australia,
+Wine,Coonawarra,,Red,,,Coonawarra,Australia,
+Wine,Clare Valley,,,,,Clare Valley,Australia,
+Wine,Eden Valley,,,,,Eden Valley,Australia,
+Wine,Margaret River,,,,,Margaret River,Australia,
+Wine,Yarra Valley,,,,,Yarra Valley,Australia,
+Wine,Adelaide Hills,,,,,Adelaide Hills,Australia,
+Wine,Hunter Valley,,,,,Hunter Valley,Australia,
+Wine,Rutherglen,,,,,Rutherglen,Australia,
+Wine,Marlborough,,,,,Marlborough,New Zealand,
+Wine,Central Otago,,,,,Central Otago,New Zealand,
+Wine,Hawke's Bay,,,,,Hawke's Bay,New Zealand,
+Wine,Martinborough,,,,,Martinborough,New Zealand,
+Wine,Stellenbosch,,,,,Stellenbosch,South Africa,
+Wine,Swartland,,,,,Swartland,South Africa,
+Wine,Franschhoek,,,,,Franschhoek,South Africa,
+Wine,Walker Bay,Hemel-en-Aarde,,,,Walker Bay,South Africa,
+Wine,Napa,,,,,Napa Valley,United States,no
+Wine,Sonoma,Russian River,,,,Sonoma,United States,no
+Wine,Mendocino,,,,,Mendocino,United States,no
+Wine,Lodi,,,,,Lodi,United States,no
+Wine,Santa Barbara,Santa Barbara County,,,,Santa Barbara,United States,no
+Wine,Monterey,,,,,Monterey,United States,no
+Wine,Central Coast,Sierra Foothills; California,,,,California,United States,no
+Wine,Oregon,,,,,Oregon,United States,no
+Wine,Washington,Walla Walla,,,,Washington,United States,no
+Wine,Graves,,Red,,,Bordeaux,France,no
+Wine,Rhône,,,,,Rhône,France,no
+Wine,Piedmont,Piemonte,,,,Piedmont,Italy,no
+Wine,Veneto,,,,,Veneto,Italy,no
+Wine,Etna,Sicily,,,,Sicily,Italy,no
+Wine,Sardinia,Sardegna,,,,Sardinia,Italy,no
+Wine,Asti,,,,,Piedmont,Italy,no
+Wine,Toro,,Red,,Tempranillo,Toro,Spain,no
+Wine,Galicia,,,,,Galicia,Spain,no
+Wine,Douro,,Red,,,Douro,Portugal,no
+Wine,Port,,Fortified,Port,,Douro,Portugal,no
+Wine,Patagonia,,,,,Patagonia,Argentina,no
+Wine,Salta,,,,,Salta,Argentina,no
+Wine,Tasmania,,,,,Tasmania,Australia,no
+Wine,Victoria,,,,,Victoria,Australia,no
+Wine,South Australia,,,,,South Australia,Australia,no
+Wine,Tokaj,,,,,Tokaj,Hungary,no
+Wine,Red Wine,Vin Rouge; Vino Rosso; Vino Tinto; Red Blend; GSM,Red,,,,,
+Wine,White Wine,Vin Blanc; Vino Bianco; Vino Blanco; White Blend,White,,,,,
+Wine,Rosé Wine,Vin Gris,Rosé,,,,,
+Wine,Orange Wine,Skin Contact; Ramato; Skin-Fermented,Orange,,,,,
+Wine,Sparkling Wine,Spumante; Frizzante; Sekt; Pét-Nat; Pétillant Naturel; Méthode Traditionnelle; Méthode Champenoise; Metodo Classico; Cap Classique,Sparkling,,,,,
+Wine,Blanc de Blancs,Blanc de Noirs; Brut; Brut Nature; Extra Brut; Brut Rosé,Sparkling,,,,,
+Wine,Crémant,,Sparkling,Crémant,,,,
+Wine,Dessert Wine,Late Harvest; Ice Wine; Eiswein; Beerenauslese; Trockenbeerenauslese; Vendange Tardive; Vendanges Tardives; Sélection de Grains Nobles; Passito; Recioto,Dessert,,,,,
+Wine,Kabinett,Spätlese; Auslese; Grosses Gewächs,White,,,,,
+Wine,Château,Domaine; Bodega; Bodegas; Weingut; Tenuta; Cantina; Fattoria; Podere; Winery; Vineyard; Vineyards; Wine Cellars; Vigneron; Vignoble; Quinta,,,,,,
+Wine,Premier Cru,Grand Cru; 1er Cru; Grand Vin; Vieilles Vignes; Old Vines; Cru Classé; Riserva,,,,,,
+Wine,Red,Rouge; Rosso; Tinto; Claret,Red,,,,,no
+Wine,White,Blanc; Blanche; Bianco; Blanco; Branco,White,,,,,no
+Wine,Rosé,Rosato; Rosado,Rosé,,,,,no
+Wine,Sparkling,,Sparkling,,,,,no
+Whisky,Islay,,Single Malt Scotch,,,Islay,Scotland,
+Whisky,Speyside,,Single Malt Scotch,,,Speyside,Scotland,
+Whisky,Campbeltown,,Single Malt Scotch,,,Campbeltown,Scotland,
+Whisky,Blended Malt,Blended Malt Scotch; Vatted Malt,Blended Scotch,,,,,
+Whisky,Blended Grain,Single Grain,,,,,,
+Whisky,Single Pot Still,Pure Pot Still,Irish Whiskey,,,,Ireland,
+Whisky,Single Malt,,Single Malt,,,,,
+Whisky,American Single Malt,,American Single Malt,,,,United States,
+Whisky,Straight Bourbon,Kentucky Bourbon; Small Batch Bourbon,Bourbon,,,,United States,
+Whisky,Kentucky Straight,,,,,Kentucky,United States,
+Whisky,Tennessee Sour Mash,,Tennessee,,,Tennessee,United States,
+Whisky,Sour Mash,,,,,,United States,
+Whisky,Moonshine,White Dog; Corn Whiskey,,,,,United States,
+Rum,Navy Rum,,Dark,,,,,
+Rum,Agricole,Rhum Vieux; Rhum Blanc,Agricole,,,,,
+Rum,Guyana,Demerara; Guyanese,Demerara,,,,Guyana,
+Rum,Clairin,,,,,,Haiti,
+Rum,Ron Añejo,,Aged,,,,,
+Rum,Pure Single Rum,,,,,,,
+Gin,London Dry,London Dry Gin,London Dry,,,,,
+Gin,Old Tom,,Old Tom,,,,,
+Gin,Navy Strength,,Navy Strength,,,,,
+Gin,Genever,Jenever; Oude Genever; Jonge Genever,Genever,,,,Netherlands,
+Gin,Sloe Gin,,Sloe,,,,,
+Mezcal,Espadín,,,,Espadín,,Mexico,
+Mezcal,Tobalá,,,,Tobalá,,Mexico,
+Mezcal,Tepeztate,Tepextate,,,Tepeztate,,Mexico,
+Mezcal,Cuishe,Madrecuishe; Bicuishe,,,Cuishe,,Mexico,
+Mezcal,Arroqueño,,,,Arroqueño,,Mexico,
+Mezcal,Jabalí,,,,Jabalí,,Mexico,
+Mezcal,Cupreata,Papalote,,,Cupreata,,Mexico,
+Mezcal,Tobaziche,,,,Tobaziche,,Mexico,
+Mezcal,Blue Weber,Blue Weber Agave; Agave Azul,,,Blue Weber,,Mexico,
+Mezcal,Cristalino,,Añejo Tequila,,,,Mexico,
+Mezcal,Ensamble,,,,Several,,Mexico,
+Mezcal,Oaxaca,Santiago Matatlán; San Luis del Río; Santa Catarina Minas; Sola de Vega; Miahuatlán,,,,Oaxaca,Mexico,
+Mezcal,Jalisco,Los Altos; Arandas; Amatitán,,,,Jalisco,Mexico,
+Mezcal,Raicilla,,Raicilla,,,Jalisco,Mexico,
+Mezcal,Sotol,,Sotol,,,,Mexico,
+Mezcal,Bacanora,,Bacanora,,,Sonora,Mexico,
+Brandy,Grande Champagne,Fine Champagne; Petite Champagne,Cognac,,,Cognac,France,
+Brandy,Borderies,Fins Bois,Cognac,,,Cognac,France,
+Brandy,Bas-Armagnac,Ténarèze,Armagnac,,,Armagnac,France,
+Brandy,Calvados,Pays d'Auge; Domfrontais,Calvados,,Apple,Normandy,France,
+Brandy,Applejack,,Apple Brandy,,Apple,,United States,
+Brandy,Grappa,,Grappa,,Grape pomace,,Italy,
+Brandy,Marc de Bourgogne,,Marc,,Grape pomace,Burgundy,France,
+Brandy,Marc de Champagne,,Marc,,Grape pomace,Champagne,France,
+Brandy,Brandy de Jerez,,,,,Jerez,Spain,
+Brandy,Kirsch,Kirschwasser,Eau-de-Vie,,Cherry,,,
+Brandy,Poire Williams,Pear Brandy; Williams Pear,Eau-de-Vie,,Pear,,,
+Brandy,Slivovitz,Plum Brandy; Mirabelle; Šljivovica,Eau-de-Vie,,Plum,,,
+Brandy,Framboise Eau-de-Vie,,Eau-de-Vie,,Raspberry,,,
+Brandy,Eau-de-Vie,,Eau-de-Vie,,,,,
+Brandy,Pálinka,,,,,,Hungary,
+Brandy,Singani,,,,Muscat,,Bolivia,
+Brandy,Quebranta,Mosto Verde; Acholado,Pisco,,,,Peru,
+Malt,IPA,India Pale Ale; Double IPA; Hazy IPA; West Coast IPA; Session IPA; NEIPA; Brut IPA,Ale,,,,,
+Malt,Pale Ale,Amber Ale; Brown Ale; Red Ale; Blonde Ale; Cream Ale; Golden Ale; Scotch Ale; Farmhouse Ale; Sour Ale,Ale,,,,,
+Malt,Saison,Farmhouse Saison,Ale,,,,Belgium,
+Malt,Tripel,Dubbel; Quadrupel; Witbier,Ale,,,,Belgium,
+Malt,Trappist,Abbey Ale,Ale,,,,,
+Malt,Lambic,Gueuze; Geuze; Kriek; Oude Kriek,Ale,,,,Belgium,
+Malt,Hefeweizen,Weissbier; Weizenbock; Dunkelweizen; Kölsch; Altbier; Berliner Weisse; Gose,Ale,,,,Germany,
+Malt,Wheat Beer,Wild Ale; Fruited Sour; ESB; Wee Heavy; Barleywine,Ale,,,,,
+Malt,Porter,Baltic Porter; Robust Porter,Stout,,,,,
+Malt,Stout,Imperial Stout; Milk Stout; Oatmeal Stout; Dry Stout; Pastry Stout,Stout,,,,,
+Malt,Pilsner,Pilsener; Pils,Lager,,,,,
+Malt,Helles,Dunkel; Doppelbock; Eisbock; Bock; Märzen; Maibock; Schwarzbier; Oktoberfest; Festbier; Rauchbier,Lager,,,,Germany,
+Malt,Vienna Lager,Light Lager; Black Lager,Lager,,,,,
+Liqueurs,Orange Liqueur,Curaçao; Dry Curaçao; Blue Curaçao; Triple Sec,Orange,,Orange,,,
+Liqueurs,Coffee Liqueur,Café Liqueur; Espresso Liqueur; Cold Brew Liqueur,Coffee,,Coffee,,,
+Liqueurs,Amaretto,,Amaretto,,Almond,,Italy,
+Liqueurs,Limoncello,,Citrus,,Lemon,,Italy,
+Liqueurs,Sambuca,,Herbal,,Anise,,Italy,
+Liqueurs,Maraschino,,Maraschino,,Cherry,,,
+Liqueurs,Elderflower Liqueur,,Elderflower,,Elderflower,,,
+Liqueurs,Crème de Cassis,Cassis,Fruit,,Blackcurrant,,France,
+Liqueurs,Crème de Cacao,,Chocolate,,Chocolate,,,
+Liqueurs,Crème de Menthe,,Herbal,,Mint,,,
+Liqueurs,Crème de Violette,,Floral,,Violet,,,
+Liqueurs,Crème de Mûre,,Fruit,,Blackberry,,,
+Liqueurs,Crème de Pêche,Peach Liqueur; Peach Schnapps,Fruit,,Peach,,,
+Liqueurs,Crème de Banane,Banana Liqueur,Fruit,,Banana,,,
+Liqueurs,Crème de Framboise,Raspberry Liqueur,Fruit,,Raspberry,,,
+Liqueurs,Cherry Liqueur,Cherry Heering; Cherry Brandy,Fruit,,Cherry,,,
+Liqueurs,Apricot Liqueur,Apricot Brandy,Fruit,,Apricot,,,
+Liqueurs,Pear Liqueur,,Fruit,,Pear,,,
+Liqueurs,Melon Liqueur,,Fruit,,Melon,,,
+Liqueurs,Pineapple Liqueur,,Fruit,,Pineapple,,,
+Liqueurs,Ginger Liqueur,,Ginger,,Ginger,,,
+Liqueurs,Hazelnut Liqueur,,Hazelnut,,Hazelnut,,,
+Liqueurs,Walnut Liqueur,Nocino,Nut,,Walnut,,,
+Liqueurs,Allspice Dram,Pimento Dram,Spiced,,Allspice,,,
+Liqueurs,Falernum,,Spiced,,Lime and spices,,,
+Liqueurs,Honey Liqueur,Bärenjäger; Krupnik,Honey,,Honey,,,
+Liqueurs,Peppermint Schnapps,,Herbal,,Mint,,,
+Liqueurs,Fernet,Rabarbaro; Amaro,Amaro,,,,,
+Liqueurs,Génépy,Génépi,Herbal,,,,,
+Liqueurs,Pacharán,,Fruit,,Sloe,,Spain,
+Liqueurs,Aperitivo,Bitter Liqueur,Amaro,,,,,
+Liqueurs,Gentian Liqueur,Gentiane,Gentian,,Gentian,,,
+Bitters,Aromatic Bitters,Old Fashioned Bitters,Aromatic,,,,,
+Bitters,Orange Bitters,,Orange,,Orange,,,
+Bitters,Chocolate Bitters,Mole Bitters; Xocolatl Mole,Chocolate,,Chocolate,,,
+Bitters,Celery Bitters,,Celery,,Celery,,,
+Bitters,Creole Bitters,,Creole,,,,,
+Bitters,Grapefruit Bitters,,,,Grapefruit,,,
+Bitters,Lemon Bitters,,,,Lemon,,,
+Bitters,Peach Bitters,,,,Peach,,,
+Bitters,Cherry Bitters,,,,Cherry,,,
+Bitters,Walnut Bitters,Black Walnut Bitters,,,Walnut,,,
+Bitters,Lavender Bitters,,,,Lavender,,,
+Bitters,Cardamom Bitters,,,,Cardamom,,,
+Bitters,Cucumber Bitters,,,,Cucumber,,,
+Other,Absinthe,Absinthe Verte; Absinthe Blanche,Absinthe,,,,,
+Other,Pastis,,Pastis,,,,France,
+Other,Aquavit,Akvavit,Aquavit,,,,,
+Other,Junmai,Daiginjo; Ginjo; Honjozo; Nigori; Junmai Ginjo; Junmai Daiginjo; Namazake; Sake,Sake,,,,Japan,
+Other,Shochu,Imo Shochu; Awamori,Shochu,,,,Japan,
+Other,Umeshu,,Umeshu,,,,Japan,
+Other,Soju,,Soju,,,,South Korea,
+Other,Makgeolli,,Makgeolli,,,,South Korea,
+Other,Baijiu,Moutai,Baijiu,,,,China,
+Other,Ouzo,,Ouzo,,,,Greece,
+Other,Arak,,Arak,,,,,
+Other,Raki,,Raki,,,,Turkey,
+Other,Cider,Hard Cider; Cidre; Sidra; Perry,Cider,,,,,
+Other,Mead,,Mead,,,,,
+Whisky,Highland,Highlands,,,,Highlands,Scotland,no
+Whisky,Lowland,Lowlands,,,,Lowlands,Scotland,no
+Whisky,Orkney,,,,,Orkney,Scotland,no
+Whisky,Skye,,,,,Isle of Skye,Scotland,no
+Whisky,Scotland,Scottish,,,,,Scotland,no
+Whisky,Kentucky,,,,,Kentucky,United States,no
+Whisky,Tennessee,,Tennessee,,,Tennessee,United States,no
+Whisky,Indiana,,,,,Indiana,United States,no
+Whisky,Texas,,,,,Texas,United States,no
+Whisky,American,,,,,,United States,no
+Whisky,Irish,,Irish Whiskey,,,,Ireland,no
+Whisky,Japanese,,Japanese,,,,Japan,no
+Whisky,Canadian,,Canadian,,,,Canada,no
+Whisky,Welsh,,,,,,Wales,no
+Whisky,Blended,,Blended,,,,,no
+Rum,Jamaica,Jamaican,Jamaican,,,,Jamaica,no
+Rum,Barbados,Bajan,,,,,Barbados,no
+Rum,Martinique,,Agricole,,,,Martinique,no
+Rum,Guadeloupe,Marie-Galante,Agricole,,,,Guadeloupe,no
+Rum,Cuba,Cuban,,,,,Cuba,no
+Rum,Puerto Rico,Puerto Rican,,,,,Puerto Rico,no
+Rum,Trinidad,,,,,,Trinidad and Tobago,no
+Rum,Saint Lucia,St Lucia,,,,,Saint Lucia,no
+Rum,Dominican Republic,Dominican,,,,,Dominican Republic,no
+Rum,Haiti,,,,,,Haiti,no
+Rum,Venezuela,,,,,,Venezuela,no
+Rum,Guatemala,,,,,,Guatemala,no
+Rum,Nicaragua,,,,,,Nicaragua,no
+Rum,Panama,,,,,,Panama,no
+Rum,Bermuda,,,,,,Bermuda,no
+Rum,Belize,,,,,,Belize,no
+Rum,Fiji,,,,,,Fiji,no
+Rum,Philippines,,,,,,Philippines,no
+Rum,Hawaii,Hawaiian,,,,Hawaii,United States,no
+Rum,Overproof,151,Overproof,,,,,no
+Rum,Spiced,,Spiced,,,,,no
+Rum,Aged,Extra Old; Reserva; Gran Reserva; Añejo; XO,Aged,,,,,no
+Rum,Pot Still,,,,Pot still,,,no
+Rum,Column Still,,,,Column still,,,no
+Gin,Dry Gin,,,,,,,no
+Gin,Sloe,,Sloe,,,,,no
+Gin,Contemporary,New Western,Contemporary,,,,,no
+Gin,English,England,,,,,England,no
+Gin,Scottish Gin,,,,,,Scotland,no
+Gin,Japanese Gin,,,,,,Japan,no
+Gin,Spanish,,,,,,Spain,no
+Vodka,Potato,,Potato,,Potato,,,no
+Vodka,Wheat,,Grain,,Wheat,,,no
+Vodka,Rye,,Grain,,Rye,,,no
+Vodka,Corn,,Grain,,Corn,,,no
+Vodka,Barley,,Grain,,Barley,,,no
+Vodka,Grape,,Fruit,,Grape,,,no
+Vodka,Apple,,Fruit,,Apple,,,no
+Vodka,Polish,Poland,,,,,Poland,no
+Vodka,Swedish,Sweden,,,,,Sweden,no
+Vodka,Finnish,Finland,,,,,Finland,no
+Vodka,Ukrainian,Ukraine,,,,,Ukraine,no
+Vodka,Russian,,,,,,Russia,no
+Vodka,French,,,,,,France,no
+Vodka,American,,,,,,United States,no
+Mezcal,Durango,,,,,Durango,Mexico,no
+Mezcal,Guerrero,,,,,Guerrero,Mexico,no
+Mezcal,Michoacán,,,,,Michoacán,Mexico,no
+Mezcal,Puebla,,,,,Puebla,Mexico,no
+Mezcal,Karwinskii,,,,Karwinskii,,Mexico,no
+Brandy,Normandy,,,,,Normandy,France,no
+Brandy,Peru,Peruvian,,,,,Peru,no
+Brandy,Chile,Chilean,,,,,Chile,no
+Brandy,Spanish,,,,,,Spain,no
+Brandy,Armenian,Armenia,,,,,Armenia,no
+Brandy,Apple,,,,Apple,,,no
+Brandy,Pear,,,,Pear,,,no
+Brandy,Plum,,,,Plum,,,no
+Malt,Belgian,Belgium,,,,,Belgium,no
+Malt,German,Germany; Bavarian,,,,,Germany,no
+Malt,Czech,,,,,,Czech Republic,no
+Malt,Irish,,,,,,Ireland,no
+Malt,English,,,,,,England,no
+Malt,Mexican,,,,,,Mexico,no
+Liqueurs,Orange,,Orange,,Orange,,,no
+Liqueurs,Coffee,Espresso,Coffee,,Coffee,,,no
+Liqueurs,Chocolate,,Chocolate,,Chocolate,,,no
+Liqueurs,Cream,,Cream,,,,,no
+Liqueurs,Elderflower,,Elderflower,,Elderflower,,,no
+Liqueurs,Herbal,,Herbal,,,,,no
+Liqueurs,Ginger,,Ginger,,Ginger,,,no
+Liqueurs,Honey,,Honey,,Honey,,,no
+Liqueurs,Peach,,,,Peach,,,no
+Liqueurs,Cherry,,,,Cherry,,,no
+Liqueurs,Raspberry,,,,Raspberry,,,no
+Liqueurs,Blackberry,,,,Blackberry,,,no
+Liqueurs,Strawberry,,,,Strawberry,,,no
+Liqueurs,Italian,,,,,,Italy,no
+Liqueurs,French,,,,,,France,no
+Bitters,Aromatic,,Aromatic,,,,,no
+Bitters,Orange,,Orange,,Orange,,,no
+Bitters,Chocolate,Mole,Chocolate,,Chocolate,,,no
+Bitters,Celery,,Celery,,Celery,,,no
+Bitters,Creole,,Creole,,,,,no

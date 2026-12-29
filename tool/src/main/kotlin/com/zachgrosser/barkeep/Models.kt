@@ -111,8 +111,8 @@ fun styledDetail(label: String, value: String): String {
 }
 
 val WINE_TYPES = listOf(
-    "Sweet Vermouth", "Dry Vermouth", "Blanc Vermouth", "Fino Sherry", "Amontillado Sherry", "Oloroso Sherry", "Port",
-    "Madeira", "Champagne", "Prosecco", "Cava", "Crémant",
+    "Sweet Vermouth", "Dry Vermouth", "Blanc Vermouth", "Fino Sherry", "Amontillado Sherry", "Oloroso Sherry", "Sherry", "Port",
+    "Madeira", "Marsala", "Champagne", "Prosecco", "Cava", "Crémant",
 )
 
 @Serializable

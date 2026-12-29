@@ -56,12 +56,18 @@ data class Producer(
     val country: String,
     val region: String,
     val type: String,
+    // False for names that are also ordinary words, like Ridge. Those need to be on a wine.
+    val alone: Boolean = true,
 )
 
 // Free databases rarely say more than a bottle's name. So we read what we can out of that, as in
 // "Lagavulin 16 Year Old Single Malt Scotch Whisky 43% 750ml", and get the rest from bottles.csv
-// if it's one of the well-known ones there.
-class BottleNames(private val producers: List<Producer>, private val known: List<Known> = emptyList()) {
+// if it's one of the well-known ones there. For all the others, labels.csv knows what the words mean.
+class BottleNames(
+    private val producers: List<Producer>,
+    private val known: List<Known> = emptyList(),
+    private val labels: Labels = Labels(emptyList()),
+) {
 
     // [names] are the ones it's found under, as the words that tell it apart.
     class Known(val candidate: Candidate, val names: List<Set<String>>, val also: List<String>)
@@ -70,21 +76,31 @@ class BottleNames(private val producers: List<Producer>, private val known: List
         val english = inEnglish(text)
         // A whisky from sherry casks isn't a sherry.
         val words = Fuzzy.tokens(english.replace(BARRELS, " "))
-        val producer = producerIn(words)
-        // Campari calls itself a bitter, so a producer we know settles that one.
-        val hint = HINTS.firstOrNull { it.words.all { w -> w in words } && (it.category != Category.Bitters || producer == null) }
+        val sure = producerIn(words) { it.alone }
+        // Campari calls itself a bitter, and Macallan has a Sherry Oak, so a producer we know settles those.
+        val hint = HINTS.firstOrNull { it.words.all { w -> w in words } && !(sure != null && overruled(it.category, sure.category)) }
         // The name knows better than the producer: Bulleit makes a rye too.
-        val sameCategory = hint == null || producer == null || hint.category == producer.category
-        val category = hint?.category ?: producer?.category
-        val style = styleFrom(words, category) ?: hint?.style?.ifEmpty { null } ?: producer?.style?.takeIf { sameCategory }.orEmpty()
-        val type = hint?.type?.ifEmpty { null } ?: producer?.type?.takeIf { sameCategory }.orEmpty()
+        val same = find(english)
+        val category = same?.category ?: hint?.category ?: sure?.category ?: labels.categoryOf(words)
+        val producer = producerIn(words) { it.category == category } ?: sure
+        val sameCategory = producer?.category == category
+        val made = producer?.style?.takeIf { sameCategory }.orEmpty()
+        val facts = category?.let { labels.read(words, it, made) } ?: LabelFacts(made, "", "", "", "")
+        // Wine goes by where it's from, and a big house has more than one place. Spirits go by who makes them.
+        val from = listOf(facts.country to facts.region, producer?.country.orEmpty() to producer?.region.orEmpty())
+            .filter { it.first.isNotEmpty() }.let { if (category == Category.Wine) it else it.reversed() }
+        val country = from.firstOrNull()?.first ?: hint?.country.orEmpty()
+        val region = from.firstOrNull { it.first == country && it.second.isNotEmpty() }?.second.orEmpty()
+        val style = styleFrom(words, category, country) ?: hint?.style?.ifEmpty { null } ?: facts.style
+        val type = hint?.type?.ifEmpty { null } ?: facts.type.ifEmpty { null } ?: producer?.type?.takeIf { sameCategory && made == style }.orEmpty()
+        val madeOf = Labels.madeOfLabel(category)
         val found = Candidate(
             name = clean(english),
             category = category,
             style = style,
             producer = producer?.name.orEmpty(),
-            country = producer?.country?.ifEmpty { null } ?: hint?.country.orEmpty(),
-            region = producer?.region.orEmpty(),
+            country = country,
+            region = region,
             abv = abvIn(english),
             volume = parseVolume(SIZE.find(english)?.value ?: volume),
             code = code,
@@ -92,11 +108,13 @@ class BottleNames(private val producers: List<Producer>, private val known: List
                 AGE to AGED.find(english)?.let { years(it.groupValues[1]) }.orEmpty(),
                 BARREL to BARRELS.find(english)?.let { capitalized(it.groupValues[1].trim().lowercase()) }.orEmpty(),
                 TYPE to type,
+                (madeOf ?: TYPE) to if (madeOf == null) type else facts.madeOf,
+                VINTAGE to if (category == Category.Wine) Labels.vintage(english) else "",
                 DISTILLED to DISTILLED_IN.find(english)?.groupValues?.get(1).orEmpty(),
                 BOTTLED to BOTTLED_IN.find(english)?.groupValues?.get(1).orEmpty(),
             ).filterValues { it.isNotEmpty() },
         )
-        val same = find(english) ?: return found.orElse(Candidate("", abv = abv))
+        if (same == null) return found.orElse(Candidate("", abv = abv))
         // Our list is better at everything but what's printed on this very bottle.
         return same.copy(
             abv = found.abv.ifEmpty { abv }.ifEmpty { same.abv },
@@ -106,8 +124,20 @@ class BottleNames(private val producers: List<Producer>, private val known: List
         ).orElse(found)
     }
 
-    private fun producerIn(words: List<String>): Producer? =
-        producers.flatMap { p -> p.phrases.map { p to it } }
+    private fun overruled(said: Category, made: Category) = when (made) {
+        Category.Liqueur -> said == Category.Bitters
+        Category.Whiskey -> said == Category.Wine || said == Category.Malt
+        else -> false
+    }
+
+    // Every word we know is spelled right, so it isn't a typo for another one.
+    private val vocabulary: Set<String> by lazy {
+        val names = known.map { it.candidate.name } + known.flatMap { it.also }
+        (names.flatMap { it.split(SPACES) }.map(Fuzzy::plain) + producers.flatMap { p -> p.name.split(' ').map(Fuzzy::plain) + p.phrases.flatten() } + labels.words).toSet()
+    }
+
+    private fun producerIn(words: List<String>, wanted: (Producer) -> Boolean): Producer? =
+        producers.filter(wanted).flatMap { p -> p.phrases.map { p to it } }
             .filter { (_, phrase) -> words.windowed(phrase.size).any { it == phrase } }
             .maxByOrNull { it.second.sumOf(String::length) }?.first
 
@@ -133,22 +163,27 @@ class BottleNames(private val producers: List<Producer>, private val known: List
         return matches.map { it.candidate }.take(MOST_SUGGESTIONS)
     }
 
-    // The same name with the producer spelled right: "Lagavuln 12" is "Lagavulin 12".
-    fun corrected(text: String): String {
-        if (producerIn(Fuzzy.tokens(text)) != null) return text
-        val words = text.trim().split(Regex("\\s+"))
-        for (producer in producers) {
+    // The same name with the producer, grape and so on spelled right: "Lagavuln 12" is "Lagavulin 12".
+    fun corrected(text: String): String = withProducer(text).let { labels.corrected(it, read(it).category, vocabulary) }
+
+    private fun withProducer(text: String): String {
+        val words = text.trim().split(SPACES)
+        val spelled = words.joinToString(" ")
+        val tokens = Fuzzy.tokens(text)
+        if (producerIn(tokens) { it.alone } != null) return spelled
+        // "Chianti" isn't a misspelled producer.
+        for (producer in producers.filter { it.alone }) {
             val name = producer.name.split(' ')
             for (at in 0..words.size - name.size) {
                 val typed = words.subList(at, at + name.size)
                 val close = typed.zip(name).all { (a, b) ->
                     val (x, y) = Fuzzy.plain(a) to Fuzzy.plain(b)
-                    x == y || (x.length >= 5 && x.first() == y.first() && Fuzzy.distance(x, y) <= if (x.length >= 8) 2 else 1)
+                    x == y || (x.length >= 5 && x !in vocabulary && x.first() == y.first() && Fuzzy.distance(x, y) <= if (x.length >= 8) 2 else 1)
                 }
                 if (close) return (words.take(at) + name + words.drop(at + name.size)).joinToString(" ")
             }
         }
-        return text
+        return spelled
     }
 
     // The name without the size, strength and anything in brackets.
@@ -165,6 +200,7 @@ class BottleNames(private val producers: List<Producer>, private val known: List
     companion object {
         const val PRODUCERS = "producers.csv"
         const val BOTTLES = "bottles.csv"
+        const val LABELS = "labels.csv"
         private const val MOST_SUGGESTIONS = 12
 
         private val AGED = Regex("\\b(\\d{1,2})\\s*-?\\s*(?:years?|yrs?|yo|y\\.\\s?o\\.?)(?:[\\s-]+old)?(?![\\p{L}\\d])", RegexOption.IGNORE_CASE)
@@ -191,6 +227,9 @@ class BottleNames(private val producers: List<Producer>, private val known: List
             Hint("sloe gin", Category.Gin, "Sloe"),
             Hint("irish cream", Category.Liqueur, "Cream", "Ireland"),
             Hint("bitters", Category.Bitters),
+            Hint("apricot brandy", Category.Liqueur, "Fruit"),
+            Hint("cherry brandy", Category.Liqueur, "Fruit"),
+            Hint("barley wine", Category.Malt, "Ale"),
             Hint("sweet vermouth", Category.Wine, "Fortified", "", "Sweet Vermouth"),
             Hint("vermouth rosso", Category.Wine, "Fortified", "", "Sweet Vermouth"),
             Hint("vermouth rouge", Category.Wine, "Fortified", "", "Sweet Vermouth"),
@@ -198,6 +237,7 @@ class BottleNames(private val producers: List<Producer>, private val known: List
             Hint("vermouth blanc", Category.Wine, "Fortified", "", "Blanc Vermouth"),
             Hint("vermouth bianco", Category.Wine, "Fortified", "", "Blanc Vermouth"),
             Hint("vermouth", Category.Wine, "Fortified"),
+            Hint("liqueur", Category.Liqueur),
             Hint("bourbon", Category.Whiskey, "Bourbon", "United States"),
             Hint("rye whiskey", Category.Whiskey, "Rye"),
             Hint("rye whisky", Category.Whiskey, "Rye"),
@@ -228,8 +268,8 @@ class BottleNames(private val producers: List<Producer>, private val known: List
             Hint("champagne", Category.Wine, "Sparkling", "France", "Champagne"),
             Hint("prosecco", Category.Wine, "Sparkling", "Italy", "Prosecco"),
             Hint("cava", Category.Wine, "Sparkling", "Spain", "Cava"),
-            Hint("liqueur", Category.Liqueur),
             Hint("triple sec", Category.Liqueur, "Orange"),
+            Hint("curacao", Category.Liqueur, "Orange"),
             Hint("amaro", Category.Liqueur, "Amaro", "Italy"),
             Hint("brandy", Category.Brandy),
             Hint("london dry gin", Category.Gin, "London Dry"),
@@ -255,8 +295,12 @@ class BottleNames(private val producers: List<Producer>, private val known: List
         )
 
         // Tequila and rum are told apart by color and aging, and "Bulleit Rye" doesn't say whiskey.
-        private fun styleFrom(words: List<String>, category: Category?): String? = when (category) {
-            Category.Whiskey -> if ("rye" in words && "bourbon" !in words) "Rye" else null
+        private fun styleFrom(words: List<String>, category: Category?, country: String): String? = when (category) {
+            Category.Whiskey -> when {
+                "rye" in words && "bourbon" !in words -> "Rye"
+                "single" in words && "malt" in words -> SINGLE_MALTS[country]
+                else -> null
+            }
             Category.Mezcal -> when {
                 "mezcal" in words -> null
                 "anejo" in words -> "Añejo Tequila"
@@ -273,6 +317,10 @@ class BottleNames(private val producers: List<Producer>, private val known: List
             }
             else -> null
         }
+
+        private val SINGLE_MALTS = mapOf(
+            "Scotland" to "Single Malt Scotch", "United States" to "American Single Malt", "Ireland" to "Irish Whiskey", "Japan" to "Japanese",
+        )
 
         // Words that describe a bottle more than they name it. Shops and databases add them freely.
         private val DESCRIBING = Fuzzy.tokens(
@@ -303,7 +351,7 @@ class BottleNames(private val producers: List<Producer>, private val known: List
         fun trimmed(value: Double): String =
             if (value % 1.0 == 0.0) value.toInt().toString() else String.format(Locale.US, "%.1f", value)
 
-        fun parse(producersCsv: String, bottlesCsv: String = "") = BottleNames(
+        fun parse(producersCsv: String, bottlesCsv: String = "", labelsCsv: String = "") = BottleNames(
             Csv.table(producersCsv).mapNotNull { row ->
                 val category = Category.parse(row["category"]) ?: return@mapNotNull null
                 val name = row["producer"]?.trim().orEmpty().ifEmpty { return@mapNotNull null }
@@ -311,6 +359,7 @@ class BottleNames(private val producers: List<Producer>, private val known: List
                 Producer(
                     name, (listOf(name) + also).map(Fuzzy::tokens), category,
                     row["style"].orEmpty(), row["country"].orEmpty(), row["region"].orEmpty(), row["type"].orEmpty(),
+                    alone = row["alone"] != "no",
                 )
             },
             Csv.table(bottlesCsv).mapNotNull { row ->
@@ -333,6 +382,7 @@ class BottleNames(private val producers: List<Producer>, private val known: List
                     also,
                 )
             },
+            Labels.parse(labelsCsv),
         )
     }
 }

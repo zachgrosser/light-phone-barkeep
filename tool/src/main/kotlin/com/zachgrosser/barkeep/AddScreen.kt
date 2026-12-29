@@ -98,7 +98,7 @@ internal fun AddContent(wishlist: Boolean, message: String?, onScan: () -> Unit,
     BarPage(title = if (wishlist) "Add to wishlist" else "Add a bottle", onBack = onBack) {
         message?.let { StatusLine(it) }
         ListRow(title = "Scan barcode", detail = "Usually on the back label", onClick = onScan)
-        ListRow(title = "Type the name", detail = "Spelling doesn't have to be perfect", onClick = onName)
+        ListRow(title = "Type the name", detail = "No barcode? Type what's on the label", onClick = onName)
         ListRow(title = "Type the barcode", detail = "For a barcode that won't scan", onClick = onCode)
     }
 }

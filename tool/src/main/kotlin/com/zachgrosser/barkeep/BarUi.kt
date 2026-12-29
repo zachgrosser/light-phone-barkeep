@@ -45,7 +45,8 @@ fun SealedLightContext.barStore() = BarStore(filesDir) { bottles -> CollectionFi
 fun SealedLightContext.recipeLibrary() = RecipeLibrary { name -> readAsset(name).decodeToString() }
 
 fun SealedLightContext.bottleNames() =
-    BottleNames.parse(readAsset(BottleNames.PRODUCERS).decodeToString(), readAsset(BottleNames.BOTTLES).decodeToString())
+    listOf(BottleNames.PRODUCERS, BottleNames.BOTTLES, BottleNames.LABELS).map { readAsset(it).decodeToString() }
+        .let { (producers, bottles, labels) -> BottleNames.parse(producers, bottles, labels) }
 
 // The SDK's own text editor reports the result before it closes, and closing it would also
 // close a screen opened from the result. Wait until it's gone.

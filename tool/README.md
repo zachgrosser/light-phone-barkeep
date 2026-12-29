@@ -6,7 +6,7 @@ A home bar for the Light Phone III: the bottles you have, and what to make with 
 
 - **Home** has two tiles, Collections and Recipes. The gear opens Settings: the units recipes open in (metric, unless you change it), the currency for prices (the one for the phone's region, unless you change it), and how export, import and privacy work.
 - **Collections** lists what you have by category, then alphabetically. The list icon (or the title) sorts it another way or shows only part of it. **Wishlist** and **Finished** are lists of their own, at the bottom.
-- **Add** with +: scan the barcode, type it, or type the name. A typed name is matched against the bottles Barkeep knows, whatever the spelling. For those it fills in what it can, like ABV, age, barrel and mash bill. For the rest it reads what it can out of the name. You see it all before anything is added. If you already have the bottle, it offers to add another one to it.
+- **Add** with +: scan the barcode, type it, or type the name. A typed name is matched against the bottles Barkeep knows, whatever the spelling. For those it fills in what it can, like ABV, age, barrel and mash bill. For the rest it reads what it can out of the name: "Ridge Lytton Springs Zinfandel 2021" is a red from California, made of Zinfandel, vintage 2021. Agaves, whisky regions, beer styles and so on work the same way. You see it all before anything is added. If you already have the bottle, it offers to add another one to it.
 - **A bottle's screen** shows how full it is, what you've filled in and the cocktails it's in. Turn the dial on the side of the phone, or drag on the drawing, as you pour. The first turn opens the bottle and notes the date, and turning straight back closes it again. Once it's empty, **Finished it** appears at the bottom. The pencil opens everything else: how many you have, a rating from 1 to 10, tasting notes with words to tap, the details for its category, and any you add yourself. **Serve as** marks an aperitif or digestif, so searching for either finds them in any category.
 - **Recipes** works the same way, with bookmarked ones on top as well as in their usual place. It can also show just what you **can make now**, or what's **one bottle short**.
 - **A recipe's screen** can be switched at the bottom between parts (#), metric (ml) and imperial (⅓). Ingredients are on the left and amounts on the right. Tap an ingredient to see the bottles you have for it. The bookmark at the top saves it, and the dial scrolls when your hands are wet.
@@ -81,6 +81,10 @@ New recipes reach phones with the next version of the app. The app starts each i
 
 [`producers.csv`](src/main/assets/producers.csv) covers everything else a producer makes.
 
+[`labels.csv`](src/main/assets/labels.csv) has the words that mean something on any label: grapes, agaves, places, and ways of making things. Each belongs to a category, and says what it knows about style, type, what it's made of, region and country.
+
+In both, `no` under **Alone** is for ordinary words, like Ridge or Orange. They only count once the rest of the name says what kind of drink it is.
+
 ## Where things are
 
 | File | What it does |
@@ -92,6 +96,7 @@ New recipes reach phones with the next version of the app. The app starts each i
 | `RecipeLibrary.kt` | The recipes that came with the app |
 | `OwnRecipes.kt`, `EditRecipeScreen.kt` | The ones the owner writes |
 | `BottleName.kt` | Reading a bottle's details out of its name, with `producers.csv` and `bottles.csv` |
+| `Labels.kt` | Grapes, places and styles in a name, with `labels.csv` |
 | `Values.kt` | Volumes, prices and currencies |
 | `Dial.kt` | The dial on the side of the phone |
 | `Drawings.kt`, `Bookmark.kt` | The bottle and the other drawings |
