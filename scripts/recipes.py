@@ -24,6 +24,8 @@ HEADERS = {
     "Ingredients (Part)": "Parts", "Ingredients (Parts)": "Parts", "Steps": "Instructions",
 }
 CATEGORIES = ["Whisky", "Rum", "Gin", "Vodka", "Mezcal", "Brandy", "Wine", "Malt", "Liqueurs", "Bitters", "Other"]
+# These get a heading of their own in the recipe list.
+WINES = ["Red", "White", "Orange", "Rosé", "Sparkling", "Dessert", "Fortified", "Aromatized"]
 ALSO = {"whiskey": "Whisky", "whisk(e)y": "Whisky", "liqueur": "Liqueurs"}
 
 
@@ -32,6 +34,7 @@ def key(name):
     return "".join(c for c in plain if not unicodedata.combining(c))
 
 
+COUNTED = re.compile(r"(tsp|tbsp|teaspoon|tablespoon|barspoon|dash|drop|splash|pinch)", re.I)
 AMOUNT = re.compile(r"(\d+ \d+/\d+|\d+/\d+|\d*\.\d+|\d+)\s*(ml|cl|oz|parts?)?\b\s*(.*)", re.I)
 
 
@@ -51,11 +54,11 @@ def poured(lines):
 
 
 def name_parts(lines):
-    """Turns "3 white rum" into "3 parts white rum", but leaves "1 sugar cube" alone."""
+    """Turns "3 white rum" into "3 parts white rum", but leaves "1 sugar cube" and "1 tsp sugar" alone."""
     out = []
     for line, pour in zip(lines["Parts"], poured(lines)):
         number, unit, rest = amount(line)
-        if pour and number is not None and not unit:
+        if pour and number is not None and not unit and not COUNTED.match(rest):
             line = f"{line[:len(line) - len(rest)].strip()} {'part' if number <= 1 else 'parts'} {rest}"
         out.append(line)
     return out
@@ -94,13 +97,13 @@ def main():
         name = row.get("Name", "")
         label = name or f"Recipe {number}"
         wanted = row.get("Category", "").lower()
-        category = ALSO.get(wanted) or next((c for c in CATEGORIES if c.lower() == wanted), None)
+        category = ALSO.get(wanted) or next((c for c in CATEGORIES + WINES if c.lower() == wanted), None)
         if not name:
             problems.append(f"{label}: no name")
         if key(name) in seen:
             problems.append(f"{label}: in the file twice")
         if category is None:
-            problems.append(f"{label}: category “{row.get('Category', '')}” isn't one of {', '.join(CATEGORIES)}")
+            problems.append(f"{label}: category “{row.get('Category', '')}” isn't one of {', '.join(CATEGORIES)}, or a wine: {', '.join(WINES)}")
         lines = {units: row[units].split("\n") for units in UNITS if row.get(units)}
         if not lines:
             problems.append(f"{label}: no ingredients in Metric, Imperial or Parts")

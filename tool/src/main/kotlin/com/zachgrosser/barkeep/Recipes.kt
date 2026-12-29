@@ -15,6 +15,8 @@ data class Recipe(
     val source: String = "",
     // "2026-12-28", which also sorts.
     val added: String = "",
+    // What it's listed under, when that's narrower than the category: "Sparkling" for a wine.
+    val section: String = category.title,
 ) {
     // Bookmarks and notes are kept by name, so capitals and accents can be fixed without losing them.
     val key: String get() = keyOf(name)
@@ -104,7 +106,7 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
     }
 
     private fun words(recipe: Recipe): List<String> =
-        recipe.tags + recipe.category.title + recipe.category.name + recipe.glass +
+        recipe.tags + recipe.section + recipe.category.title + recipe.category.name + recipe.glass +
             recipe.ingredients.flatMap { i ->
                 val kinds = kindsOf(i)
                 listOf(i.name) + kinds.map { it.name } + kinds.flatMap { it.groups } + kinds.flatMap { k -> k.bottles.map { it.name } }
@@ -119,7 +121,8 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
             val written = Units.entries.associateWith { units ->
                 cell(units.name.lowercase()).lines().map { it.trim() }.filter { it.isNotEmpty() }
             }.filterValues { it.isNotEmpty() }
-            val category = Category.parse(cell("category"))
+            val wine = Category.Wine.styles.firstOrNull { it.equals(cell("category"), ignoreCase = true) }
+            val category = Category.parse(cell("category")) ?: wine?.let { Category.Wine }
             if (cell("name").isEmpty() || category == null || written.isEmpty()) return@mapNotNull null
             Recipe(
                 name = cell("name"),
@@ -134,6 +137,7 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
                 tags = cell("tags").split(',').map { it.trim() }.filter { it.isNotEmpty() },
                 source = cell("source"),
                 added = cell("added"),
+                section = wine ?: category.title,
             )
         }.distinctBy { it.key }
 

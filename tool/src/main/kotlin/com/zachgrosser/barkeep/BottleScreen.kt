@@ -151,12 +151,17 @@ private fun AtAGlance(bottle: Bottle, now: Long, onTurn: ((Int) -> Unit)?) {
         modifier = Modifier.fillMaxWidth().padding(top = unit * 0.5f, bottom = unit, end = unit),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BottleDrawing(level = if (bottle.inStock) bottle.level else 0, onTurn = onTurn)
-        Spacer(Modifier.width(unit * 1.5f))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(unit * 0.25f)) {
             LightText(text = bottle.kind.ifEmpty { bottle.category.title }, variant = LightTextVariant.Subheading, lineHeight = 1.2.em)
             stockLines(bottle, now).forEach { LightText(text = it, variant = LightTextVariant.Copy, lighten = true) }
         }
+        Spacer(Modifier.width(unit))
+        // On the same side as the dial.
+        BottleDrawing(
+            level = if (bottle.inStock) bottle.level else 0,
+            corked = bottle.inStock && bottle.opened == 0,
+            onTurn = onTurn,
+        )
     }
 }
 

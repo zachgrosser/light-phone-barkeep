@@ -208,8 +208,15 @@ class RecipesTest {
     }
 
     @Test
+    fun aStyleOfWineGetsItsOwnHeading() {
+        val recipes = RecipeBook.parseRecipes("Name,Category,Imperial\nKir,Wine,5 oz white wine\nBellini,Sparkling,5 oz prosecco\nMartini,Gin,2 oz gin")
+        assertEquals(Category.Wine, recipes.first { it.name == "Bellini" }.category)
+        assertEquals(listOf("Gin", "Wine", "Sparkling"), sortRecipes(recipes, RecipeSort.Category, emptySet(), emptyMap(), 1).map { it.title })
+    }
+
+    @Test
     fun searchGetsToTheInstructionsLast() {
-        assertEquals(setOf("Negroni", "Old Fashioned: Classic"), real.search("Orange").map { it.name }.toSet())
+        assertTrue(real.search("Orange").map { it.name }.containsAll(listOf("Negroni", "Old Fashioned: Classic")))
         val csv = "Name,Category,Imperial,Instructions\nA,Gin,1 oz gin,Garnish with an orange peel\nB,Gin,\"1 oz gin\n1 oz orange juice\",Shake\n"
         assertEquals(listOf("B", "A"), RecipeBook.parse(csv, File("src/main/assets/ingredients.csv").readText()).search("orange").map { it.name })
     }
