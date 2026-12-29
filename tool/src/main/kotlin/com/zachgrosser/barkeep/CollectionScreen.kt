@@ -33,7 +33,9 @@ data class CollectionState(
         get() = if (query.isNotEmpty()) {
             listOf(Section(null, searchBottles(query, bottles))).filter { it.items.isNotEmpty() }
         } else {
-            sortBottles(bottles.filter(view::includes), sort, seed)
+            // What you've run out of is the first thing to buy.
+            val finishedToo = view == BottleView.All && sort == BottleSort.AlmostOut
+            sortBottles(bottles.filter { view.includes(it) || (finishedToo && it.finished) }, sort, seed)
         }
 }
 

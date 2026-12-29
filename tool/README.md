@@ -119,7 +119,7 @@ Nothing else goes online. A strength given as proof is saved as ABV. Open Food F
 The Collection folder in the Tool Manager has `collection.csv`:
 
 ```
-id,name,category,style,producer,country,region,abv,volume (ml),unopened,open,opened on,left,wishlist,year purchased,price,place,rating,nose,palate,finish,notes,barcode
+id,name,category,style,producer,country,region,abv,volume (ml),unopened,open,opened on,finished on,left,wishlist,year purchased,price,place,rating,nose,palate,finish,notes,barcode
 ```
 
 followed by a column for each detail in use, like Age or Barrel. Left is how much is in the open bottle, as a percentage, and ratings are out of 10. An import needs a **Name** column and the rest are optional. A row updates the bottle with the same id, barcode, or name and category, and otherwise adds one. Only columns in the file change, columns Barkeep doesn't know become details, and nothing is ever removed. A file without a Name column is renamed `… (not imported).csv`.

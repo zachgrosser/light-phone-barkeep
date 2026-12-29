@@ -147,6 +147,8 @@ data class Bottle(
     val openedAt: Long = 0,
     // How full the open one is, in percent. With several open it's the one opened last.
     val level: Int = 100,
+    // When the last one was finished. 0 from before 0.4.1.
+    val finishedAt: Long = 0,
     // false means it's on the wishlist.
     val owned: Boolean = true,
     val addedAt: Long = 0,

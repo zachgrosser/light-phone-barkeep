@@ -335,6 +335,33 @@ class CollectionTest {
     }
 
     @Test
+    fun almostOutHasWhatIsFinishedOnTop() {
+        fun gone(id: String, at: Long, name: String = id) = Bottle(id, name, Category.Gin, sealed = 0, finishedAt = at)
+        val all = listOf(gone("before", 1), gone("lately", 9), gone("replaced", 5, "Fords"), Bottle("2", "Fords", Category.Gin), Bottle("1", "Low", Category.Gin, sealed = 0, opened = 1, level = 5))
+        fun shown(view: BottleView, sort: BottleSort) = CollectionState(view, true, all, sort).shown.map { s -> s.title to s.items.map { it.id } }
+        assertEquals(listOf("Finished" to listOf("lately", "before"), "Open" to listOf("1"), "Not open" to listOf("2")), shown(BottleView.All, BottleSort.AlmostOut))
+        assertEquals(listOf(null to listOf("2", "1")), shown(BottleView.All, BottleSort.Name))
+        assertEquals(listOf(null to listOf("1")), shown(BottleView.Open, BottleSort.AlmostOut))
+    }
+
+    @Test
+    fun remembersWhenABottleWasFinished() = runBlocking {
+        val dir = Files.createTempDirectory("barkeep").toFile()
+        val store = BarStore(dir)
+        val id = store.add(Candidate("Campari"), Category.Liqueur, owned = true).id
+        store.edit(id) { it.open(5) }
+        assertEquals(0, store.bar().bottles.single().finishedAt)
+        store.edit(id) { it.finish() }
+        val bottle = store.bar().bottles.single()
+        assertTrue(bottle.finishedAt > 0)
+        // And through a CSV, to the day.
+        val back = Csv.merge(emptyList(), Csv.encode(listOf(bottle)), { "x" }, 0).bottles.single()
+        assertTrue(back.finished && bottle.finishedAt - back.finishedAt in 0..90_000_000L)
+        dir.deleteRecursively()
+        Unit
+    }
+
+    @Test
     fun sorts() {
         assertEquals(listOf("Whisky", "Gin"), sortBottles(some, BottleSort.Category, 0).map { it.title })
         assertEquals(listOf("3", "2", "1"), order(BottleSort.Category))

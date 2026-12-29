@@ -12,7 +12,7 @@ enum class BottleSort(val title: String, val detail: String) {
     Viewed("Recently viewed", "Last looked at first"),
     Opened("Recently opened", "Last opened first"),
     OpenLongest("Open longest", "What to finish next"),
-    AlmostOut("Almost out", "What to buy more of"),
+    AlmostOut("Almost out & finished", "What to buy more of"),
     Rating("Rating", "Your favorites first"),
     Age("Age", "Oldest whiskies, rums and so on first"),
     Abv("Strength", "Highest ABV first"),
@@ -55,9 +55,16 @@ fun sortBottles(bottles: List<Bottle>, sort: BottleSort, seed: Int): List<Sectio
         BottleSort.OpenLongest -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble()?.unaryMinus() }
         // Emptiest first. With another one behind it there's no rush.
         BottleSort.AlmostOut -> {
-            val (open, sealed) = named.partition { it.owned && it.opened > 0 }
+            val (finished, stocked) = named.partition { it.finished }
+            val (open, sealed) = stocked.partition { it.owned && it.opened > 0 }
             val (spare, last) = open.sortedBy { it.level }.partition { it.opened + it.sealed > 1 }
-            listOf(Section(null, last), Section("You have another", spare), Section("Not open", sealed))
+            val replace = finished.filterNot { f -> stocked.any { it.owned && it.category == f.category && sortKey(it.name) == sortKey(f.name) } }
+            listOf(
+                Section("Finished", replace.sortedByDescending { it.finishedAt }),
+                Section(if (replace.isEmpty()) null else "Open", last),
+                Section("You have another", spare),
+                Section("Not open", sealed),
+            )
         }
         BottleSort.Rating -> ranked("Not rated") { b -> b.rating.takeIf { it > 0 }?.toDouble() }
         BottleSort.Age -> ranked("No age") { it.age }

@@ -59,7 +59,15 @@ class BarStore(filesDir: File, private val onBottles: (List<Bottle>) -> Unit = {
     }
 
     suspend fun edit(id: String, change: (Bottle) -> Bottle) {
-        update { bar -> bar.copy(bottles = bar.bottles.map { if (it.id == id) change(it) else it }) }
+        update { bar ->
+            bar.copy(
+                bottles = bar.bottles.map { before ->
+                    if (before.id != id) return@map before
+                    val after = change(before)
+                    if (after.finished && before.inStock) after.copy(finishedAt = System.currentTimeMillis()) else after
+                },
+            )
+        }
     }
 
     suspend fun remove(id: String) {
