@@ -1,5 +1,5 @@
 Name,Category,Parts,Imperial,Metric,Instructions,Substitutions,Background,Glass,Ice,Garnish,Tags,Source,Added
-Daiquiri: Classic,Rum,"3 parts white rum
+Daiquiri: Classic,Rum,"4 parts white rum
 2 parts lime juice
 1 part simple syrup","2 oz white rum
 1 oz lime juice
@@ -140,11 +140,11 @@ Daiquiri: Frozen Strawberry,Rum,"2 parts white rum
 Serve with a straw and strawberry garnish",,,,,,,,2026-12-29
 Havana Sidecar,Rum,"2 parts gold rum
 1 part Cointreau
-1 part fresh lemon juice","1½ oz gold rum
+1 part lemon juice","1½ oz gold rum
 ¾ oz Cointreau
-¾ oz fresh lemon juice","45 ml gold rum
+¾ oz lemon juice","45 ml gold rum
 22.5 ml Cointreau
-22.5 ml fresh lemon juice",Shake with ice and strain,,,,,,,,2026-12-29
+22.5 ml lemon juice",Shake with ice and strain,,,,,,,,2026-12-29
 Margarita: Classic,Tequila,"1.5 parts blanco tequila
 1 part fresh lime juice
 0.75 part Cointreau (triple sec)","1½ oz blanco tequila
@@ -250,7 +250,7 @@ Sazerac: Classic,Cognac,"1 part cognac
 4 dashes Peychaud's bitters","Coat a chilled glass with Pernod, discard the extra
 Shake cognac and bitters with ice
 Garnish with lemon twist",Bourbon or rye,,,,,,,2026-12-29
-Sazerac: New Orleans,Cognac,"4 parts bourbon
+Sazerac: New Orleans,Whisky,"4 parts bourbon
 1 part lemon juice
 0.5 part Pernod
 1 cube sugar
@@ -431,18 +431,18 @@ Amaretto Sour,Liqueur,"3 parts amaretto
 2 parts fresh lemon juice
 1.5 parts cask-strength bourbon
 1 part simple syrup
-1 part egg white (optional)","1½ oz amaretto
+1 part egg white","1½ oz amaretto
 1 oz fresh lemon juice
 ¾ oz cask-strength bourbon
 ½ oz simple syrup
-½ oz egg white (optional)","45 ml amaretto
+½ oz egg white","45 ml amaretto
 30 ml fresh lemon juice
 22.5 ml cask-strength bourbon
 15 ml simple syrup
-15 ml egg white (optional)","Dry shake all ingredients without ice
+15 ml egg white","Dry shake all ingredients without ice
 Add ice and shake vigorously until well chilled
 Strain into a rocks glass over fresh ice
-Garnish with a lemon peel and maraschino cherry","Omit bourbon for a sweeter, lower-ABV version, or use aquafaba instead of egg white.",A 1970s classic elevated in 2012 by bartender Jeffrey Morgenthaler with the addition of high-proof bourbon.,,,,,,2026-12-29
+Garnish with a lemon peel and maraschino cherry","Omit bourbon for a sweeter, lower-ABV version, or use aquafaba instead of egg white for a vegan sour.",A 1970s classic elevated in 2012 by bartender Jeffrey Morgenthaler with the addition of high-proof bourbon.,,,,,,2026-12-29
 Aviation,Gin,"8 parts gin
 3 parts fresh lemon juice
 2 parts maraschino liqueur
@@ -461,7 +461,7 @@ Mimosa,Sparkling,"1 part brut champagne
 75 ml fresh orange juice","Pour chilled champagne into a flute glass
 Top gently with fresh orange juice
 Garnish with an orange twist","Use prosecco or cava instead of champagne, or swap orange juice for grapefruit or blood orange juice.","Often attributed to Frank Meier at the Hôtel Ritz Paris in 1925, named after the yellow mimosa flower.",,,,,,2026-12-29
-Caipirinha,Cachaça,"4 parts cachaça
+Caipirinha,Liqueur,"4 parts cachaça
 1 lime, cut into wedges
 1 part simple syrup (or 2 tsp raw sugar)","2 oz cachaça
 1 lime, cut into wedges

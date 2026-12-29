@@ -243,7 +243,7 @@ class RecipesTest {
     @Test
     fun recipesHaveHeadingsOfTheirOwn() {
         val titles = sortRecipes(real.recipes, RecipeSort.Category, emptySet(), emptyMap(), 1).map { it.title }
-        assertEquals(listOf("Cachaça", "Cognac", "Gin", "Liqueur", "Rum", "Shot", "Sparkling", "Tequila", "Vodka", "Whisky"), titles)
+        assertEquals(listOf("Cognac", "Gin", "Liqueur", "Rum", "Shot", "Sparkling", "Tequila", "Vodka", "Whisky"), titles)
         assertTrue(real.recipes.all { it.section in RECIPE_HEADINGS || it.section in Category.Wine.styles })
         // One the owner writes ends up next to those.
         fun section(line: String) = real.read(OwnRecipe("1", "Mine", ingredients = line)).section
