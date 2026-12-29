@@ -28,7 +28,6 @@ import com.thelightphone.sdk.ui.gridUnitsAsDp
 import com.thelightphone.sdk.ui.lightClickable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -52,7 +51,7 @@ class HomeViewModel(
         viewModelScope.launch {
             // Once a launch, in case the file was deleted or came from an older version.
             files.export(store.bar().bottles)
-            combine(BarStore.changed, RecipeLibrary.changed) { _, _ -> }.collect {
+            BarStore.changed.collect {
                 val stocked = store.bar().bottles.filter { it.inStock }.sumOf { it.sealed + it.opened }
                 val recipes = library.book().recipes.size
                 _state.update { it.copy(bottles = stocked, recipes = recipes) }

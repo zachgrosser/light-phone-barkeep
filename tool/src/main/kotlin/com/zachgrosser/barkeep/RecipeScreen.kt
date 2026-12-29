@@ -1,5 +1,6 @@
 package com.zachgrosser.barkeep
 
+import android.view.KeyEvent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,9 +25,9 @@ import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
 import com.thelightphone.sdk.ui.gridUnitsAsDp
 import com.thelightphone.sdk.ui.lightClickable
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -50,7 +51,7 @@ class RecipeViewModel(private val store: BarStore, private val library: RecipeLi
             store.update { it.copy(recipesViewed = it.recipesViewed + (key to System.currentTimeMillis())) }
         }
         viewModelScope.launch {
-            combine(BarStore.changed, RecipeLibrary.changed) { _, _ -> }.collect {
+            BarStore.changed.collect {
                 val bar = store.bar()
                 val book = library.book()
                 _state.update { it.copy(recipe = book.recipes.firstOrNull { r -> r.key == key }, book = book, bar = bar) }
@@ -78,6 +79,13 @@ class RecipeScreen(sealedActivity: SealedLightActivity, private val key: String)
 
     override fun createViewModel() = RecipeViewModel(lightContext.barStore(), lightContext.recipeLibrary(), key)
 
+    // Wet hands: the dial on the side scrolls.
+    private val dial = Dial()
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent) = dial.turn(keyCode) || super.onKeyDown(keyCode, event)
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent) = dialTurn(keyCode) != 0 || super.onKeyUp(keyCode, event)
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
@@ -101,6 +109,7 @@ class RecipeScreen(sealedActivity: SealedLightActivity, private val key: String)
                         }
                     },
                     onBack = { goBack() },
+                    dial = dial.turns,
                 )
             }
         }
@@ -129,6 +138,7 @@ internal fun RecipeContent(
     onBookmark: () -> Unit,
     onNotes: () -> Unit,
     onBack: () -> Unit,
+    dial: Flow<Int>? = null,
 ) {
     val bookmarked = recipe.key in bar.bookmarks
     BarPage(
@@ -140,11 +150,12 @@ internal fun RecipeContent(
             contentDescription = if (bookmarked) "Remove bookmark" else "Bookmark",
         ),
         bottomBar = { UnitsBar(units, onUnits) },
+        dial = dial,
     ) {
         recipe.lines(units).forEach { (ingredient, line) ->
             val fits = book.bottlesFor(ingredient, bar.bottles.filter { it.inStock })
             val (name, amount) = columns(line)
-            IngredientRow(name, amount, onClick = if (fits.isEmpty()) null else ({ onIngredient(fits) }))
+            IngredientRow(capitalized(name), amount, onClick = if (fits.isEmpty()) null else ({ onIngredient(fits) }))
         }
         if (recipe.instructions.isNotEmpty()) {
             Steps(recipe.instructions)
@@ -160,7 +171,7 @@ internal fun RecipeContent(
             ListHeading("Background")
             Note(recipe.background)
         }
-        Field("Your notes", bar.recipeNotes[recipe.key].orEmpty(), "Less syrup next time…", onClick = onNotes)
+        Field("Your notes", bar.recipeNotes[recipe.key].orEmpty(), "More ice next time…", onClick = onNotes)
         if (recipe.source.isNotEmpty()) Field("From", recipe.source, "", onClick = null)
     }
 }
@@ -171,7 +182,7 @@ internal fun RecipeContent(
 private fun Steps(instructions: String) {
     val unit = 1f.gridUnitsAsDp()
     Column(
-        modifier = Modifier.padding(top = unit * 1.5f, bottom = unit * 0.5f, end = unit),
+        modifier = Modifier.padding(top = unit * 1.9f, bottom = unit * 0.9f, end = unit),
         verticalArrangement = Arrangement.spacedBy(unit * 0.5f),
     ) {
         instructions.lines().filter { it.isNotBlank() }.forEach { step ->

@@ -58,13 +58,12 @@ class AddScreen(sealedActivity: SealedLightActivity, private val wishlist: Boole
 
     private fun typeCode() {
         viewModel.say(null)
-        editText(title = "Barcode", text = "", singleLine = true, autoCapitalize = false, submitLabel = "LOOK UP") { result ->
-            if (result !is LightTextEditResult.Submitted || result.text.isBlank()) return@editText
-            val code = Barcode.normalize(result.text)
-            if (code == null) {
-                viewModel.say("“${result.text.trim()}” isn't a valid barcode. It's the 8, 12 or 13 digits under the bars.")
-            } else {
-                viewModel.afterEdit { preview(name = "", code = code) }
+        navigateTo({ NumberScreen(it, NumberEntry.barcode(), "") }) { typed ->
+            val code = Barcode.normalize(typed)
+            when {
+                typed.isEmpty() -> Unit
+                code == null -> viewModel.say("“$typed” isn't a valid barcode. It's the 8, 12 or 13 digits under the bars.")
+                else -> preview(name = "", code = code)
             }
         }
     }
@@ -73,7 +72,7 @@ class AddScreen(sealedActivity: SealedLightActivity, private val wishlist: Boole
         viewModel.say(null)
         editText(title = "Name on the bottle", text = "", singleLine = true, submitLabel = "NEXT") { result ->
             if (result is LightTextEditResult.Submitted && result.text.isNotBlank()) {
-                viewModel.afterEdit { preview(name = result.text.trim(), code = "") }
+                viewModel.afterEdit { whichOne(lightContext.bottleNames(), result.text.trim()) { preview(name = it, code = "") } }
             }
         }
     }
@@ -81,12 +80,25 @@ class AddScreen(sealedActivity: SealedLightActivity, private val wishlist: Boole
     private fun preview(name: String, code: String) = navigateTo({ PreviewScreen(it, name, code, wishlist) }) { id -> goBack(id) }
 }
 
+// The bottles we know that look like what was typed, and then exactly what was typed.
+private fun SimpleLightScreen<*>.whichOne(names: BottleNames, typed: String, then: (String) -> Unit) {
+    val known = names.suggest(typed).map { c ->
+        Choice(c.name, detail = listOf(c.kind, if (c.abv.isEmpty()) "" else "${c.abv}%").filter { it.isNotEmpty() }.joinToString(" · "))
+    }
+    val own = names.corrected(typed)
+    if (known.isEmpty() || known.any { sortKey(it.value) == sortKey(own) }) {
+        then(own)
+    } else {
+        navigateTo({ ChoiceScreen(it, "Which one?", known + Choice(own, "“$own”", "None of these")) }, then)
+    }
+}
+
 @Composable
 internal fun AddContent(wishlist: Boolean, message: String?, onScan: () -> Unit, onCode: () -> Unit, onName: () -> Unit, onBack: () -> Unit) {
     BarPage(title = if (wishlist) "Add to wishlist" else "Add a bottle", onBack = onBack) {
         message?.let { StatusLine(it) }
         ListRow(title = "Scan barcode", detail = "Usually on the back label", onClick = onScan)
-        ListRow(title = "Type the name", detail = "Like Lagavulin 16 Year", onClick = onName)
+        ListRow(title = "Type the name", detail = "Spelling doesn't have to be perfect", onClick = onName)
         ListRow(title = "Type the barcode", detail = "For a barcode that won't scan", onClick = onCode)
     }
 }
@@ -140,13 +152,13 @@ class PreviewViewModel(
             when {
                 name.isNotEmpty() -> ready(names.read(name, code))
                 // No need to look up something that's already here.
-                mine != null -> ready(Candidate(mine.name, mine.category, mine.style, mine.producer, mine.country, mine.region, mine.abv, mine.size, type = mine.details[TYPE].orEmpty(), code = code))
+                mine != null -> ready(Candidate(mine.name, mine.category, mine.style, mine.producer, mine.country, mine.region, mine.abv, mine.volume, code, mine.details))
                 else -> BarcodeLookup.find(code).fold(
                     onSuccess = { found ->
                         if (found == null) {
                             _state.value = PreviewState.Failed("Nobody we asked knows barcode $code. Type the name and Barkeep keeps the barcode.")
                         } else {
-                            ready(names.read(found.name, code, found.size))
+                            ready(names.read(found.name, code, found.volume, found.abv))
                         }
                     },
                     onFailure = { _state.value = PreviewState.Failed(BarcodeLookup.message(it)) },
@@ -161,19 +173,7 @@ class PreviewViewModel(
         viewModelScope.launch {
             val read = names.read(text, code)
             val before = (_state.value as? PreviewState.Ready)?.candidate
-            ready(
-                read.copy(
-                    category = read.category ?: before?.category,
-                    style = read.style.ifEmpty { before?.style.orEmpty() },
-                    producer = read.producer.ifEmpty { before?.producer.orEmpty() },
-                    country = read.country.ifEmpty { before?.country.orEmpty() },
-                    region = read.region.ifEmpty { before?.region.orEmpty() },
-                    abv = read.abv.ifEmpty { before?.abv.orEmpty() },
-                    size = read.size.ifEmpty { before?.size.orEmpty() },
-                    type = read.type.ifEmpty { before?.type.orEmpty() },
-                    age = read.age.ifEmpty { before?.age.orEmpty() },
-                ),
-            )
+            ready(read.orElse(before))
         }
     }
 
@@ -181,7 +181,7 @@ class PreviewViewModel(
         val ready = _state.value as? PreviewState.Ready ?: return
         // A style from another category wouldn't make sense.
         val same = ready.candidate.category == category
-        val changed = if (same) ready.candidate else ready.candidate.copy(category = category, style = "", type = "")
+        val changed = if (same) ready.candidate else ready.candidate.copy(category = category, style = "", details = ready.candidate.details - TYPE)
         viewModelScope.launch { ready(changed) }
     }
 
@@ -235,7 +235,9 @@ class PreviewScreen(sealedActivity: SealedLightActivity, private val name: Strin
 
     private fun rename(text: String) {
         editText(title = "Name on the bottle", text = text, singleLine = true, submitLabel = "SAVE") { result ->
-            if (result is LightTextEditResult.Submitted) viewModel.rename(result.text)
+            if (result is LightTextEditResult.Submitted && result.text.isNotBlank()) {
+                viewModel.afterEdit { whichOne(lightContext.bottleNames(), result.text.trim(), viewModel::rename) }
+            }
         }
     }
 
@@ -279,13 +281,12 @@ internal fun PreviewContent(
         Summary(found.name, onClick = onName)
         Field("Category", found.category?.title.orEmpty(), "Choose one", onClick = onCategory)
         listOf(
-            "Style" to listOf(found.style, found.type).filter { it.isNotEmpty() }.joinToString(", "),
+            "Style" to found.kind,
             (found.category?.maker ?: "Producer") to found.producer,
             "From" to listOf(found.region, found.country).filter { it.isNotEmpty() }.joinToString(", "),
-            AGE to found.age,
             "ABV" to if (found.abv.isEmpty()) "" else "${found.abv}%",
-            "Size" to found.size,
-        ).filter { it.second.isNotEmpty() }.forEach { (label, value) -> Field(label, value, "", onClick = null) }
+            "Volume" to showVolume(found.volume),
+        ).plus((found.details - TYPE).toList()).filter { it.second.isNotEmpty() }.forEach { (label, value) -> Field(label, value, "", onClick = null) }
 
         ListHeading("")
         if (existing != null) {

@@ -21,9 +21,15 @@ data class Bar(
     val recipesViewed: Map<String, Long> = emptyMap(),
     // What recipes open in.
     val units: Units = Units.Metric,
+    // An ISO code like "EUR", or empty for the one that goes with the phone's language and region.
+    val currency: String = "",
     val bottleSort: BottleSort = BottleSort.Category,
     val recipeSort: RecipeSort = RecipeSort.Category,
+    // What the bottles were saved as. Files from before 0.2.0 don't say.
+    val version: Int = 1,
 )
+
+private const val VERSION = 2
 
 // One JSON file in the tool's private storage. [onBottles] gets the collection whenever it
 // changes, so the CSV can follow.
@@ -70,11 +76,14 @@ class BarStore(filesDir: File, private val onBottles: (List<Bottle>) -> Unit = {
     }
 
     private fun read(): Bar {
-        if (!file.exists()) return Bar()
-        return runCatching { json.decodeFromString(Bar.serializer(), file.readText()) }.getOrElse {
+        if (!file.exists()) return Bar(version = VERSION)
+        return runCatching {
+            val bar = json.decodeFromString(Bar.serializer(), file.readText())
+            if (bar.version >= VERSION) bar else bar.copy(bottles = bar.bottles.map { it.updated() }, version = VERSION)
+        }.getOrElse {
             // Keep an unreadable file instead of overwriting it on the next save.
             file.renameTo(File(file.parentFile, "bar-unreadable-${System.currentTimeMillis()}.json"))
-            Bar()
+            Bar(version = VERSION)
         }
     }
 

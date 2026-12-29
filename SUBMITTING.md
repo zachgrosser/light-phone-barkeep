@@ -7,7 +7,7 @@ Light builds tools from a public GitHub repo and reviews them before they go in 
 - [ ] Everything is merged into `main` and the Tool check is green
 - [ ] Light's latest SDK is merged in ([DEVELOPING.md](DEVELOPING.md#updating-lights-sdk))
 - [ ] It builds against the SDK version Light's server uses ([DEVELOPING.md](DEVELOPING.md#lights-rules))
-- [ ] Tried the release APK on a phone: scanning a few real bottles, one nobody knows, typing a name, opening and finishing, wishlist, a recipe in all three units, search with a typo, checking for new recipes, offline
+- [ ] Tried the release APK on a phone: scanning a few real bottles, one nobody knows, typing a name, opening and finishing, wishlist, a recipe in all three units, search with a typo, the dial on a bottle, a rating and a recipe, offline
 - [ ] Tool Manager: collection.csv downloads, and an uploaded CSV imports
 - [ ] Checked both screen sizes
 - [ ] Raised `versionCode` in `tool/lighttool.toml` and updated `versionName`

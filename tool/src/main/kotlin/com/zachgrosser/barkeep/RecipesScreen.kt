@@ -19,7 +19,6 @@ import com.thelightphone.sdk.ui.gridUnitsAsDp
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -53,14 +52,12 @@ class RecipesViewModel(
 
     init {
         viewModelScope.launch {
-            combine(BarStore.changed, RecipeLibrary.changed) { _, _ -> }.collect {
+            BarStore.changed.collect {
                 val bar = store.bar()
                 val book = library.book()
                 _state.update { it.copy(bar = bar, sort = bar.recipeSort, book = book) }
             }
         }
-        // Quietly: without a connection the recipes already here are fine.
-        viewModelScope.launch { library.refreshIfDue(System.currentTimeMillis()) }
     }
 
     fun sort(by: RecipeSort) {
@@ -160,7 +157,7 @@ internal fun RecipesContent(
                 detail = if (state.view == RecipeView.OneShort) {
                     "Needs " + book.missing(recipe, state.bar.bottles).joinToString(", ") { it.name }
                 } else {
-                    recipe.ingredients.joinToString(", ") { it.name }
+                    capitalized(recipe.ingredients.joinToString(", ") { it.name })
                 },
                 onClick = { onRecipe(recipe) },
                 trailing = if (recipe.key in state.bar.bookmarks) {

@@ -50,7 +50,7 @@ private fun JsonObject.string(key: String): String =
 private fun parseObject(body: String): JsonObject? = runCatching { webJson.parseToJsonElement(body) as? JsonObject }.getOrNull()
 
 // What a shop or a database calls the thing with this barcode.
-data class Product(val name: String, val size: String = "")
+data class Product(val name: String, val volume: String = "", val abv: String = "")
 
 object BarcodeLookup {
 
@@ -65,7 +65,7 @@ object BarcodeLookup {
 
     private suspend fun openFoodFacts(code: String): Product? {
         val response = webClient.get("https://world.openfoodfacts.org/api/v2/product/$code.json") {
-            parameter("fields", "product_name,brands,quantity")
+            parameter("fields", "product_name,product_name_en,generic_name,brands,quantity,nutriments")
         }
         if (response.status == HttpStatusCode.NotFound) return null
         if (!response.status.isSuccess()) throw IOException("Open Food Facts answered ${response.status.value}")
@@ -74,11 +74,26 @@ object BarcodeLookup {
 
     fun parseOpenFoodFacts(body: String): Product? {
         val product = parseObject(body)?.get("product") as? JsonObject ?: return null
-        val name = product.string("product_name").ifEmpty { return null }
+        val name = product.string("product_name").ifEmpty { product.string("product_name_en") }.ifEmpty { return null }
         val brand = product.string("brands").substringBefore(',').trim()
         // "Lagavulin 16 ans" already has the brand in it, "London Dry Gin" doesn't.
         val hasBrand = Fuzzy.tokens(brand).all { it in Fuzzy.tokens(name) }
-        return Product(if (hasBrand) name else "$brand $name", size = product.string("quantity"))
+        // Other languages sometimes have the strength when the main name doesn't.
+        val names = listOf(name, product.string("product_name_en"), product.string("generic_name"), product.string("quantity"))
+        return Product(
+            name = if (hasBrand) name else "$brand $name",
+            volume = product.string("quantity"),
+            abv = names.firstNotNullOfOrNull { BottleNames.abvIn(it).ifEmpty { null } } ?: alcohol(product["nutriments"] as? JsonObject),
+        )
+    }
+
+    // Some of these were worked out from a photo of the label and are off, like 33.4172 for a
+    // bourbon. A real one has a decimal or two at most, and there are no weak ones worth trusting.
+    private fun alcohol(nutriments: JsonObject?): String {
+        val text = nutriments?.string("alcohol").orEmpty()
+        val value = text.toDoubleOrNull()?.takeIf { it > 0 } ?: return ""
+        if (text.substringAfter('.', "").trimEnd('0').length > 2) return ""
+        return parseAbv(if (nutriments?.string("alcohol_unit").equals("proof", ignoreCase = true)) "$text proof" else BottleNames.trimmed(value))
     }
 
     // UPCitemdb's free plan: no key, about 100 lookups a day for each internet connection.
@@ -96,6 +111,6 @@ object BarcodeLookup {
     fun parseUpcItemDb(body: String): Product? {
         val item = (parseObject(body)?.get("items") as? JsonArray)?.firstOrNull() as? JsonObject ?: return null
         val name = item.string("title").ifEmpty { return null }
-        return Product(name, size = item.string("size"))
+        return Product(name, volume = item.string("size"), abv = BottleNames.abvIn(name).ifEmpty { BottleNames.abvIn(item.string("description")) })
     }
 }

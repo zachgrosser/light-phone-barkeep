@@ -3,6 +3,7 @@ package com.zachgrosser.barkeep
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.math.roundToInt
 
 // The collection as one CSV, and reading CSVs: uploaded ones, the recipes and the ingredients.
 object Csv {
@@ -16,10 +17,11 @@ object Csv {
         Country("country"),
         Region("region"),
         Abv("abv", "alcohol", "strength", "proof"),
-        Size("size", "volume"),
+        Volume("volume (ml)", "volume", "size"),
         Unopened("unopened", "sealed"),
         Open("open", "opened"),
         OpenedOn("opened on", "date opened"),
+        Left("left", "level", "remaining"),
         Wishlist("wishlist"),
         Bought("year purchased", "purchased", "year bought", "date purchased"),
         Price("price", "cost"),
@@ -44,9 +46,9 @@ object Csv {
         sortBottles(bottles, BottleSort.Category, 0).flatMap { it.items }.forEach { b ->
             appendRow(
                 listOf(
-                    b.id, b.name, b.category.title, b.style, b.producer, b.country, b.region, b.abv, b.size,
+                    b.id, b.name, b.category.title, b.style, b.producer, b.country, b.region, b.abv, b.volume,
                     if (b.owned) b.sealed.toString() else "", if (b.owned) b.opened.toString() else "",
-                    if (b.openedAt > 0) isoDate(b.openedAt) else "", if (b.owned) "no" else "yes",
+                    if (b.openedAt > 0) isoDate(b.openedAt) else "", if (b.owned && b.opened > 0) "${b.level}%" else "", if (b.owned) "no" else "yes",
                     b.yearPurchased, b.price, b.place, if (b.rating > 0) b.rating.toString() else "",
                     b.nose, b.palate, b.finish, b.notes, b.code,
                 ) + labels.map { b.details[it].orEmpty() },
@@ -154,27 +156,28 @@ object Csv {
             val bottle = base.copy(
                 name = name,
                 category = category ?: base.category,
-                style = cell(Column.Style) ?: base.style,
+                style = cell(Column.Style)?.let { (category ?: base.category).styled(it) } ?: base.style,
                 producer = cell(Column.Producer) ?: base.producer,
                 country = cell(Column.Country) ?: base.country,
                 region = cell(Column.Region) ?: base.region,
                 abv = cell(Column.Abv)?.let { parseAbv(if (inProof) "$it proof" else it) } ?: base.abv,
-                size = cell(Column.Size) ?: base.size,
+                volume = cell(Column.Volume)?.let(::parseVolume) ?: base.volume,
                 sealed = cell(Column.Unopened)?.let(::count) ?: base.sealed,
                 opened = opened,
                 openedAt = if (opened > 0) openedOn else 0,
+                level = if (opened > 0) cell(Column.Left)?.let(::numberIn)?.toInt()?.coerceIn(0, 100) ?: base.level else 100,
                 owned = owned,
                 yearPurchased = cell(Column.Bought)?.let(::year) ?: base.yearPurchased,
-                price = cell(Column.Price) ?: base.price,
+                price = cell(Column.Price)?.let(::parsePrice) ?: base.price,
                 place = cell(Column.Place) ?: base.place,
-                rating = cell(Column.Rating)?.let { (numberIn(it) ?: 0.0).toInt().coerceIn(0, 5) } ?: base.rating,
+                rating = cell(Column.Rating)?.let(::rating) ?: base.rating,
                 nose = cell(Column.Nose) ?: base.nose,
                 palate = cell(Column.Palate) ?: base.palate,
                 finish = cell(Column.Finish) ?: base.finish,
                 notes = cell(Column.Notes) ?: base.notes,
                 code = code ?: base.code,
                 details = base.details + details.mapNotNull { (label, i) ->
-                    row.getOrNull(i)?.trim()?.takeIf { it.isNotEmpty() }?.let { label to it }
+                    row.getOrNull(i)?.trim()?.takeIf { it.isNotEmpty() }?.let { label to styledDetail(label, it) }
                 },
             )
             if (match == null) {
@@ -196,6 +199,14 @@ object Csv {
         else -> numberIn(text)?.toInt()?.coerceIn(0, 999)
     }
 
+    // Out of 10, so "4/5" and "4 of 5" are 8.
+    private fun rating(text: String): Int {
+        val (score, outOf) = OUT_OF.find(text)?.destructured ?: return (numberIn(text) ?: 0.0).roundToInt().coerceIn(0, 10)
+        val most = outOf.toInt().takeIf { it > 0 } ?: return 0
+        return (score.replace(',', '.').toDouble() * 10 / most).roundToInt().coerceIn(0, 10)
+    }
+
+    private val OUT_OF = Regex("(\\d+(?:[.,]\\d+)?)\\s*(?:/|of|out of)\\s*(\\d+)")
     private val YEAR = Regex("\\b(?:19|20)\\d{2}\\b")
 
     fun year(text: String): String = YEAR.find(text)?.value ?: text

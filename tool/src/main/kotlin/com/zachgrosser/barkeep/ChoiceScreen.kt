@@ -10,7 +10,8 @@ data class Choice(val value: String, val title: String = value, val detail: Stri
 
 class ChoiceViewModel : LightViewModel<String>()
 
-// A list to pick from. Goes back with the value picked or typed, or "" to clear it.
+// A list to pick from, with somewhere to type above it if it can be something else. Goes back with
+// the value picked or typed, or "" to clear it.
 class ChoiceScreen(
     sealedActivity: SealedLightActivity,
     private val title: String,
@@ -41,7 +42,7 @@ class ChoiceScreen(
     }
 
     private fun type() {
-        editText(title = title, text = "", singleLine = true, submitLabel = "SAVE") { result ->
+        editText(title = title, text = current, singleLine = true, submitLabel = "SAVE") { result ->
             if (result is LightTextEditResult.Submitted && result.text.isNotBlank()) {
                 viewModel.afterEdit { goBack(result.text.trim()) }
             }
@@ -60,6 +61,7 @@ internal fun ChoiceContent(
     onBack: () -> Unit,
 ) {
     BarPage(title = title, onBack = onBack) {
+        onType?.let { Field("Type it", current, "Something else", onClick = it, underline = current.isNotEmpty()) }
         choices.forEach { choice ->
             val now = if (choice.value == current) "now" else ""
             ListRow(
@@ -68,7 +70,6 @@ internal fun ChoiceContent(
                 onClick = { onPick(choice.value) },
             )
         }
-        onType?.let { ListRow(title = "Something else", detail = "Type it", onClick = it) }
         onClear?.let { ActionRow("Clear", it) }
     }
 }

@@ -30,11 +30,11 @@ internal fun bookmarkPainter(filled: Boolean): Painter {
             strokeLineCap = StrokeCap.Round,
             strokeLineJoin = StrokeJoin.Round,
         ) {
-            moveTo(11f, 4f)
-            lineTo(35f, 4f)
-            lineTo(35f, 42f)
-            lineTo(23f, 32f)
-            lineTo(11f, 42f)
+            moveTo(9f, 5f)
+            lineTo(37f, 5f)
+            lineTo(37f, 41f)
+            lineTo(23f, 31f)
+            lineTo(9f, 41f)
             close()
         }.build()
     }

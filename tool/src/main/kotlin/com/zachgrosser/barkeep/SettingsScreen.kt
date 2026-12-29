@@ -11,30 +11,17 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class SettingsViewModel(private val store: BarStore, private val library: RecipeLibrary) : LightViewModel<Unit>() {
+class SettingsViewModel(private val store: BarStore) : LightViewModel<Unit>() {
 
-    private val _status = MutableStateFlow("Barkeep looks once a day")
-    val status: StateFlow<String> = _status
-
-    private val _units = MutableStateFlow(Units.Metric)
-    val units: StateFlow<Units> = _units
+    private val _bar = MutableStateFlow(Bar())
+    val bar: StateFlow<Bar> = _bar
 
     init {
-        viewModelScope.launch { BarStore.changed.collect { _units.value = store.bar().units } }
+        viewModelScope.launch { BarStore.changed.collect { _bar.value = store.bar() } }
     }
 
-    fun setUnits(units: Units) {
-        viewModelScope.launch { store.update { it.copy(units = units) } }
-    }
-
-    fun check() {
-        _status.value = "Looking…"
-        viewModelScope.launch {
-            _status.value = library.refresh(System.currentTimeMillis()).fold(
-                onSuccess = { names -> if (names.isEmpty()) "You have them all" else "New: " + names.joinToString(", ") },
-                onFailure = { "Couldn't reach GitHub. Check the phone is online." },
-            )
-        }
+    fun edit(change: (Bar) -> Bar) {
+        viewModelScope.launch { store.update(change) }
     }
 }
 
@@ -43,43 +30,46 @@ class SettingsScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, Se
     override val viewModelClass: Class<SettingsViewModel>
         get() = SettingsViewModel::class.java
 
-    override fun createViewModel() = SettingsViewModel(lightContext.barStore(), lightContext.recipeLibrary())
+    override fun createViewModel() = SettingsViewModel(lightContext.barStore())
 
     @Composable
     override fun Content() {
-        val status by viewModel.status.collectAsState()
-        val units by viewModel.units.collectAsState()
-        BarTheme { SettingsContent(units, status, onUnits = ::pickUnits, onCheck = viewModel::check, onBack = { goBack() }) }
+        val bar by viewModel.bar.collectAsState()
+        BarTheme { SettingsContent(bar, onUnits = ::pickUnits, onCurrency = ::pickCurrency, onBack = { goBack() }) }
     }
 
     private fun pickUnits() {
         val choices = Units.entries.map { Choice(it.name, detail = it.detail) }
-        navigateTo({ ChoiceScreen(it, "Recipes open in", choices, viewModel.units.value.name) }) { name ->
-            viewModel.setUnits(Units.valueOf(name))
+        navigateTo({ ChoiceScreen(it, "Recipes open in", choices, viewModel.bar.value.units.name) }) { name ->
+            viewModel.edit { it.copy(units = Units.valueOf(name)) }
+        }
+    }
+
+    // The phone's own first.
+    private fun pickCurrency() {
+        val current = viewModel.bar.value.currency.ifEmpty { phoneCurrency() }
+        val choices = (listOf(phoneCurrency()) + CURRENCIES).distinct().map { Choice(it, currencyName(it), it) }
+        navigateTo({ ChoiceScreen(it, "Currency", choices, current) }) { code ->
+            viewModel.edit { it.copy(currency = code) }
         }
     }
 }
 
 @Composable
-internal fun SettingsContent(units: Units, status: String, onUnits: () -> Unit, onCheck: () -> Unit, onBack: () -> Unit) {
+internal fun SettingsContent(bar: Bar, onUnits: () -> Unit, onCurrency: () -> Unit, onBack: () -> Unit) {
     BarPage(title = "Settings", onBack = onBack) {
-        ListRow(title = "Recipes open in", detail = units.name, onClick = onUnits)
-        ListRow(title = "Check for new recipes", detail = status, onClick = onCheck)
-        ListHeading("Export and import")
-        Note(
-            "Your collection stays on this phone. In Light's Tool Manager, the Collection folder has it as a CSV that opens in any " +
-                "spreadsheet app. Upload a CSV with a Name column to the Import folder and Barkeep adds what's in it next time it " +
-                "opens. Rows that match something you have update it, and nothing is removed.",
-        )
+        ListRow(title = "Recipes open in", detail = bar.units.name, onClick = onUnits)
+        ListRow(title = "Currency", detail = currencyName(bar.currency.ifEmpty { phoneCurrency() }), onClick = onCurrency)
+        ListHeading("Export & import")
+        Note("Your collection is a CSV in Light's Tool Manager. To add to it, upload one with a Name column to the Import folder.")
         ListHeading("Privacy")
         Note(
-            "When you scan or type a barcode, Barkeep sends it to Open Food Facts, and to UPCitemdb if they don't know it. About " +
-                "once a day, when you open Recipes, it downloads the recipe list from GitHub. Nothing about your collection leaves " +
-                "the phone, and there are no ads or tracking.",
+            "Barkeep only goes online to look up a barcode, with Open Food Facts and then UPCitemdb. Nothing about your collection " +
+                "leaves the phone, and there are no ads or tracking.",
         )
         ListHeading("Credits")
         Note(
-            "Bottle names come from Open Food Facts (openfoodfacts.org, under the Open Database License) and UPCitemdb " +
+            "Barcodes come from Open Food Facts (openfoodfacts.org, under the Open Database License) and UPCitemdb " +
                 "(upcitemdb.com). Barkeep isn't affiliated with them or with Light.",
         )
         ListHeading("Open source")

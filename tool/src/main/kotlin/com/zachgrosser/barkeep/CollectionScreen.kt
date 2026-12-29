@@ -177,7 +177,7 @@ private fun bottleDetail(bottle: Bottle, state: CollectionState, now: Long): Str
     }
     val sorted = when (state.sort) {
         BottleSort.Opened, BottleSort.OpenLongest -> openFor(bottle.openedAt, now)
-        BottleSort.Rating -> if (bottle.rating > 0) "${bottle.rating} of 5" else ""
+        BottleSort.Rating -> if (bottle.rating > 0) "${bottle.rating} of 10" else ""
         BottleSort.Age -> bottle.details[AGE].orEmpty()
         BottleSort.Abv -> if (bottle.abv.isEmpty()) "" else "${bottle.abv}%"
         else -> ""

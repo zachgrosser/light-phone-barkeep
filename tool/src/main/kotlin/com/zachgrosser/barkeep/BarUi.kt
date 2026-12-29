@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -22,6 +23,7 @@ import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SealedLightContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import com.thelightphone.sdk.ui.LightBarButton
 import com.thelightphone.sdk.ui.LightIcons
@@ -40,9 +42,10 @@ const val SOURCE_CODE_URL = "github.com/zachgrosser/light-phone-barkeep"
 
 fun SealedLightContext.barStore() = BarStore(filesDir) { bottles -> CollectionFiles(fileShare).export(bottles) }
 
-fun SealedLightContext.recipeLibrary() = RecipeLibrary(filesDir) { name -> readAsset(name).decodeToString() }
+fun SealedLightContext.recipeLibrary() = RecipeLibrary { name -> readAsset(name).decodeToString() }
 
-fun SealedLightContext.bottleNames() = BottleNames.parse(readAsset(RecipeLibrary.PRODUCERS).decodeToString())
+fun SealedLightContext.bottleNames() =
+    BottleNames.parse(readAsset(BottleNames.PRODUCERS).decodeToString(), readAsset(BottleNames.BOTTLES).decodeToString())
 
 // The SDK's own text editor reports the result before it closes, and closing it would also
 // close a screen opened from the result. Wait until it's gone.
@@ -78,9 +81,13 @@ fun BarPage(
     rightButton: LightBarButton? = null,
     onTitleClick: (() -> Unit)? = null,
     bottomBar: @Composable (() -> Unit)? = null,
+    // Turns of the dial on the side of the phone, which scroll the page.
+    dial: Flow<Int>? = null,
     content: @Composable () -> Unit,
 ) {
     val unit = 1f.gridUnitsAsDp()
+    val scroll = rememberScrollState()
+    if (dial != null) ScrollWithDial(scroll, dial)
     Column(modifier = Modifier.fillMaxSize()) {
         LightTopBar(
             leftButton = onBack?.let { backButton(it) },
@@ -92,6 +99,7 @@ fun BarPage(
                 .weight(1f)
                 .fillMaxWidth()
                 .padding(start = unit),
+            scrollState = scroll,
         ) {
             content()
             Spacer(Modifier.height(unit * 2f))
@@ -172,9 +180,14 @@ fun IngredientRow(name: String, amount: String, onClick: (() -> Unit)?) {
 
 // A quiet label on the left and what it says on the right, which gets the room if it's long.
 @Composable
-fun FactRow(label: String, value: String) {
+fun FactRow(label: String, value: String, onClick: (() -> Unit)? = null) {
     val unit = 1.2f.gridUnitsAsDp()
-    Row(modifier = Modifier.fillMaxWidth().padding(top = unit * 0.35f, bottom = unit * 0.35f, end = unit)) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.lightClickable(onClick = onClick) else Modifier)
+            .padding(top = unit * 0.35f, bottom = unit * 0.35f, end = unit),
+    ) {
         LightText(text = label, variant = LightTextVariant.Copy, lighten = true, lineHeight = 1.2.em)
         Spacer(Modifier.width(unit))
         LightText(
@@ -205,7 +218,7 @@ fun BottomActions(actions: List<Pair<String, () -> Unit>>) {
 
 // LightOS settings style: a small label over the value. Tapping edits it.
 @Composable
-fun Field(label: String, value: String, placeholder: String, onClick: (() -> Unit)?) {
+fun Field(label: String, value: String, placeholder: String, onClick: (() -> Unit)?, underline: Boolean = false) {
     val unit = 1f.gridUnitsAsDp()
     Column(
         modifier = Modifier
@@ -218,9 +231,12 @@ fun Field(label: String, value: String, placeholder: String, onClick: (() -> Uni
             text = value.ifBlank { placeholder },
             variant = LightTextVariant.Copy,
             lighten = value.isBlank(),
+            underline = underline,
         )
     }
 }
+
+fun capitalized(text: String): String = text.replaceFirstChar { it.uppercase() }
 
 @Composable
 fun ListHeading(text: String) {

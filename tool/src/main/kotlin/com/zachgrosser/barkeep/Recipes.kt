@@ -95,15 +95,20 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
         RecipeView.Bookmarked -> recipes.filter { it.key in bookmarks }
     }
 
-    // Looks at names, ingredients, tags and categories. Groups make "citrus" find lemon, lime,
-    // grapefruit and orange.
-    fun search(query: String): List<Recipe> = Fuzzy.search(query, recipes, { it.name }) { r ->
-        r.tags + r.category.title + r.category.name + r.glass +
-            r.ingredients.flatMap { i ->
+    // Looks at names, ingredients, tags and categories first, and then at the instructions, so
+    // "orange" ends with the drinks that only have it as a garnish. Groups make "citrus" find
+    // lemon, lime, grapefruit and orange.
+    fun search(query: String): List<Recipe> {
+        val main = Fuzzy.search(query, recipes, { it.name }, ::words)
+        return (main + Fuzzy.search(query, recipes, { it.name }) { words(it) + it.garnish + it.instructions }).distinct()
+    }
+
+    private fun words(recipe: Recipe): List<String> =
+        recipe.tags + recipe.category.title + recipe.category.name + recipe.glass +
+            recipe.ingredients.flatMap { i ->
                 val kinds = kindsOf(i)
                 listOf(i.name) + kinds.map { it.name } + kinds.flatMap { it.groups } + kinds.flatMap { k -> k.bottles.map { it.name } }
             }
-    }
 
     companion object {
         fun parse(recipesCsv: String, ingredientsCsv: String) = RecipeBook(parseRecipes(recipesCsv), parseKinds(ingredientsCsv))

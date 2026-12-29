@@ -79,7 +79,7 @@ enum class RecipeView(val title: String, val detail: String, val empty: String) 
     Bookmarked("Bookmarked", "Only the ones you've saved", "Open a recipe and tap the bookmark to keep it here."),
 }
 
-// Bookmarks stay on top whatever the order, and aren't repeated below.
+// Bookmarks are on top whatever the order, and in their usual place as well.
 fun sortRecipes(
     recipes: List<Recipe>,
     sort: RecipeSort,
@@ -96,11 +96,11 @@ fun sortRecipes(
         RecipeSort.Simplest -> list.sortedBy { it.ingredients.size }
         RecipeSort.Random -> list.shuffled(Random(seed))
     }
-    val (saved, rest) = named.partition { it.key in bookmarks }
+    val saved = named.filter { it.key in bookmarks }
     val sections = if (sort == RecipeSort.Category) {
-        Category.entries.map { c -> Section(c.title, rest.filter { it.category == c }) }
+        Category.entries.map { c -> Section(c.title, named.filter { it.category == c }) }
     } else {
-        listOf(Section(if (saved.isEmpty()) null else "Everything else", order(rest)))
+        listOf(Section(if (saved.isEmpty()) null else "All recipes", order(named)))
     }
     return (listOf(Section("Bookmarked", order(saved))) + sections).filter { it.items.isNotEmpty() }
 }

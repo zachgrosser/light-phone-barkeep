@@ -2,6 +2,7 @@ package com.zachgrosser.barkeep
 
 import java.io.File
 import java.nio.file.Files
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -11,22 +12,22 @@ import kotlinx.coroutines.runBlocking
 
 class CollectionTest {
 
-    private val names = BottleNames.parse(File("src/main/assets/producers.csv").readText())
+    private val names = BottleNames.parse(File("src/main/assets/producers.csv").readText(), File("src/main/assets/bottles.csv").readText())
 
     // Reading names
 
     @Test
     fun readsEverythingInAName() {
         val found = names.read("Lagavulin 16 Year Old Single Malt Scotch Whisky 43% 750ml", code = "5000281005409")
-        assertEquals("Lagavulin 16 Year Old Single Malt Scotch Whisky", found.name)
+        assertEquals("Lagavulin 16 Year Old", found.name)
         assertEquals(Category.Whiskey, found.category)
-        assertEquals("Single malt Scotch", found.style)
+        assertEquals("Single Malt Scotch", found.style)
         assertEquals("Lagavulin", found.producer)
         assertEquals("Islay", found.region)
         assertEquals("Scotland", found.country)
-        assertEquals("16 years", found.age)
+        assertEquals("16 years", found.details[AGE])
         assertEquals("43", found.abv)
-        assertEquals("750 ml", found.size)
+        assertEquals("750", found.volume)
     }
 
     @Test
@@ -36,9 +37,9 @@ class CollectionTest {
         assertEquals(Triple(Category.Whiskey, "Blended Scotch", "Scotland"), read("Famous Grouse Whisky 40º"))
         assertEquals(Triple(Category.Liqueur, "Amaro", "Italy"), read("Campari Bitter"))
         assertEquals(Triple(Category.Whiskey, "Rye", "United States"), read("Bulleit Rye"))
-        assertEquals(Triple(Category.Whiskey, "Irish whiskey", "Ireland"), read("Redbreast 12"))
+        assertEquals(Triple(Category.Whiskey, "Irish Whiskey", "Ireland"), read("Redbreast 12"))
         assertEquals(Triple(Category.Whiskey, "Blended Scotch", "Scotland"), read("Monkey Shoulder"))
-        assertEquals(Triple(Category.Mezcal, "Reposado tequila", "Mexico"), read("Fortaleza Reposado"))
+        assertEquals(Triple(Category.Mezcal, "Reposado Tequila", "Mexico"), read("Fortaleza Reposado"))
         assertEquals(Triple(Category.Mezcal, "Mezcal", "Mexico"), read("Del Maguey Vida Mezcal"))
         assertEquals(Triple(Category.Bitters, "Aromatic", "Trinidad and Tobago"), read("Angostura Aromatic Bitters"))
         assertEquals(null, names.read("Mystery Bottle").category)
@@ -48,10 +49,10 @@ class CollectionTest {
     @Test
     fun fortifiedWinesKeepTheirType() {
         val carpano = names.read("Carpano Antica Formula")
-        assertEquals(listOf(Category.Wine, "Fortified", "Sweet vermouth"), listOf(carpano.category, carpano.style, carpano.type))
+        assertEquals(listOf(Category.Wine, "Fortified", "Sweet Vermouth"), listOf(carpano.category, carpano.style, carpano.details[TYPE]))
         val dolin = names.read("Dolin Dry Vermouth")
-        assertEquals(listOf("Fortified", "Dry vermouth"), listOf(dolin.style, dolin.type))
-        assertEquals("Dry vermouth", dolin.toBottle("1", Category.Wine, true, 0).kind)
+        assertEquals(listOf("Fortified", "Dry Vermouth"), listOf(dolin.style, dolin.details[TYPE]))
+        assertEquals("Dry Vermouth", dolin.toBottle("1", Category.Wine, true, 0).kind)
         assertEquals("Sparkling", names.read("Pol Roger Champagne").style)
     }
 
@@ -97,18 +98,145 @@ class CollectionTest {
     fun aBottleShowsOnlyWhatIsFilledIn() {
         val day = 86_400_000L
         val plain = Bottle("1", "Campari", Category.Liqueur)
-        assertEquals(listOf("Unopened" to "1", "Category" to "Liqueurs"), facts(plain, 0))
+        assertEquals(emptyList(), facts(plain))
+        assertEquals(listOf("Unopened"), stockLines(plain, 0))
         val vermouth = Bottle(
-            "2", "Punt e Mes", Category.Wine, "Fortified", country = "Italy", region = "Turin", abv = "16", rating = 4,
-            details = mapOf(TYPE to "Sweet vermouth", SERVE_AS to "Aperitif"), sealed = 0, opened = 2, openedAt = day,
+            "2", "Punt e Mes", Category.Wine, "Fortified", country = "Italy", region = "Turin", abv = "16", rating = 8, volume = "750", price = "25",
+            details = mapOf(TYPE to "Sweet Vermouth", SERVE_AS to "Aperitif"), sealed = 1, opened = 1, openedAt = day,
         )
         assertEquals(
-            listOf("Open" to "2, 10 days", "Style" to "Sweet vermouth", "From" to "Turin, Italy", "ABV" to "16%", SERVE_AS to "Aperitif", "Rating" to "4 of 5"),
-            facts(vermouth, 11 * day),
+            listOf("Rating" to "8 of 10", "From" to "Turin, Italy", "ABV" to "16%", SERVE_AS to "Aperitif", "Volume" to "750 ml", "Price" to "$25"),
+            facts(vermouth, "USD"),
         )
-        assertEquals("today", facts(vermouth.copy(opened = 1), day).first().second)
-        assertEquals("On your wishlist", facts(plain.copy(owned = false), 0).first().first)
-        assertEquals("Finished", facts(plain.copy(sealed = 0), 0).first().first)
+        assertEquals(listOf("Open 10 days", "1 unopened"), stockLines(vermouth, 11 * day))
+        assertEquals(listOf("Opened today", "1 unopened", "Empty"), stockLines(vermouth.copy(level = 0), day))
+        assertEquals(listOf("On your wishlist"), stockLines(plain.copy(owned = false), 0))
+        assertEquals(listOf("Finished"), stockLines(plain.copy(sealed = 0), 0))
+    }
+
+    @Test
+    fun theDialPoursAndOpens() {
+        val sealed = Bottle("1", "Campari", Category.Liqueur, sealed = 2)
+        assertEquals(sealed, sealed.pour(1, 0))
+        val poured = sealed.pour(-1, 1000)
+        assertEquals(listOf(1, 1, 95), listOf(poured.sealed, poured.opened, poured.level))
+        // A bump, turned straight back.
+        assertEquals(sealed, poured.pour(1, 2000))
+        // Much later that's just a correction.
+        assertEquals(1, poured.pour(1, 86_400_000).opened)
+        assertEquals(0, poured.pour(-30, 2000).level)
+        assertEquals(100, poured.pour(-30, 2000).finish().open(3000).level)
+        val wished = sealed.copy(owned = false)
+        assertEquals(wished, wished.pour(-1, 0))
+    }
+
+    // Numbers
+
+    @Test
+    fun readsVolumesAndPrices() {
+        mapOf("750 ml" to "750", "75cl" to "750", "0.75 L" to "750", "1.75L" to "1750", "1" to "1000", "700 g" to "700", "25.4 fl oz" to "750", "" to "", "magnum" to "magnum")
+            .forEach { (text, ml) -> assertEquals(ml, parseVolume(text), text) }
+        mapOf("$89.99" to "89.99", "90" to "90", "90.00" to "90", "1,234.50" to "1234.50", "1.234,5 €" to "1234.50", "CA$ 45" to "45", "90 EUR" to "90", "" to "", "a gift" to "a gift", "about $90, on sale" to "about $90, on sale")
+            .forEach { (text, price) -> assertEquals(price, parsePrice(text), text) }
+        assertEquals("$1,234.50", showPrice("1234.50", "USD"))
+        assertEquals("a gift", showPrice("a gift", "USD"))
+        assertEquals("GBP", phoneCurrency(Locale.UK))
+        assertEquals("USD", phoneCurrency(Locale.ENGLISH))
+    }
+
+    @Test
+    fun numberKeys() {
+        fun type(entry: NumberEntry, keys: String) = keys.fold("") { text, key -> entry.press(text, key.toString()) }
+        assertEquals("43.5", type(NumberEntry.abv(), "43.5"))
+        assertEquals("100", type(NumberEntry.abv(), "1000"))
+        assertEquals("57.15", type(NumberEntry.abv(), "57.15.9"))
+        assertEquals("0.5", type(NumberEntry.abv(), ".5"))
+        assertEquals("2024", type(NumberEntry.year("Year"), "20.249"))
+        assertEquals("4", NumberEntry.abv().press("43", NumberEntry.DELETE))
+        assertEquals("42.2", NumberEntry.abv().turn("43.2", -1))
+        assertEquals("750", NumberEntry.volume().turn("", 1))
+        assertEquals("700", NumberEntry.volume().turn("750", -1))
+        assertEquals("0", NumberEntry.volume().turn("20", -1))
+    }
+
+    @Test
+    fun tastingWordsGoInAtTheCursor() {
+        assertEquals("Caramel, " to 9, Flavors.insert("", 0, "caramel"))
+        assertEquals("Caramel, smoke, ", Flavors.insert("Caramel, ", 9, "smoke").first)
+        assertEquals("Burnt toast, smoke, ", Flavors.insert("Burnt toast", 11, "smoke").first)
+        assertEquals("Caramel, oak, smoke" to 14, Flavors.insert("Caramel, smoke", 9, "oak"))
+        assertEquals("Caramel, oak, smoke", Flavors.insert("Caramel, smoke", 7, "oak").first)
+        assertEquals("Caramel, smoke", tidyNotes("Caramel, smoke, "))
+    }
+
+    // The bottles we know
+
+    @Test
+    fun fillsInWhatWeKnow() {
+        val eight = names.read("Lagavulin 8 ans", volume = "700 g")
+        assertEquals(listOf("Lagavulin 8 Year Old", "48", "700", "8 years"), listOf(eight.name, eight.abv, eight.volume, eight.details[AGE]))
+        val trace = names.read("Buffalo Trace Kentucky Straight Bourbon Whiskey, 75CL")
+        assertEquals(listOf("Buffalo Trace", "45", "750"), listOf(trace.name, trace.abv, trace.volume))
+        assertEquals("70% corn, 16% wheat, 14% malted barley", names.read("Makers Mark").details[MASH_BILL])
+        assertEquals("50", names.read("Rittenhouse Straight Rye Whisky Bottled in Bond 100 Proof").abv)
+        // What's on the label wins.
+        assertEquals("40", names.read("Beefeater London Dry Gin 40% 70cl").abv)
+        assertEquals("40", names.read("Beefeater", abv = "40").abv)
+    }
+
+    @Test
+    fun aDifferentBottleIsNotFilledIn() {
+        val twelve = names.read("Lagavulin 12 Year Old")
+        assertEquals(listOf("Lagavulin 12 Year Old", "", "Islay"), listOf(twelve.name, twelve.abv, twelve.region))
+        assertEquals("", names.read("Woodford Reserve Master's Collection").abv)
+        assertEquals("Woodford Reserve Double Oaked", names.read("Woodford Reserve Double Oaked Bourbon").name)
+        assertEquals("Rye", names.read("Woodford Reserve Rye Whiskey").style)
+    }
+
+    @Test
+    fun readsWhatElseIsInAName() {
+        val cask = names.read("Glenallachie Oloroso Sherry Cask Finish, distilled 2008, bottled in 2021, 58.5%")
+        assertEquals(mapOf(BARREL to "Oloroso sherry", DISTILLED to "2008", BOTTLED to "2021"), cask.details)
+        assertEquals("58.5", cask.abv)
+        listOf("Glen 10 ans d'âge", "Glen 10 Jahre", "Glen 10 años", "Glen 10 jaar oud").forEach { assertEquals("Glen 10 Year Old", BottleNames.inEnglish(it)) }
+    }
+
+    @Test
+    fun proofBecomesAbv() {
+        assertEquals("50", BottleNames.abvIn("Old Forester 100 Proof"))
+        assertEquals("45.2", BottleNames.abvIn("90.4 proof"))
+        assertEquals("53.5", parseAbv("107"))
+        assertEquals("43", parseAbv("43%"))
+        assertEquals("45", BarcodeLookup.parseUpcItemDb("""{"items":[{"title":"Some Bourbon","description":"Rich, at 90 proof"}]}""")?.abv)
+        assertEquals("45", BarcodeLookup.parseOpenFoodFacts("""{"product":{"product_name":"X","nutriments":{"alcohol":90,"alcohol_unit":"proof"}}}""")?.abv)
+    }
+
+    @Test
+    fun suggestsWhateverTheSpelling() {
+        fun first(text: String) = names.suggest(text).firstOrNull()?.name
+        assertEquals("Lagavulin 8 Year Old", first("lagavuln 8"))
+        assertEquals("Buffalo Trace", first("bufalo trace"))
+        assertEquals("Fernet-Branca", first("fernet brnca"))
+        assertTrue(names.suggest("woodford").map { it.name }.containsAll(listOf("Woodford Reserve", "Woodford Reserve Rye")))
+        assertEquals(emptyList(), names.suggest("Uncle Zebulon's Moonshine"))
+        assertEquals("Lagavulin 12", names.corrected("Lagavuln 12"))
+        assertEquals("Uncle Zebulon", names.corrected("Uncle Zebulon"))
+    }
+
+    @Test
+    fun theBottleListIsTidy() {
+        val rows = Csv.table(File("src/main/assets/bottles.csv").readText())
+        assertEquals(rows.size, rows.distinctBy { it["name"] }.size)
+        rows.forEach { row ->
+            val name = row.getValue("name")
+            val abv = row.getValue("abv")
+            assertTrue(Category.parse(row["category"]) != null, name)
+            assertTrue(abv.isEmpty() || abv.toDouble() in 10.0..80.0, name)
+            assertTrue(row.getValue("type").let { it.isEmpty() || it in WINE_TYPES }, name)
+            assertTrue(row.getValue("serve as").let { it.isEmpty() || it in SERVINGS }, name)
+            // Reading a name from the list finds that row and not a neighbor.
+            assertEquals(name, names.read(name).name)
+        }
     }
 
     // Sorting
@@ -147,7 +275,7 @@ class CollectionTest {
     fun aperitifsAreFoundAcrossCategories() {
         val bottles = some + listOf(
             Bottle("4", "Lillet", Category.Wine, details = mapOf(SERVE_AS to "Aperitif")),
-            Bottle("5", "Campari", Category.Liqueur, details = mapOf(SERVE_AS to "Aperitif or digestif")),
+            Bottle("5", "Campari", Category.Liqueur, details = mapOf(SERVE_AS to "Aperitif or Digestif")),
         )
         assertEquals(setOf("4", "5"), searchBottles("aperitif", bottles).map { it.id }.toSet())
         assertEquals(listOf("5"), searchBottles("digestif", bottles).map { it.id })
@@ -162,7 +290,7 @@ class CollectionTest {
                 "4", "Odd, \"one\"", Category.Mezcal, notes = "two\nlines", owned = false,
                 details = mapOf("Agave" to "Tobalá", "Gift from" to "Sam"),
             ),
-            Bottle("5", "Punt e Mes", Category.Wine, "Fortified", details = mapOf(TYPE to "Sweet vermouth", SERVE_AS to "Aperitif")),
+            Bottle("5", "Punt e Mes", Category.Wine, "Fortified", details = mapOf(TYPE to "Sweet Vermouth", SERVE_AS to "Aperitif")),
         )
         val result = Csv.merge(bottles, Csv.encode(bottles), { "new" }, 0)
         assertEquals(0, result.added)
@@ -183,15 +311,27 @@ class CollectionTest {
         assertFailsWith<Csv.NoNameColumnException> { Csv.merge(emptyList(), "a,b\n1,2", { "x" }, 0) }
     }
 
+    @Test
+    fun importsRatingsAndLevels() {
+        fun one(csv: String) = Csv.merge(emptyList(), csv, { "x" }, 5).bottles.single()
+        assertEquals(8, one("Name,Rating\nA,4/5").rating)
+        assertEquals(7, one("Name,Rating\nA,7").rating)
+        assertEquals("Single Malt Scotch", one("Name,Category,Style\nA,Whisky,single malt scotch").style)
+        val open = one("Name,Unopened,Open,Left,Size\nA,0,1,40%,75cl")
+        assertEquals(listOf("40", "750"), listOf(open.level.toString(), open.volume))
+    }
+
     // Lookups
 
     @Test
     fun readsTheDatabases() {
         assertEquals(
-            Product("Lagavulin 16 ans", "700 g"),
-            BarcodeLookup.parseOpenFoodFacts("""{"product":{"product_name":"Lagavulin 16 ans","brands":"Lagavulin","quantity":"700 g"}}"""),
+            Product("Lagavulin 16 ans", "700 g", "43"),
+            BarcodeLookup.parseOpenFoodFacts("""{"product":{"product_name":"Lagavulin 16 ans","brands":"Lagavulin","quantity":"700 g","nutriments":{"alcohol":43,"alcohol_unit":"% vol"}}}"""),
         )
         assertEquals("Greenall's London Dry Gin", BarcodeLookup.parseOpenFoodFacts("""{"product":{"product_name":"London Dry Gin","brands":"Greenall's, G&J"}}""")?.name)
+        // Worked out from a photo, and wrong.
+        assertEquals("", BarcodeLookup.parseOpenFoodFacts("""{"product":{"product_name":"Buffalo Trace","nutriments":{"alcohol":33.4172661870504}}}""")?.abv)
         assertNull(BarcodeLookup.parseOpenFoodFacts("""{"status":0}"""))
         assertNull(BarcodeLookup.parseOpenFoodFacts("<html>"))
         assertEquals("Buffalo Trace", BarcodeLookup.parseUpcItemDb("""{"items":[{"title":"Buffalo Trace","size":"750 ml"}]}""")?.name)
@@ -211,8 +351,29 @@ class CollectionTest {
         store.remove(added.id)
         assertTrue(store.bar().bottles.isEmpty())
         File(dir, "bar.json").writeText("{broken")
-        assertEquals(Bar(), store.bar())
+        assertEquals(emptyList(), store.bar().bottles)
         assertTrue(dir.listFiles()!!.any { it.name.startsWith("bar-unreadable") })
+        dir.deleteRecursively()
+        Unit
+    }
+
+    @Test
+    fun bringsWhat010SavedUpToDate() = runBlocking {
+        val dir = Files.createTempDirectory("barkeep").toFile()
+        File(dir, "bar.json").writeText(
+            """{"bottles":[{"id":"1","name":"Lagavulin 8 ans","category":"Whiskey","style":"Single malt Scotch","abv":"48","size":"70 cl",
+            "price":"$75","rating":4,"nose":"Smoke","details":{"Age":"8 years","Cask strength":"No"},"sealed":0,"opened":1,"openedAt":5}],
+            "bookmarks":["negroni"]}""",
+        )
+        val store = BarStore(dir)
+        val bottle = store.bar().bottles.single()
+        assertEquals(listOf("Lagavulin 8 Year Old", "Single Malt Scotch", "700", "75"), listOf(bottle.name, bottle.style, bottle.volume, bottle.price))
+        assertEquals(8, bottle.rating)
+        assertEquals("No", bottle.details["Cask strength"])
+        // Only once.
+        store.edit("1") { it.copy(nose = "Peat") }
+        assertEquals(8, BarStore(dir).bar().bottles.single().rating)
+        assertEquals(setOf("negroni"), store.bar().bookmarks)
         dir.deleteRecursively()
         Unit
     }

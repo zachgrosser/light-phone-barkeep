@@ -11,13 +11,13 @@ annotation class LightDevicePreviews
 
 private val BOTTLES = listOf(
     Bottle(
-        "1", "Lagavulin 16", Category.Whiskey, "Single malt Scotch", "Lagavulin", "Scotland", "Islay", abv = "43", size = "750 ml",
-        yearPurchased = "2024", rating = 5, nose = "Peat smoke, iodine", details = mapOf(AGE to "16 years"), opened = 1, openedAt = System.currentTimeMillis() - 100 * 86_400_000L,
+        "1", "Lagavulin 16", Category.Whiskey, "Single Malt Scotch", "Lagavulin", "Scotland", "Islay", abv = "43", volume = "750",
+        yearPurchased = "2024", rating = 9, nose = "Peat smoke, iodine", details = mapOf(AGE to "16 years"), opened = 1, openedAt = System.currentTimeMillis() - 100 * 86_400_000L, level = 65,
     ),
     Bottle("2", "Buffalo Trace", Category.Whiskey, "Bourbon", "Buffalo Trace", sealed = 2),
-    Bottle("3", "Beefeater", Category.Gin, "London dry"),
+    Bottle("3", "Beefeater", Category.Gin, "London Dry"),
     Bottle("4", "Campari", Category.Liqueur, "Amaro"),
-    Bottle("5", "Carpano Antica Formula", Category.Wine, "Fortified", details = mapOf(TYPE to "Sweet vermouth")),
+    Bottle("5", "Carpano Antica Formula", Category.Wine, "Fortified", details = mapOf(TYPE to "Sweet Vermouth")),
 )
 
 private val BOOK = RecipeBook.parse(
@@ -55,7 +55,7 @@ private fun BottlePreview() = BarTheme {
 @LightDevicePreviews
 @Composable
 private fun EditBottlePreview() = BarTheme {
-    EditBottleContent(EditBottleState(true, BOTTLES[0], BOTTLES), BOTTLES[0], {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+    EditBottleContent(EditBottleState(true, BOTTLES[0], BOTTLES), BOTTLES[0], {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }
 
 @LightDevicePreviews
@@ -66,7 +66,7 @@ private fun AddPreview() = BarTheme { AddContent(false, null, {}, {}, {}, {}) }
 @Composable
 private fun FoundPreview() = BarTheme {
     PreviewContent(
-        PreviewState.Ready(Candidate("Lagavulin 16", Category.Whiskey, "Single malt Scotch", "Lagavulin", "Scotland", "Islay", age = "16 years")),
+        PreviewState.Ready(Candidate("Lagavulin 16", Category.Whiskey, "Single Malt Scotch", "Lagavulin", "Scotland", "Islay", details = mapOf(AGE to "16 years", BARREL to "Bourbon"))),
         wishlistFirst = false, {}, {}, {}, {}, {}, {},
     )
 }
@@ -83,4 +83,19 @@ private fun RecipePreview() = BarTheme {
 
 @LightDevicePreviews
 @Composable
-private fun SettingsPreview() = BarTheme { SettingsContent(Units.Metric, "Barkeep looks once a day", {}, {}, {}) }
+private fun SettingsPreview() = BarTheme { SettingsContent(BAR, {}, {}, {}) }
+
+@LightDevicePreviews
+@Composable
+private fun NumberPreview() = BarTheme { NumberContent(NumberEntry.abv(), "43", {}, {}, {}) }
+
+@LightDevicePreviews
+@Composable
+private fun RatingPreview() = BarTheme { RatingContent(8, {}, {}, {}, {}) }
+
+@LightDevicePreviews
+@Composable
+private fun TastingPreview() = BarTheme {
+    val words = Flavors.words(BottleField.Nose, Category.Whiskey)
+    TastingContent("Nose", "Peat, smoke, ", 13, "", words, {}, {}, {}, {}, {})
+}
