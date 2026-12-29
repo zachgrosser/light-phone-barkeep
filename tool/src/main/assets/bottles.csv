@@ -375,7 +375,7 @@ Luxardo Maraschino,Luxardo Maraschino Originale,Liqueurs,Maraschino,,Luxardo,Ita
 Luxardo Bitter,Luxardo Bitter Rosso,Liqueurs,Amaro,,Luxardo,Italy,Veneto,25,,,,Aperitif
 Green Chartreuse,Chartreuse Verte; Chartreuse Green; Chartreuse,Liqueurs,Herbal,,Chartreuse,France,Isère,55,,,,Digestif
 Yellow Chartreuse,Chartreuse Jaune; Chartreuse Yellow,Liqueurs,Herbal,,Chartreuse,France,Isère,43,,,,Digestif
-Bénédictine,Bénédictine D.O.M.,Liqueurs,Herbal,,Bénédictine,France,Fécamp,40,,,,Digestif
+Bénédictine,Bénédictine D.O.M.; DOM Bénédictine,Liqueurs,Herbal,,Bénédictine,France,Fécamp,40,,,,Digestif
 Drambuie,,Liqueurs,Honey,,Drambuie,Scotland,,40,,,,
 St-Germain,St. Germain Elderflower,Liqueurs,Elderflower,,St-Germain,France,,20,,,,
 Disaronno,Disaronno Originale; Disaronno Amaretto,Liqueurs,Amaretto,,Disaronno,Italy,Saronno,28,,,,
@@ -391,7 +391,7 @@ Heering Cherry,Cherry Heering; Heering,Liqueurs,Fruit,,Heering,Denmark,,24,,,,
 John D. Taylor's Velvet Falernum,Velvet Falernum,Liqueurs,Spiced,,John D. Taylor,Barbados,,11,,,,
 St. Elizabeth Allspice Dram,,Liqueurs,Spiced,,St. Elizabeth,Austria,,22.5,,,,
 Domaine de Canton,,Liqueurs,Ginger,,Domaine de Canton,France,,28,,,,
-Licor 43,,Liqueurs,Herbal,,Licor 43,Spain,Cartagena,31,,,,
+Licor 43,Licor 43 Original,Liqueurs,Herbal,,Licor 43,Spain,Cartagena,31,,,,
 Chambord,,Liqueurs,Fruit,,Chambord,France,,16.5,,,,
 Frangelico,,Liqueurs,Hazelnut,,Frangelico,Italy,Piedmont,20,,,,
 Galliano L'Autentico,Galliano,Liqueurs,Herbal,,Galliano,Italy,,42.3,,,,
@@ -410,3 +410,12 @@ Pernod Absinthe,,Other,Absinthe,,Pernod,France,,68,,,,
 Pernod,Pernod Anise,Other,Pastis,,Pernod,France,,40,,,,Aperitif
 Ricard,,Other,Pastis,,Ricard,France,Marseille,45,,,,Aperitif
 Linie,,Other,Aquavit,,Linie,Norway,,41.5,,Oloroso sherry,,
+Fair Café Liqueur,Fair Café; Fair Coffee Liqueur,Liqueurs,Coffee,,Fair,France,,22,,,,
+Equiano,Equiano Original,Rum,Aged,,Equiano,Barbados and Mauritius,,43,,,,
+Equiano Light,,Rum,White,,Equiano,Barbados and Jamaica,,43,,,,
+Cutty Sark,Cutty Sark Original,Whisky,Blended Scotch,,Cutty Sark,Scotland,,40,,,,
+Cutty Sark 12 Year Old,,Whisky,Blended Scotch,,Cutty Sark,Scotland,,40,12,,,
+Big Peat,,Whisky,Blended Scotch,,Douglas Laing,Scotland,Islay,46,,,,
+FEW Rye,,Whisky,Rye,,FEW,United States,Illinois,46.5,,,,
+FEW Bourbon,,Whisky,Bourbon,,FEW,United States,Illinois,46.5,,,,
+FEW Immortal Rye,,Whisky,Rye,,FEW,United States,Illinois,46.5,,,,

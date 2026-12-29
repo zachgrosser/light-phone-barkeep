@@ -159,7 +159,7 @@ class PreviewViewModel(
                         if (found == null) {
                             _state.value = PreviewState.Failed("Nobody we asked knows barcode $code. Type the name and Barkeep keeps the barcode.")
                         } else {
-                            ready(names.read(found.name, code, found.volume, found.abv))
+                            ready(names.read(names.corrected(tidyShopName(found.name)), code, found.volume, found.abv))
                         }
                     },
                     onFailure = { _state.value = PreviewState.Failed(BarcodeLookup.message(it)) },

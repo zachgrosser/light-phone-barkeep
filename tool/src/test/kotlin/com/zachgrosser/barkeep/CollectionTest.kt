@@ -119,6 +119,22 @@ class CollectionTest {
         assertEquals("Sangiovese", names.read("Antinori Tignanello 2019").details["Grape"])
     }
 
+    // As the barcode databases have them.
+    @Test
+    fun tidiesWhatShopsCallThings() {
+        fun scanned(name: String) = names.read(names.corrected(tidyShopName(name)))
+        mapOf(
+            "LICOR 43 ORIGINAL" to "Licor 43", "DOM Bénédictine Benedictine , Bouteille De" to "Bénédictine",
+            "Ardberg Wee Beastie" to "Ardbeg Wee Beastie", "Basil Hayden's - Kentucky Straight Bourbon Whiskey" to "Basil Hayden",
+            "Cutty Sark Blended Scotch Whisky" to "Cutty Sark", "HENNESSY VSOP COGNAC" to "Hennessy V.S.O.P",
+            "FEW Immortal Rye" to "FEW Immortal Rye", "SOME UNKNOWN GIN" to "Some Unknown Gin", "Walla Walla Gin" to "Walla Walla Gin",
+        ).forEach { (shop, label) -> assertEquals(label, scanned(shop).name, shop) }
+        assertEquals("5 years", scanned("Ardberg Wee Beastie").details[AGE])
+        assertEquals("Islay", names.read("Big Peat 15th Anniversary").region)
+        assertEquals("Whisky|Rye", names.read("Little Farm Rye").let { "${it.category?.title}|${it.style}" })
+        assertEquals("Gin", names.read("Little Farm Rye Gin").category?.title)
+    }
+
     @Test
     fun spellsLabelsRight() {
         assertEquals("Ridge Zinfandel 2021", names.corrected("Ridge Zinfendel 2021"))

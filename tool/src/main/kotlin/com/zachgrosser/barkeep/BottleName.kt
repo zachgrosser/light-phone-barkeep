@@ -328,11 +328,13 @@ class BottleNames(
                 "canadian islay speyside highland orkney skye scotland distillery distilled product of rum rhum ron gin vodka tequila mezcal " +
                 "cognac brandy no liqueur amaro aperitivo aperitif vermouth italian french mexico de agave bitters handcrafted ml cl",
         ).toSet()
+        private val COGNAC_AGE = Regex("\\b(?:v\\.\\s?s\\.\\s?o\\.\\s?p|v\\.\\s?s|x\\.\\s?o)\\b", RegexOption.IGNORE_CASE)
         private val SAME_WORD = mapOf("plata" to "blanco", "silver" to "blanco", "10" to "ten", "plantation" to "planteray", "bib" to "bonded")
 
         private fun telling(name: String): Set<String> {
             val words = Fuzzy.tokens(name.replace(Regex("bottled[- ]in[- ]bond", RegexOption.IGNORE_CASE), "bonded")
-                .replace(Regex("london dry", RegexOption.IGNORE_CASE), " "))
+                .replace(Regex("london dry", RegexOption.IGNORE_CASE), " ")
+                .replace(COGNAC_AGE) { it.value.replace(".", "") })
             return words.filterNot { it in DESCRIBING }.map { SAME_WORD[it] ?: it }.toSet()
         }
 
@@ -385,6 +387,21 @@ class BottleNames(
             Labels.parse(labelsCsv),
         )
     }
+}
+
+private val BOTTLE_OF = Regex("[\\s,]*\\b(?:bouteille|bottle|botella|bottiglia|flasche)(?:\\s+(?:de|of|di))?[\\s,]*$", RegexOption.IGNORE_CASE)
+private val INITIALS = setOf("VS", "VSOP", "XO", "XXO", "IPA", "PX", "DOM", "USA")
+
+// What shops and databases call it, the way it would be on the label: "LICOR 43 ORIGINAL" is
+// "Licor 43 Original", and "Bénédictine Benedictine , Bouteille De" is "Bénédictine".
+fun tidyShopName(name: String): String {
+    val short = name.replace(BOTTLE_OF, "").replace(Regex("\\s+(?=,)"), "").ifBlank { name }
+    val words = short.trim().split(Regex("\\s+"))
+    // Walla Walla is a place, but the same word with and without its accents is a database being thorough.
+    val once = words.filterIndexed { i, word -> i == 0 || word.none { it.isLetter() } || word == words[i - 1] || Fuzzy.plain(word) != Fuzzy.plain(words[i - 1]) }
+    // One word in capitals could be how it's written, like FEW.
+    val shouting = short.none { it.isLowerCase() } && once.count { w -> w.any { it.isLetter() } } > 1
+    return once.joinToString(" ") { if (shouting && it.trim(',', '.') !in INITIALS) it.lowercase().replaceFirstChar(Char::uppercase) else it }
 }
 
 // "45%", "45 % vol" and "90 proof" are all 45.
