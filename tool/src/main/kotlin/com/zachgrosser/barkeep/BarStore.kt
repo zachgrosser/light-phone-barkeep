@@ -11,14 +11,15 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// Everything the owner puts in. Recipes are only known by their key here; the recipes themselves
-// come with the app (RecipeLibrary).
+// Everything the owner puts in. Bookmarks and notes go by a recipe's key, as the recipes
+// themselves come with the app (RecipeLibrary), apart from the ones they wrote.
 @Serializable
 data class Bar(
     val bottles: List<Bottle> = emptyList(),
     val bookmarks: Set<String> = emptySet(),
     val recipeNotes: Map<String, String> = emptyMap(),
     val recipesViewed: Map<String, Long> = emptyMap(),
+    val ownRecipes: List<OwnRecipe> = emptyList(),
     // What recipes open in.
     val units: Units = Units.Metric,
     // An ISO code like "EUR", or empty for the one that goes with the phone's language and region.
@@ -63,6 +64,21 @@ class BarStore(filesDir: File, private val onBottles: (List<Bottle>) -> Unit = {
 
     suspend fun remove(id: String) {
         update { bar -> bar.copy(bottles = bar.bottles.filterNot { it.id == id }) }
+    }
+
+    suspend fun editRecipe(key: String, change: (OwnRecipe) -> OwnRecipe) {
+        update { bar -> bar.copy(ownRecipes = bar.ownRecipes.map { if (it.key == key) change(it) else it }) }
+    }
+
+    suspend fun removeRecipe(key: String) {
+        update { bar ->
+            bar.copy(
+                ownRecipes = bar.ownRecipes.filterNot { it.key == key },
+                bookmarks = bar.bookmarks - key,
+                recipeNotes = bar.recipeNotes - key,
+                recipesViewed = bar.recipesViewed - key,
+            )
+        }
     }
 
     suspend fun importCsv(text: String): Csv.ImportResult {

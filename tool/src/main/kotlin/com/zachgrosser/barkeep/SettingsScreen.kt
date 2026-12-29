@@ -61,7 +61,7 @@ internal fun SettingsContent(bar: Bar, onUnits: () -> Unit, onCurrency: () -> Un
         ListRow(title = "Recipes open in", detail = bar.units.name, onClick = onUnits)
         ListRow(title = "Currency", detail = currencyName(bar.currency.ifEmpty { phoneCurrency() }), onClick = onCurrency)
         ListHeading("Export & import")
-        Note("Your collection is a CSV in Light's Tool Manager. To add to it, upload one with a Name column to the Import folder.")
+        Note("Your collection is a CSV in Light's Tool Manager. To add to it, upload one with a Name column to the Import folder. Recipes aren't in it, and the ones you write stay on this phone.")
         ListHeading("Privacy")
         Note(
             "Barkeep only goes online to look up a barcode, with Open Food Facts and then UPCitemdb. Nothing about your collection " +

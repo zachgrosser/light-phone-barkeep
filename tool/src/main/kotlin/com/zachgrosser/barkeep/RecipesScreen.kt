@@ -16,6 +16,7 @@ import com.thelightphone.sdk.ui.LightBottomBar
 import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.gridUnitsAsDp
+import java.time.LocalDate
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,7 +55,7 @@ class RecipesViewModel(
         viewModelScope.launch {
             BarStore.changed.collect {
                 val bar = store.bar()
-                val book = library.book()
+                val book = library.book(bar)
                 _state.update { it.copy(bar = bar, sort = bar.recipeSort, book = book) }
             }
         }
@@ -63,6 +64,10 @@ class RecipesViewModel(
     fun sort(by: RecipeSort) {
         _state.update { it.copy(sort = by, seed = Random.nextInt()) }
         viewModelScope.launch { store.update { it.copy(recipeSort = by) } }
+    }
+
+    fun add(own: OwnRecipe) {
+        viewModelScope.launch { store.update { it.copy(ownRecipes = it.ownRecipes + own) } }
     }
 
     fun search(query: String) = _state.update { it.copy(query = query) }
@@ -99,8 +104,20 @@ class RecipesScreen(
                     }
                 },
                 onSearch = ::search,
+                onAdd = ::add,
                 onBack = { goBack() },
             )
+        }
+    }
+
+    // Just a name to start with. The rest is on the next screen.
+    private fun add() {
+        editText(title = "What's it called?", text = "", singleLine = true, submitLabel = "NEXT") { result ->
+            if (result is LightTextEditResult.Submitted && result.text.isNotBlank()) {
+                val own = OwnRecipe(BarStore.newId(), result.text.trim(), added = LocalDate.now().toString())
+                viewModel.add(own)
+                viewModel.afterEdit { navigateTo({ EditRecipeScreen(it, own.key) }) }
+            }
         }
     }
 
@@ -120,6 +137,7 @@ internal fun RecipesContent(
     onRecipe: (Recipe) -> Unit,
     onShow: () -> Unit,
     onSearch: () -> Unit,
+    onAdd: () -> Unit,
     onBack: () -> Unit,
 ) {
     val searching = state.query.isNotEmpty()
@@ -140,6 +158,7 @@ internal fun RecipesContent(
                     items = listOf(
                         LightBarButton.LightIcon(icon = LightIcons.LIST, onClick = onShow, contentDescription = "Sort and choose what to show"),
                         LightBarButton.LightIcon(icon = LightIcons.SEARCH, onClick = onSearch, contentDescription = "Search recipes"),
+                        LightBarButton.LightIcon(icon = LightIcons.ADD, onClick = onAdd, contentDescription = "Add your own recipe"),
                     ),
                     modifier = Modifier.padding(bottom = 1f.gridUnitsAsDp()),
                 )

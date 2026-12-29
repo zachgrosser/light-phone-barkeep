@@ -77,6 +77,7 @@ enum class RecipeView(val title: String, val detail: String, val empty: String) 
     CanMake("Can make now", "You have every bottle", "Nothing yet. Add your bottles to Collections and what you can make shows up here."),
     OneShort("One bottle short", "You're missing just one", "Nothing is one bottle away."),
     Bookmarked("Bookmarked", "Only the ones you've saved", "Open a recipe and tap the bookmark to keep it here."),
+    Own("Your own", "Recipes you've added", "Tap + to write down one of your own."),
 }
 
 // Bookmarks are on top whatever the order, and in their usual place as well.

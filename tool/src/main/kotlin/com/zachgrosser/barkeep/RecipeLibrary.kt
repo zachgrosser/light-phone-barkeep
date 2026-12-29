@@ -3,11 +3,12 @@ package com.zachgrosser.barkeep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// The recipes that came with the app. New ones come with an app update.
+// The recipes that came with the app, and the owner's own. New ones come with an app update.
 class RecipeLibrary(private val asset: (String) -> String) {
 
-    suspend fun book(): RecipeBook = withContext(Dispatchers.IO) {
-        cached ?: RecipeBook.parse(asset("recipes.csv"), asset("ingredients.csv")).also { cached = it }
+    suspend fun book(bar: Bar): RecipeBook = withContext(Dispatchers.IO) {
+        val shipped = cached ?: RecipeBook.parse(asset("recipes.csv"), asset("ingredients.csv")).also { cached = it }
+        shipped.with(bar.ownRecipes)
     }
 
     private companion object {

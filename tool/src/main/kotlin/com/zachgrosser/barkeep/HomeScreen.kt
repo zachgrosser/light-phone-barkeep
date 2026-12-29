@@ -52,8 +52,9 @@ class HomeViewModel(
             // Once a launch, in case the file was deleted or came from an older version.
             files.export(store.bar().bottles)
             BarStore.changed.collect {
-                val stocked = store.bar().bottles.filter { it.inStock }.sumOf { it.sealed + it.opened }
-                val recipes = library.book().recipes.size
+                val bar = store.bar()
+                val stocked = bar.bottles.filter { it.inStock }.sumOf { it.sealed + it.opened }
+                val recipes = library.book(bar).recipes.size
                 _state.update { it.copy(bottles = stocked, recipes = recipes) }
             }
         }

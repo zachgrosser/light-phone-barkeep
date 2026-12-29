@@ -30,7 +30,13 @@ A home bar for the Light Phone III: the bottles you have, and what to make with 
 
 You can type your own style too. Wine also has a **Type**, because recipes need to tell a sweet vermouth from a dry one.
 
-## Adding recipes
+## Your own recipes
+
+Tap **+** in Recipes, give it a name, and type the ingredients with one on each line (`60 ml gin`). Units are converted, the category goes by the first bottle in it unless you pick one, and it shows up everywhere the others do. **Your own**, behind the list button, has just yours. To change or remove one, open it and tap **Edit recipe** at the bottom.
+
+They're only kept on the phone. The Tool Manager has the collection and no recipes.
+
+## Adding recipes to the app
 
 Recipes live in [`src/main/assets/recipes.csv`](src/main/assets/recipes.csv), one per row:
 
@@ -84,6 +90,7 @@ New recipes reach phones with the next version of the app. The app starts each i
 | `Units.kt` | Reading ingredient lines, converting and scaling them |
 | `Recipes.kt` | Reading the recipes, matching ingredients to bottles, searching |
 | `RecipeLibrary.kt` | The recipes that came with the app |
+| `OwnRecipes.kt`, `EditRecipeScreen.kt` | The ones the owner writes |
 | `BottleName.kt` | Reading a bottle's details out of its name, with `producers.csv` and `bottles.csv` |
 | `Values.kt` | Volumes, prices and currencies |
 | `Dial.kt` | The dial on the side of the phone |

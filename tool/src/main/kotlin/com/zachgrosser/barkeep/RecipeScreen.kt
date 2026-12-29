@@ -53,7 +53,7 @@ class RecipeViewModel(private val store: BarStore, private val library: RecipeLi
         viewModelScope.launch {
             BarStore.changed.collect {
                 val bar = store.bar()
-                val book = library.book()
+                val book = library.book(bar)
                 _state.update { it.copy(recipe = book.recipes.firstOrNull { r -> r.key == key }, book = book, bar = bar) }
             }
         }
@@ -109,6 +109,7 @@ class RecipeScreen(sealedActivity: SealedLightActivity, private val key: String)
                         }
                     },
                     onBack = { goBack() },
+                    onEdit = { navigateTo({ EditRecipeScreen(it, recipe.key) }) { removed -> if (removed) goBack() } },
                     dial = dial.turns,
                 )
             }
@@ -138,6 +139,8 @@ internal fun RecipeContent(
     onBookmark: () -> Unit,
     onNotes: () -> Unit,
     onBack: () -> Unit,
+    // Only for the owner's own.
+    onEdit: () -> Unit = {},
     dial: Flow<Int>? = null,
 ) {
     val bookmarked = recipe.key in bar.bookmarks
@@ -173,6 +176,7 @@ internal fun RecipeContent(
         }
         Field("Your notes", bar.recipeNotes[recipe.key].orEmpty(), "More ice next time…", onClick = onNotes)
         if (recipe.source.isNotEmpty()) Field("From", recipe.source, "", onClick = null)
+        if (recipe.own) ActionRow("Edit recipe", onEdit)
     }
 }
 

@@ -377,4 +377,25 @@ class CollectionTest {
         dir.deleteRecursively()
         Unit
     }
+
+    @Test
+    fun recipesStayOutOfTheCsv() = runBlocking {
+        val dir = Files.createTempDirectory("barkeep").toFile()
+        val exported = mutableListOf<List<Bottle>>()
+        val store = BarStore(dir) { exported += it }
+        val own = OwnRecipe("1", "House Sour", ingredients = "60 ml bourbon")
+        store.update { it.copy(ownRecipes = listOf(own), bookmarks = setOf(own.key), recipeNotes = mapOf(own.key to "Less sugar")) }
+        assertEquals(emptyList(), exported)
+        store.update { it.copy(bottles = listOf(Bottle("1", "Campari", Category.Liqueur))) }
+        val csv = Csv.encode(exported.single())
+        assertTrue("Campari" in csv && "House Sour" !in csv)
+
+        store.editRecipe(own.key) { it.copy(name = "Barn Sour") }
+        assertEquals("Barn Sour", BarStore(dir).bar().ownRecipes.single().name)
+        store.removeRecipe(own.key)
+        val bar = store.bar()
+        assertTrue(bar.ownRecipes.isEmpty() && bar.bookmarks.isEmpty() && bar.recipeNotes.isEmpty())
+        dir.deleteRecursively()
+        Unit
+    }
 }

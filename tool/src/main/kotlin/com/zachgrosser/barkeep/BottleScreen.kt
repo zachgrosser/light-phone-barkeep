@@ -40,7 +40,7 @@ class BottleViewModel(private val store: BarStore, private val library: RecipeLi
             BarStore.changed.collect {
                 val bar = store.bar()
                 val bottle = bar.bottles.firstOrNull { it.id == id }
-                _state.value = BottleState(loaded = true, bottle, bottle?.let { library.book().recipesWith(it) }.orEmpty(), bar.currency)
+                _state.value = BottleState(loaded = true, bottle, bottle?.let { library.book(bar).recipesWith(it) }.orEmpty(), bar.currency)
             }
         }
     }

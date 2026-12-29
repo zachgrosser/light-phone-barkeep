@@ -46,6 +46,32 @@ class RecipesTest {
         }
     }
 
+    // The owner's own
+
+    @Test
+    fun readsARecipeSomebodyTyped() {
+        val own = OwnRecipe("1", "Negroni", ingredients = "- 1 oz gin\n\n• 1 oz Campari\n1 oz sweet vermouth", instructions = "Stir")
+        val recipe = real.read(own)
+        assertEquals("Gin", recipe.section)
+        assertEquals(listOf("1 oz gin", "1 oz Campari", "1 oz sweet vermouth"), recipe.written[Units.Imperial])
+        assertEquals("30 ml gin", recipe.lines(Units.Metric).first().second)
+        assertEquals("Sparkling" to Category.Wine, real.read(own.copy(heading = "Sparkling")).let { it.section to it.category })
+        assertEquals(listOf("60 ml rum", "22.5 ml lime juice"), ingredientLines("60 ml rum, 22,5 ml lime juice"))
+    }
+
+    @Test
+    fun ownRecipesSitNextToTheOnesInTheApp() {
+        val own = OwnRecipe("1", "Negroni", ingredients = "60 ml gin")
+        val both = real.with(listOf(own, OwnRecipe("2", "Only a name")))
+        assertEquals(real.recipes.size + 2, both.recipes.size)
+        assertEquals(2, both.recipes.filter { it.name == "Negroni" }.map { it.key }.distinct().size)
+        assertEquals(listOf("Negroni", "Only a name"), both.view(RecipeView.Own, emptyList(), emptySet()).map { it.name })
+        // Nothing to make yet.
+        assertFalse(both.view(RecipeView.CanMake, emptyList(), emptySet()).any { it.name == "Only a name" })
+        assertEquals("Other", both.recipes.last().section)
+        assertTrue(both.recipes.last().lines(Units.Imperial).isEmpty())
+    }
+
     // Reading ingredient lines
 
     @Test

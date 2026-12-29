@@ -17,9 +17,10 @@ data class Recipe(
     val added: String = "",
     // What it's listed under, when that's narrower than the category: "Sparkling" for a wine.
     val section: String = category.title,
-) {
     // Bookmarks and notes are kept by name, so capitals and accents can be fixed without losing them.
-    val key: String get() = keyOf(name)
+    val key: String = keyOf(name),
+) {
+    val own: Boolean get() = key.startsWith("own:")
 
     // One way of writing them, for matching bottles and searching.
     val ingredients: List<Ingredient> =
@@ -56,7 +57,7 @@ data class Kind(
     }
 }
 
-class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
+class RecipeBook(val recipes: List<Recipe>, internal val kinds: List<Kind>) {
 
     // The most specific kind named in the text: "fresh lime juice" is lime, "orange bitters" is
     // orange bitters rather than orange.
@@ -92,9 +93,10 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
 
     fun view(view: RecipeView, bottles: List<Bottle>, bookmarks: Set<String>): List<Recipe> = when (view) {
         RecipeView.All -> recipes
-        RecipeView.CanMake -> recipes.filter { missing(it, bottles).isEmpty() }
+        RecipeView.CanMake -> recipes.filter { it.ingredients.isNotEmpty() && missing(it, bottles).isEmpty() }
         RecipeView.OneShort -> recipes.filter { missing(it, bottles).size == 1 }
         RecipeView.Bookmarked -> recipes.filter { it.key in bookmarks }
+        RecipeView.Own -> recipes.filter { it.own }
     }
 
     // Looks at names, ingredients, tags and categories first, and then at the instructions, so
@@ -121,9 +123,8 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
             val written = Units.entries.associateWith { units ->
                 cell(units.name.lowercase()).lines().map { it.trim() }.filter { it.isNotEmpty() }
             }.filterValues { it.isNotEmpty() }
-            val wine = Category.Wine.styles.firstOrNull { it.equals(cell("category"), ignoreCase = true) }
-            val category = Category.parse(cell("category")) ?: wine?.let { Category.Wine }
-            if (cell("name").isEmpty() || category == null || written.isEmpty()) return@mapNotNull null
+            val (category, section) = heading(cell("category")) ?: return@mapNotNull null
+            if (cell("name").isEmpty() || written.isEmpty()) return@mapNotNull null
             Recipe(
                 name = cell("name"),
                 category = category,
@@ -137,7 +138,7 @@ class RecipeBook(val recipes: List<Recipe>, private val kinds: List<Kind>) {
                 tags = cell("tags").split(',').map { it.trim() }.filter { it.isNotEmpty() },
                 source = cell("source"),
                 added = cell("added"),
-                section = wine ?: category.title,
+                section = section,
             )
         }.distinctBy { it.key }
 
