@@ -22,7 +22,7 @@ object Csv {
         Open("open", "opened"),
         OpenedOn("opened on", "date opened"),
         FinishedOn("finished on", "date finished"),
-        BuyAgain("buy again"),
+        BuyAgain("would buy again", "buy again"),
         Left("left", "level", "remaining"),
         Wishlist("wishlist"),
         Bought("year purchased", "purchased", "year bought", "date purchased"),

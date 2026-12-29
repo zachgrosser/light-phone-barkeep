@@ -1,8 +1,8 @@
 [tool]
 id = "com.zachgrosser.barkeep"
 label = "Barkeep"
-versionCode = 7
-versionName = "0.4.2"
+versionCode = 8
+versionName = "0.4.3"
 # INTERNET: look up barcodes on Open Food Facts and UPCitemdb. CAMERA: scan barcodes.
 permissions = ["android.permission.INTERNET", "android.permission.CAMERA"]
 # tool-manager-provider: the collection as a CSV, and an Import folder, in Light's Tool Manager.

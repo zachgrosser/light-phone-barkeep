@@ -12,7 +12,7 @@ enum class BottleSort(val title: String, val detail: String) {
     Viewed("Recently viewed", "Last looked at first"),
     Opened("Recently opened", "Last opened first"),
     OpenLongest("Open longest", "What to finish next"),
-    AlmostOut("Almost out & finished", "What to buy more of"),
+    AlmostOut("Almost out & finished", "What you're running low on"),
     Rating("Rating", "Your favorites first"),
     Age("Age", "Oldest whiskies, rums and so on first"),
     Abv("Strength", "Highest ABV first"),
@@ -36,7 +36,7 @@ enum class BottleView(val title: String, val detail: String, val empty: String) 
     }
 }
 
-const val DONT_BUY = "Don't buy again"
+const val DONT_BUY = "Wouldn't buy again"
 
 // Finished, but bought again as a new bottle.
 fun replaced(bottle: Bottle, bottles: List<Bottle>) =

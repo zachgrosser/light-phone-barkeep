@@ -123,7 +123,7 @@ internal fun BottleContent(
         AtAGlance(bottle, now, onTurn = if (bottle.inStock) ({ steps -> onChange { it.pour(steps, now) } }) else null)
         // Asked once it's gone, and tapping changes the answer.
         if (bottle.finished || bottle.dontBuyAgain) {
-            FactRow("Buy again", if (bottle.dontBuyAgain) "No" else "Yes", onClick = { onChange { it.copy(dontBuyAgain = !it.dontBuyAgain) } })
+            FactRow("Would buy again", if (bottle.dontBuyAgain) "No" else "Yes", onClick = { onChange { it.copy(dontBuyAgain = !it.dontBuyAgain) } })
         }
         facts(bottle, currency).forEach { (label, value) -> FactRow(label, value, onClick = if (label == RATING) onRate else null) }
         listOf("Nose" to bottle.nose, "Palate" to bottle.palate, "Finish" to bottle.finish, "Notes" to bottle.notes)
