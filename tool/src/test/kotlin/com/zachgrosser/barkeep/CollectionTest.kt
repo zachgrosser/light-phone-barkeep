@@ -339,9 +339,24 @@ class CollectionTest {
         fun gone(id: String, at: Long, name: String = id) = Bottle(id, name, Category.Gin, sealed = 0, finishedAt = at)
         val all = listOf(gone("before", 1), gone("lately", 9), gone("replaced", 5, "Fords"), Bottle("2", "Fords", Category.Gin), Bottle("1", "Low", Category.Gin, sealed = 0, opened = 1, level = 5))
         fun shown(view: BottleView, sort: BottleSort) = CollectionState(view, true, all, sort).shown.map { s -> s.title to s.items.map { it.id } }
-        assertEquals(listOf("Finished" to listOf("lately", "before"), "Open" to listOf("1"), "Not open" to listOf("2")), shown(BottleView.All, BottleSort.AlmostOut))
+        assertEquals(listOf("Finished" to listOf("lately", "before"), "Open" to listOf("1"), "You have another" to listOf("replaced"), "Not open" to listOf("2")), shown(BottleView.All, BottleSort.AlmostOut))
         assertEquals(listOf(null to listOf("2", "1")), shown(BottleView.All, BottleSort.Name))
         assertEquals(listOf(null to listOf("1")), shown(BottleView.Open, BottleSort.AlmostOut))
+    }
+
+    @Test
+    fun dontBuyAgainStaysOnTheList() {
+        val had = Bottle("1", "Malort", Category.Liqueur, sealed = 0, dontBuyAgain = true)
+        val all = listOf(had, Bottle("2", "Campari", Category.Liqueur, sealed = 0))
+        val shown = CollectionState(BottleView.All, true, all, BottleSort.AlmostOut).shown
+        assertEquals(listOf("Finished" to "Campari", DONT_BUY to "Malort"), shown.map { it.title to it.items.single().name })
+        assertEquals(2, CollectionState(BottleView.Finished, true, all).shown.sumOf { it.items.size })
+        // Buying it anyway is a change of mind.
+        assertEquals(false, had.buy(0).dontBuyAgain)
+        val back = Csv.merge(emptyList(), Csv.encode(all), { "x" }, 0).bottles.associate { it.name to it.dontBuyAgain }
+        assertEquals(mapOf("Malort" to true, "Campari" to false), back)
+        // A file without the column leaves it alone.
+        assertTrue(Csv.merge(listOf(had), "id,name\n1,Malort", { "x" }, 0).bottles.single().dontBuyAgain)
     }
 
     @Test

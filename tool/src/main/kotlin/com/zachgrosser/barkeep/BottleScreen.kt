@@ -1,6 +1,7 @@
 package com.zachgrosser.barkeep
 
 import android.view.KeyEvent
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,14 +70,16 @@ class BottleScreen(sealedActivity: SealedLightActivity, private val id: String) 
     override fun onKeyUp(keyCode: Int, event: KeyEvent) =
         (dialTurn(keyCode) != 0 && viewModel.state.value.bottle?.inStock == true) || super.onKeyUp(keyCode, event)
 
+    private val place = ScrollState(0)
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
-        BarTheme {
+        BarTheme(place) {
             val bottle = state.bottle
             when {
                 !state.loaded -> MessageScreen(title = "", message = "", onBack = { goBack() })
-                bottle == null -> MessageScreen(title = "Removed", message = "This is no longer in your collection.", onBack = { goBack() })
+                bottle == null -> MessageScreen(title = "Deleted", message = "This is no longer in your collection.", onBack = { goBack() })
                 else -> BottleContent(
                     bottle = bottle,
                     recipes = state.recipes,
@@ -118,6 +121,10 @@ internal fun BottleContent(
     ) {
         if (!fits) Summary(bottle.name)
         AtAGlance(bottle, now, onTurn = if (bottle.inStock) ({ steps -> onChange { it.pour(steps, now) } }) else null)
+        // Asked once it's gone, and tapping changes the answer.
+        if (bottle.finished || bottle.dontBuyAgain) {
+            FactRow("Buy again", if (bottle.dontBuyAgain) "No" else "Yes", onClick = { onChange { it.copy(dontBuyAgain = !it.dontBuyAgain) } })
+        }
         facts(bottle, currency).forEach { (label, value) -> FactRow(label, value, onClick = if (label == RATING) onRate else null) }
         listOf("Nose" to bottle.nose, "Palate" to bottle.palate, "Finish" to bottle.finish, "Notes" to bottle.notes)
             .filter { it.second.isNotBlank() }

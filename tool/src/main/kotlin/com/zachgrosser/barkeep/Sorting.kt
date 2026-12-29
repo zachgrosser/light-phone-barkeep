@@ -36,6 +36,12 @@ enum class BottleView(val title: String, val detail: String, val empty: String) 
     }
 }
 
+const val DONT_BUY = "Don't buy again"
+
+// Finished, but bought again as a new bottle.
+fun replaced(bottle: Bottle, bottles: List<Bottle>) =
+    bottle.finished && bottles.any { it.inStock && it.category == bottle.category && sortKey(it.name) == sortKey(bottle.name) }
+
 private val byName: Comparator<Bottle> = compareBy { sortKey(it.name) }
 
 fun sortBottles(bottles: List<Bottle>, sort: BottleSort, seed: Int): List<Section<Bottle>> {
@@ -53,17 +59,19 @@ fun sortBottles(bottles: List<Bottle>, sort: BottleSort, seed: Int): List<Sectio
         BottleSort.Viewed -> ranked("Not viewed yet") { b -> b.viewedAt.takeIf { it > 0 }?.toDouble() }
         BottleSort.Opened -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble() }
         BottleSort.OpenLongest -> ranked("Not open") { b -> b.openedAt.takeIf { it > 0 }?.toDouble()?.unaryMinus() }
-        // Emptiest first. With another one behind it there's no rush.
+        // Emptiest first. With another one behind it there's no rush. Everything stays on the list.
         BottleSort.AlmostOut -> {
-            val (finished, stocked) = named.partition { it.finished }
+            val (enough, wanted) = named.partition { it.dontBuyAgain }
+            val (finished, stocked) = wanted.partition { it.finished }
             val (open, sealed) = stocked.partition { it.owned && it.opened > 0 }
             val (spare, last) = open.sortedBy { it.level }.partition { it.opened + it.sealed > 1 }
-            val replace = finished.filterNot { f -> stocked.any { it.owned && it.category == f.category && sortKey(it.name) == sortKey(f.name) } }
+            val (replaced, gone) = finished.partition { replaced(it, stocked) }
             listOf(
-                Section("Finished", replace.sortedByDescending { it.finishedAt }),
-                Section(if (replace.isEmpty()) null else "Open", last),
-                Section("You have another", spare),
+                Section("Finished", gone.sortedByDescending { it.finishedAt }),
+                Section(if (gone.isEmpty()) null else "Open", last),
+                Section("You have another", spare + replaced),
                 Section("Not open", sealed),
+                Section(DONT_BUY, enough),
             )
         }
         BottleSort.Rating -> ranked("Not rated") { b -> b.rating.takeIf { it > 0 }?.toDouble() }

@@ -10,10 +10,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -54,8 +57,12 @@ fun LightViewModel<*>.afterEdit(block: () -> Unit) {
     viewModelScope.launch(Dispatchers.Main) { block() }
 }
 
+private val LocalPlace = staticCompositionLocalOf<ScrollState?> { null }
+
+// The keyboard and anything else that opens on top takes a screen's content away, and how far it
+// was scrolled with it. A screen that keeps its own [place] comes back where it was.
 @Composable
-fun BarTheme(content: @Composable () -> Unit) {
+fun BarTheme(place: ScrollState? = null, content: @Composable () -> Unit) {
     val colors by LightThemeController.colors.collectAsState()
     LightTheme(colors = colors) {
         Box(
@@ -63,7 +70,7 @@ fun BarTheme(content: @Composable () -> Unit) {
                 .fillMaxSize()
                 .background(LightThemeTokens.colors.background),
         ) {
-            content()
+            CompositionLocalProvider(LocalPlace provides place, content = content)
         }
     }
 }
@@ -87,7 +94,7 @@ fun BarPage(
     content: @Composable () -> Unit,
 ) {
     val unit = 1f.gridUnitsAsDp()
-    val scroll = rememberScrollState()
+    val scroll = LocalPlace.current ?: rememberScrollState()
     if (dial != null) ScrollWithDial(scroll, dial)
     Column(modifier = Modifier.fillMaxSize()) {
         LightTopBar(

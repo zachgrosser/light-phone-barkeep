@@ -1,5 +1,6 @@
 package com.zachgrosser.barkeep
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,10 +33,12 @@ class SettingsScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, Se
 
     override fun createViewModel() = SettingsViewModel(lightContext.barStore())
 
+    private val place = ScrollState(0)
+
     @Composable
     override fun Content() {
         val bar by viewModel.bar.collectAsState()
-        BarTheme { SettingsContent(bar, onUnits = ::pickUnits, onCurrency = ::pickCurrency, onBack = { goBack() }) }
+        BarTheme(place) { SettingsContent(bar, onUnits = ::pickUnits, onCurrency = ::pickCurrency, onBack = { goBack() }) }
     }
 
     private fun pickUnits() {

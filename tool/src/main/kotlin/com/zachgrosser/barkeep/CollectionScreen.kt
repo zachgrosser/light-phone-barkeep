@@ -1,9 +1,12 @@
 package com.zachgrosser.barkeep
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.LightScreen
@@ -74,10 +77,13 @@ class CollectionScreen(
 
     override fun createViewModel() = CollectionViewModel(lightContext.barStore(), view, query)
 
+    // Starts over when the list is in a different order.
+    private var place by mutableStateOf(ScrollState(0))
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
-        BarTheme {
+        BarTheme(place) {
             CollectionContent(
                 state = state,
                 onBottle = ::openBottle,
@@ -85,7 +91,10 @@ class CollectionScreen(
                 onShow = {
                     navigateTo({ BottleListScreen(it, state.view, state.sort) }) { picked ->
                         when (picked) {
-                            is Shown.Sort -> viewModel.sort(picked.sort)
+                            is Shown.Sort -> {
+                                viewModel.sort(picked.sort)
+                                place = ScrollState(0)
+                            }
                             is Shown.View -> when (picked.view) {
                                 state.view -> Unit
                                 BottleView.All -> goBack()
@@ -109,6 +118,7 @@ class CollectionScreen(
         editText(title = "Search your collection", text = viewModel.state.value.query, singleLine = true, submitLabel = "SEARCH") { result ->
             if (result is LightTextEditResult.Submitted && result.text.isNotBlank()) {
                 val words = result.text.trim()
+                place = if (query.isNotEmpty()) ScrollState(0) else place
                 if (query.isNotEmpty()) viewModel.search(words) else viewModel.afterEdit { navigateTo({ CollectionScreen(it, query = words) }) }
             }
         }
@@ -179,13 +189,19 @@ private fun bottleDetail(bottle: Bottle, state: CollectionState, now: Long): Str
     }
     val sorted = when (state.sort) {
         BottleSort.Opened, BottleSort.OpenLongest -> openFor(bottle.openedAt, now)
-        BottleSort.AlmostOut -> if (bottle.owned && bottle.opened > 0) left(bottle) else ""
+        BottleSort.AlmostOut -> when {
+            bottle.owned && bottle.opened > 0 -> left(bottle)
+            state.view == BottleView.All && replaced(bottle, state.bottles) -> "Finished"
+            else -> ""
+        }
         BottleSort.Rating -> if (bottle.rating > 0) "${bottle.rating} of 10" else ""
         BottleSort.Age -> bottle.details[AGE].orEmpty()
         BottleSort.Abv -> if (bottle.abv.isEmpty()) "" else "${bottle.abv}%"
         else -> ""
     }
-    return listOf(style, sorted, stock).filter { it.isNotEmpty() }.joinToString(" · ")
+    // In Almost out it's the heading already.
+    val tag = if (bottle.dontBuyAgain && (state.sort != BottleSort.AlmostOut || state.view != BottleView.All || state.query.isNotEmpty())) DONT_BUY else ""
+    return listOf(style, sorted, stock, tag).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 
 private fun left(bottle: Bottle) = when (bottle.level) {

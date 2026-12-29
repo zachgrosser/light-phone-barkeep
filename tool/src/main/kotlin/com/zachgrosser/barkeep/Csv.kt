@@ -22,6 +22,7 @@ object Csv {
         Open("open", "opened"),
         OpenedOn("opened on", "date opened"),
         FinishedOn("finished on", "date finished"),
+        BuyAgain("buy again"),
         Left("left", "level", "remaining"),
         Wishlist("wishlist"),
         Bought("year purchased", "purchased", "year bought", "date purchased"),
@@ -50,7 +51,8 @@ object Csv {
                     b.id, b.name, b.category.title, b.style, b.producer, b.country, b.region, b.abv, b.volume,
                     if (b.owned) b.sealed.toString() else "", if (b.owned) b.opened.toString() else "",
                     if (b.openedAt > 0) isoDate(b.openedAt) else "",
-                    if (b.finished && b.finishedAt > 0) isoDate(b.finishedAt) else "", if (b.owned && b.opened > 0) "${b.level}%" else "", if (b.owned) "no" else "yes",
+                    if (b.finished && b.finishedAt > 0) isoDate(b.finishedAt) else "", if (b.dontBuyAgain) "no" else "",
+                    if (b.owned && b.opened > 0) "${b.level}%" else "", if (b.owned) "no" else "yes",
                     b.yearPurchased, b.price, b.place, if (b.rating > 0) b.rating.toString() else "",
                     b.nose, b.palate, b.finish, b.notes, b.code,
                 ) + labels.map { b.details[it].orEmpty() },
@@ -168,6 +170,7 @@ object Csv {
                 opened = opened,
                 openedAt = if (opened > 0) openedOn else 0,
                 finishedAt = cell(Column.FinishedOn)?.let(::dateMillis) ?: base.finishedAt,
+                dontBuyAgain = cell(Column.BuyAgain)?.let { it.lowercase() in NO } ?: base.dontBuyAgain,
                 level = if (opened > 0) cell(Column.Left)?.let(::numberIn)?.toInt()?.coerceIn(0, 100) ?: base.level else 100,
                 owned = owned,
                 yearPurchased = cell(Column.Bought)?.let(::year) ?: base.yearPurchased,
@@ -198,9 +201,11 @@ object Csv {
     private fun count(text: String): Int? = when (text.lowercase()) {
         "" -> null
         "yes", "y", "true", "x" -> 1
-        "no", "n", "false" -> 0
+        in NO -> 0
         else -> numberIn(text)?.toInt()?.coerceIn(0, 999)
     }
+
+    private val NO = setOf("no", "n", "false")
 
     // Out of 10, so "4/5" and "4 of 5" are 8.
     private fun rating(text: String): Int {

@@ -1,6 +1,7 @@
 package com.zachgrosser.barkeep
 
 import android.view.KeyEvent
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -86,10 +87,12 @@ class RecipeScreen(sealedActivity: SealedLightActivity, private val key: String)
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent) = dialTurn(keyCode) != 0 || super.onKeyUp(keyCode, event)
 
+    private val place = ScrollState(0)
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
-        BarTheme {
+        BarTheme(place) {
             val recipe = state.recipe
             val book = state.book
             when {

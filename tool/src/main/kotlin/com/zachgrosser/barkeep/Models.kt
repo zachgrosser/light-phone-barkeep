@@ -153,6 +153,8 @@ data class Bottle(
     val level: Int = 100,
     // When the last one was finished. 0 from before 0.4.1.
     val finishedAt: Long = 0,
+    // The owner had it once and that was enough.
+    val dontBuyAgain: Boolean = false,
     // false means it's on the wishlist.
     val owned: Boolean = true,
     val addedAt: Long = 0,
@@ -186,6 +188,7 @@ data class Bottle(
         owned = true,
         sealed = if (owned) sealed + 1 else 1,
         opened = if (owned) opened else 0,
+        dontBuyAgain = false,
         yearPurchased = yearPurchased.ifEmpty { yearAt(now) },
     )
 }

@@ -1,5 +1,6 @@
 package com.zachgrosser.barkeep
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -212,10 +213,12 @@ class PreviewScreen(sealedActivity: SealedLightActivity, private val name: Strin
 
     override fun createViewModel() = PreviewViewModel(lightContext.barStore(), lightContext.bottleNames(), name, code)
 
+    private val place = ScrollState(0)
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
-        BarTheme {
+        BarTheme(place) {
             when (val current = state) {
                 PreviewState.Loading -> MessageScreen(title = "Looking up", message = if (name.isEmpty()) "Looking it up…" else "", onBack = { goBack() })
                 is PreviewState.Failed -> FailedContent(current.message, onName = { rename("") }, onRetry = viewModel::load, onBack = { goBack() })

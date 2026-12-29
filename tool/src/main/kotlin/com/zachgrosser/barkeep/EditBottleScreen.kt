@@ -1,5 +1,6 @@
 package com.zachgrosser.barkeep
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -70,7 +71,7 @@ data class EditBottleState(
     val bottle: Bottle? = null,
     val bottles: List<Bottle> = emptyList(),
     val currency: String = "",
-    // Remove needs a second tap.
+    // Deleting needs a second tap.
     val confirmRemove: Boolean = false,
 )
 
@@ -110,7 +111,7 @@ class EditBottleViewModel(private val store: BarStore, private val id: String) :
     }
 }
 
-// Everything about a bottle. Goes back with true when it was removed.
+// Everything about a bottle. Goes back with true when it was deleted.
 class EditBottleScreen(sealedActivity: SealedLightActivity, private val id: String) : LightScreen<Boolean, EditBottleViewModel>(sealedActivity) {
 
     override val viewModelClass: Class<EditBottleViewModel>
@@ -118,10 +119,12 @@ class EditBottleScreen(sealedActivity: SealedLightActivity, private val id: Stri
 
     override fun createViewModel() = EditBottleViewModel(lightContext.barStore(), id)
 
+    private val place = ScrollState(0)
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
-        BarTheme {
+        BarTheme(place) {
             val bottle = state.bottle
             if (bottle == null) {
                 MessageScreen(title = "", message = "", onBack = { goBack() })
@@ -307,7 +310,7 @@ internal fun EditBottleContent(
         ActionRow("Add a detail", onAddDetail)
 
         ListHeading("")
-        ActionRow(if (state.confirmRemove) "Tap again to remove it" else "Remove from Barkeep", onRemove)
+        ActionRow(if (state.confirmRemove) "Tap again to delete it" else "Delete this bottle", onRemove)
     }
 }
 

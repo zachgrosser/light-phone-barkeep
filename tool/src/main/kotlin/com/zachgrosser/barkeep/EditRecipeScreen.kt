@@ -1,5 +1,6 @@
 package com.zachgrosser.barkeep
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -17,7 +18,7 @@ data class EditRecipeState(
     val own: OwnRecipe? = null,
     val recipe: Recipe? = null,
     val headings: List<String> = emptyList(),
-    // Remove needs a second tap.
+    // Deleting needs a second tap.
     val confirmRemove: Boolean = false,
 )
 
@@ -60,7 +61,7 @@ class EditRecipeViewModel(private val store: BarStore, private val library: Reci
     }
 }
 
-// A recipe of the owner's own. Goes back with true when it was removed.
+// A recipe of the owner's own. Goes back with true when it was deleted.
 class EditRecipeScreen(sealedActivity: SealedLightActivity, private val key: String) : LightScreen<Boolean, EditRecipeViewModel>(sealedActivity) {
 
     override val viewModelClass: Class<EditRecipeViewModel>
@@ -68,10 +69,12 @@ class EditRecipeScreen(sealedActivity: SealedLightActivity, private val key: Str
 
     override fun createViewModel() = EditRecipeViewModel(lightContext.barStore(), lightContext.recipeLibrary(), key)
 
+    private val place = ScrollState(0)
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsState()
-        BarTheme {
+        BarTheme(place) {
             val own = state.own
             if (own == null) {
                 MessageScreen(title = "", message = "", onBack = { goBack() })
@@ -121,6 +124,6 @@ internal fun EditRecipeContent(
         Field("Instructions", own.instructions, "Shake with ice…", onClick = onInstructions)
         Field("Category", state.recipe?.section.orEmpty(), "", onClick = onHeading)
         ListHeading("")
-        ActionRow(if (state.confirmRemove) "Tap again to remove it" else "Remove recipe", onRemove)
+        ActionRow(if (state.confirmRemove) "Tap again to delete it" else "Delete this recipe", onRemove)
     }
 }
