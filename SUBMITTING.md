@@ -28,8 +28,4 @@ Light builds tools from a public GitHub repo and reviews them before they go in 
 
 ## Listing text
 
-> Catalog your home bar and find great cocktail recipes, all in one tool.
-
-If there's room for more:
-
-> Scan a bottle or type its name to add it, then keep track of how much is left, with your own tasting notes and ratings. Barkeep shows which cocktails you can make with what you have, in parts, milliliters or ounces, and you can write down your own. Your collection stays on your phone, and you can export it as a CSV. No ads or tracking.
+> Catalog your bar collection and find great cocktail recipes, all in one tool. New recipes added over time. Export your collection as a CSV through the Tool Manager.
