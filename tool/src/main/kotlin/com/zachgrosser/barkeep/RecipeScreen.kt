@@ -147,8 +147,9 @@ internal fun RecipeContent(
     dial: Flow<Int>? = null,
 ) {
     val bookmarked = recipe.key in bar.bookmarks
+    val fitsBar = recipe.name.length <= TITLE_LENGTH
     BarPage(
-        title = recipe.name,
+        title = if (fitsBar) recipe.name else recipe.section,
         onBack = onBack,
         rightButton = LightBarButton.Icon(
             painter = bookmarkPainter(filled = bookmarked),
@@ -158,6 +159,7 @@ internal fun RecipeContent(
         bottomBar = { UnitsBar(units, onUnits) },
         dial = dial,
     ) {
+        if (!fitsBar) Summary(recipe.name)
         recipe.lines(units).forEach { (ingredient, line) ->
             val fits = book.bottlesFor(ingredient, bar.bottles.filter { it.inStock })
             val (name, amount) = columns(line)

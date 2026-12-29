@@ -98,7 +98,7 @@ class BottleScreen(sealedActivity: SealedLightActivity, private val id: String) 
 }
 
 // Longer names don't fit in the top bar.
-private const val TITLE_LENGTH = 24
+const val TITLE_LENGTH = 24
 
 @Composable
 internal fun BottleContent(

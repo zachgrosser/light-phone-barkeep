@@ -1,11 +1,11 @@
 Name,Category,Parts,Imperial,Metric,Instructions,Substitutions,Background,Glass,Ice,Garnish,Tags,Source,Added
-Daiquiri,Rum,"3 parts white rum
+Daiquiri: Classic,Rum,"3 parts white rum
 2 parts lime juice
 1 part simple syrup","2 oz white rum
 1 oz lime juice
-3/4 oz simple syrup","60 ml white rum
+½ oz simple syrup","60 ml white rum
 30 ml lime juice
-20 ml simple syrup","Shake with ice and strain
+15 ml simple syrup","Shake with ice and strain
 Garnish with lime","Different rums can work great here too, like gold rum",Created by Jennings Stockton Cox Jr. while working as an engineer in Cuba.,,,,,,2026-12-28
 Negroni,Gin,"1 part gin
 1 part Campari
@@ -17,13 +17,13 @@ Negroni,Gin,"1 part gin
 Garnish with an orange peel","Campari is an Italian bitter, any other bitter works great here too.",,,,,,,2026-12-28
 Old Fashioned: Classic,Whisky,"1 part bourbon or rye
 1 sugar cube
-2 dashes Angostura bitters","2 oz bourbon or rye
+2 dashes Angostura bitters","2½ oz bourbon or rye
 1 sugar cube
-2 dashes Angostura bitters","60 ml bourbon or rye
+2 dashes Angostura bitters","75 ml bourbon or rye
 1 sugar cube
 2 dashes Angostura bitters","Stir with ice
 Strain over a large ice cube
-Garnish with an orange peel",,"In the late 1800s, as cocktails became more complex, drinkers accustomed to simpler cocktails began to ask bartenders for something, ""old fashioned,"" like the pre-1850s drinks they were used to.",,,,,,2026-12-28
+Garnish with an orange peel","Alternative garnishes include an orange slice with lemon peel and a maraschino cherry and club soda, or muddling the orange, lemon, and cherry at the bottom of the glass with sugar and bitters then topping with whiskey","In the late 1800s, as cocktails became more complex, drinkers accustomed to simpler cocktails began to ask bartenders for something, ""old fashioned,"" like the pre-1850s drinks they were used to.",,,,,,2026-12-28
 Gin & Tonic,Gin,"1 part gin
 2 parts tonic","2 oz gin
 4 oz tonic","50 ml gin
@@ -38,9 +38,9 @@ Bellini,Sparkling,"1 part white peach purée
 Garnish with a peach slice",,Created at Harry's Bar in Venice in the 1940s. This drink honors Renaissance painter Giovanni Bellini.,,,,,,2026-12-29
 French 75,Sparkling,"1 part gin
 0.5 part fresh lemon juice
-1 tsp sugar
+5 ml sugar
 5 parts brut champagne","1 oz gin
-1/2 oz fresh lemon juice
+½ oz fresh lemon juice
 1 tsp sugar
 5 oz brut champagne","30 ml gin
 15 ml fresh lemon juice
@@ -50,34 +50,34 @@ Strain, then top with champagne
 Garnish with orange peel",,,,,,,,2026-12-29
 Martini: Classic,Gin,"4 parts gin
 1 part dry vermouth","2 oz gin
-1/2 oz dry vermouth","60 ml gin
+½ oz dry vermouth","60 ml gin
 15 ml dry vermouth","Stir with ice
 Strain into a very chilled glass
 Garnish with lemon twist or green olive",,,,,,,,2026-12-29
 Martini: Dry,Gin,"8 parts gin
 1 part dry vermouth","2 oz gin
-1/4 oz dry vermouth","60 ml gin
+¼ oz dry vermouth","60 ml gin
 7.5 ml dry vermouth","Stir with ice
 Strain into a very chilled glass
 Garnish with lemon twist",,,,,,,,2026-12-29
 Martini: Dirty,Gin,"4 parts gin
 1 part extra dry vermouth
 1 part olive brine","2 oz gin
-1/2 oz extra dry vermouth
-1/2 oz olive brine","60 ml gin
+½ oz extra dry vermouth
+½ oz olive brine","60 ml gin
 15 ml extra dry vermouth
 15 ml olive brine","Stir with ice
 Strain into a very chilled glass
 Garnish with three olives",,,,,,,,2026-12-29
 Martini: Extra Dry,Gin,"30 parts gin
 1 part dry vermouth","2 oz gin
-1/2 tsp dry vermouth","60 ml gin
+½ tsp dry vermouth","60 ml gin
 2 ml dry vermouth","Stir with ice
 Strain into a very chilled glass
 Garnish with lemon twist or green olive",Coat inside of chilled glass with vermouth then remove,,,,,,,2026-12-29
 Martini: Gibson,Gin,"8 parts gin
 1 part dry vermouth","2 oz gin
-1/4 oz dry vermouth","60 ml gin
+¼ oz dry vermouth","60 ml gin
 7.5 ml dry vermouth","Stir with ice
 Strain into a very chilled glass
 Garnish with pearl onion",,,,,,,,2026-12-29
@@ -87,12 +87,12 @@ Singapore Sling,Gin,"2 parts gin
 1 part Cointreau
 1.25 parts fresh orange juice
 1 part fresh lime juice
-2.5 parts club soda","1 1/2 oz gin
-3/4 oz cherry brandy
-3/4 oz Bénédictine
-3/4 oz Cointreau
+2.5 parts club soda","1½ oz gin
+¾ oz cherry brandy
+¾ oz Bénédictine
+¾ oz Cointreau
 1 oz fresh orange juice
-3/4 oz fresh lime juice
+¾ oz fresh lime juice
 2 oz club soda","45 ml gin
 20 ml cherry brandy
 20 ml Bénédictine
@@ -102,3 +102,395 @@ Singapore Sling,Gin,"2 parts gin
 60 ml club soda","Shake everything but the club soda
 Strain over ice and top with club soda
 Garnish with pineapple wedge, orange slice, and Maraschino cherry",,"Created by Ngiam Tong Boon at the Raffles Hotel, Singapore in 1915",,,,,,2026-12-29
+B-52,Shot,"1 part Kahlúa (coffee liqueur)
+1 part Baileys Original Irish Cream
+1 part Grand Marnier (triple sec)","½ oz Kahlúa (coffee liqueur)
+½ oz Baileys Original Irish Cream
+½ oz Grand Marnier (triple sec)","15 ml Kahlúa (coffee liqueur)
+15 ml Baileys Original Irish Cream
+15 ml Grand Marnier (triple sec)",Layer in order in a shot glass,,,,,,,,2026-12-29
+Baby Guinness,Shot,"3 parts coffee liqueur (such as Kahlúa or Tia Maria)
+1 part Irish cream liqueur (such as Baileys)","1½ oz coffee liqueur (such as Kahlúa or Tia Maria)
+½ oz Irish cream liqueur (such as Baileys)","45 ml coffee liqueur (such as Kahlúa or Tia Maria)
+15 ml Irish cream liqueur (such as Baileys)","Layer in a shot glass, using the back of a bar spoon to float the Irish cream on top",,,,,,,,2026-12-29
+Daiquiri: Frozen,Rum,"2 parts white rum
+0.75 part lime juice
+0.5 part simple syrup
+1 dash of maraschino liqueur","2 oz white rum
+¾ oz lime juice
+½ oz simple syrup
+1 dash of maraschino liqueur","60 ml white rum
+22.5 ml lime juice
+15 ml simple syrup
+1 dash of maraschino liqueur","Combine in a blender with ice
+Serve with a straw",,,,,,,,2026-12-29
+Daiquiri: Frozen Strawberry,Rum,"2 parts white rum
+0.75 part lime juice
+0.5 part simple syrup
+0.25 part crème de framboise
+1 dash of maraschino liqueur","2 oz white rum
+¾ oz lime juice
+½ oz simple syrup
+¼ oz crème de framboise
+1 dash of maraschino liqueur","60 ml white rum
+22.5 ml lime juice
+15 ml simple syrup
+7.5 ml crème de framboise
+1 dash of maraschino liqueur","Combine in a blender with ice and three sliced strawberries
+Serve with a straw and strawberry garnish",,,,,,,,2026-12-29
+Havana Sidecar,Rum,"2 parts gold rum
+1 part Cointreau
+1 part fresh lemon juice","1½ oz gold rum
+¾ oz Cointreau
+¾ oz fresh lemon juice","45 ml gold rum
+22.5 ml Cointreau
+22.5 ml fresh lemon juice",Shake with ice and strain,,,,,,,,2026-12-29
+Margarita: Classic,Tequila,"1.5 parts blanco tequila
+1 part fresh lime juice
+0.75 part Cointreau (triple sec)","1½ oz blanco tequila
+1 oz fresh lime juice
+¾ oz Cointreau (triple sec)","45 ml blanco tequila
+30 ml fresh lime juice
+22.5 ml Cointreau (triple sec)","Run a lime wedge along the rim of the glass or dip in agave syrup for a sweeter Margarita
+Rim glass with salt
+Shake ingredients with ice and strain
+Garnish with a lime wedge",Try reposado tequila for a warmer note,,,,,,,2026-12-29
+Margarita: Spicy,Tequila,"1.5 parts blanco tequila
+1 part fresh lime juice
+0.75 part Cointreau (triple sec)","1½ oz blanco tequila
+1 oz fresh lime juice
+¾ oz Cointreau (triple sec)","45 ml blanco tequila
+30 ml fresh lime juice
+22.5 ml Cointreau (triple sec)","Run a lime wedge along the rim of the glass or dip in agave syrup for a sweet note
+Rim glass with Tajín seasoning
+Shake ingredients with ice and strain
+Garnish with a lime wedge and jalapeño slice",Incorporate a spicy liqueur and spiced bitters for more heat,,,,,,,2026-12-29
+Margarita: Cadillac,Tequila,"2 parts reposado tequila
+1 part fresh lime juice
+1 part Grand Marnier (triple sec)","2 oz reposado tequila
+1 oz fresh lime juice
+1 oz Grand Marnier (triple sec)","60 ml reposado tequila
+30 ml fresh lime juice
+30 ml Grand Marnier (triple sec)","Shake ingredients with ice and strain
+Garnish with a lime spiral",,,,,,,,2026-12-29
+Manhattan,Whisky,"2 parts rye whiskey
+0.75 part sweet vermouth
+2 dashes Angostura bitters","2 oz rye whiskey
+¾ oz sweet vermouth
+2 dashes Angostura bitters","60 ml rye whiskey
+22.5 ml sweet vermouth
+2 dashes Angostura bitters","Stir with ice
+Strain into a chilled coupe glass
+Garnish with a maraschino cherry",Bourbon or blended Canadian whisky can be used instead of rye for a sweeter profile.,"Originated in New York City in the 1870s, famously linked to the Manhattan Club.",,,,,,2026-12-29
+Mojito,Rum,"4 parts white rum
+2 parts fresh lime juice
+1 part simple syrup
+6–8 mint leaves
+4 parts club soda","2 oz white rum
+1 oz fresh lime juice
+½ oz simple syrup
+6–8 mint leaves
+2 oz club soda","60 ml white rum
+30 ml fresh lime juice
+15 ml simple syrup
+6–8 mint leaves
+60 ml club soda","Gently muddle mint leaves with lime juice and simple syrup in a tall glass
+Add rum and fill with ice
+Top with club soda, stir gently, and garnish with a mint sprig","Use dark rum for a richer flavor, or replace simple syrup with raw cane sugar.",A traditional Cuban highball popularized in Havana and famously favored by Ernest Hemingway.,,,,,,2026-12-29
+Bloody Mary,Vodka,"1 part vodka
+2 parts tomato juice
+0.25 part lemon juice
+0.125 part horseradish
+3 dashes Tabasco sauce
+3 dashes Worcestershire sauce","2 oz vodka
+4 oz tomato juice
+½ oz lemon juice
+¼ oz horseradish
+3 dashes Tabasco sauce
+3 dashes Worcestershire sauce","60 ml vodka
+120 ml tomato juice
+15 ml lemon juice
+7.5 ml horseradish
+3 dashes Tabasco sauce
+3 dashes Worcestershire sauce","Shake with ice and strain into an ice-filled highball glass
+Squeeze a lemon wedge over the drink and drop in
+Garnish with celery",Offer with black pepper and additional Tabasco sauce. Get creative with additional garnishes like olives and bacon.,,,,,,,2026-12-29
+Penicillin,Whisky,"2 parts blended Scotch whisky
+0.25 part Lagavulin 16y whisky
+0.75 part fresh lemon juice
+0.75 part honey syrup
+3 slices fresh ginger","2 oz blended Scotch whisky
+¼ oz Lagavulin 16y whisky
+¾ oz fresh lemon juice
+¾ oz honey syrup
+3 slices fresh ginger","60 ml blended Scotch whisky
+7.5 ml Lagavulin 16y whisky
+22.5 ml fresh lemon juice
+22.5 ml honey syrup
+3 slices fresh ginger","Muddle fresh ginger in a shaker
+Add blended Scotch, lemon juice, and honey syrup with ice and shake
+Strain into a chilled old fashioned glass over fresh ice
+Float the Lagavulin whisky on top
+Garnish with slices of fresh ginger","Any peated Islay single malt (such as Laphroaig or Ardbeg) can be used for the float, or substitute ginger syrup for honey syrup and fresh ginger.",Created by Sam Ross at Milk & Honey in New York City,,,,,,2026-12-29
+Mint Julep,Whisky,"1 part Kentucky bourbon
+5 ml simple syrup
+6 sprigs mint","4 oz Kentucky bourbon
+1 tsp simple syrup
+6 sprigs mint","120 ml Kentucky bourbon
+5 ml simple syrup
+6 sprigs mint","Stir in an ice-filled glass
+Garnish with mint and serve with a straw","Muddle mint leaves with simple syrup first, then add ice and ingredients to glass and stir.
+An additional variation is to include a splash of water or club soda.",,,,,,,2026-12-29
+Sazerac: Classic,Cognac,"1 part cognac
+5 ml Pernod
+4 dashes Peychaud's bitters","2 oz cognac
+1 tsp Pernod
+4 dashes Peychaud's bitters","60 ml cognac
+5 ml Pernod
+4 dashes Peychaud's bitters","Coat a chilled glass with Pernod, discard the extra
+Shake cognac and bitters with ice
+Garnish with lemon twist",Bourbon or rye,,,,,,,2026-12-29
+Sazerac: New Orleans,Cognac,"4 parts bourbon
+1 part lemon juice
+0.5 part Pernod
+1 cube sugar
+2 dashes bitters","2 oz bourbon
+½ oz lemon juice
+¼ oz Pernod
+1 cube sugar
+2 dashes bitters","60 ml bourbon
+15 ml lemon juice
+7.5 ml Pernod
+1 cube sugar
+2 dashes bitters","Add bitters to sugar cube in serving glass
+Top with ice and ingredients then stir
+Garnish with lemon twist",Swap Pernod with a few drops of absinthe,"Also called a New Orleans Cocktail, originally made with absinthe",,,,,,2026-12-29
+Whiskey Sour,Whisky,"4 parts bourbon
+1.5 parts fresh lemon juice
+1 part simple syrup
+1 part egg white (optional)","2 oz bourbon
+¾ oz fresh lemon juice
+½ oz simple syrup
+½ oz egg white (optional)","60 ml bourbon
+22.5 ml fresh lemon juice
+15 ml simple syrup
+15 ml egg white (optional)","Dry shake all ingredients without ice
+Add ice and shake vigorously until chilled
+Strain into a rocks glass over fresh ice
+Garnish with a lemon wheel and maraschino cherry","Omit egg white for a lighter drink, or use rye whiskey for a spicier profile.","First documented in Jerry Thomas's 1862 bartender guide, though sailors drank citrus-and-spirit mixes long before.",,,,,,2026-12-29
+Cosmopolitan,Vodka,"3 parts citrus vodka
+2 parts cranberry juice
+1 part Cointreau (triple sec)
+1 part fresh lime juice","1½ oz citrus vodka
+1 oz cranberry juice
+½ oz Cointreau (triple sec)
+½ oz fresh lime juice","45 ml citrus vodka
+30 ml cranberry juice
+15 ml Cointreau (triple sec)
+15 ml fresh lime juice","Shake all ingredients with ice until well chilled
+Strain into a chilled cocktail glass
+Garnish with a flamed orange peel or lime wheel",Use plain vodka with an extra squeeze of lemon if citrus vodka is unavailable.,Popularized in New York City in the late 1980s by bartender Toby Cecchini.,,,,,,2026-12-29
+Mai Tai,Rum,"2 parts aged Jamaican rum
+2 parts Martinique rhum agricole
+1.5 parts fresh lime juice
+1 part orange curaçao
+1 part orgeat syrup","1 oz aged Jamaican rum
+1 oz Martinique rhum agricole
+¾ oz fresh lime juice
+½ oz orange curaçao
+½ oz orgeat syrup","30 ml aged Jamaican rum
+30 ml Martinique rhum agricole
+22.5 ml fresh lime juice
+15 ml orange curaçao
+15 ml orgeat syrup","Shake all ingredients with crushed ice
+Pour unstrained into a double rocks glass
+Garnish with a spent lime shell and a fresh mint sprig",Use a blend of dark and gold rum if rhum agricole is hard to find.,"Created in 1944 by Victor Bergeron at Trader Vic's in Oakland, California.",,,,,,2026-12-29
+Moscow Mule,Vodka,"8 parts ginger beer
+4 parts vodka
+1 part fresh lime juice","4 oz ginger beer
+2 oz vodka
+½ oz fresh lime juice","120 ml ginger beer
+60 ml vodka
+15 ml fresh lime juice","Fill a copper mug or highball glass with ice
+Add vodka and lime juice, then top with ginger beer
+Stir gently and garnish with a lime wedge","Swap vodka for bourbon for a Kentucky Mule, or tequila for a Mexican Mule.",Invented in 1941 in Los Angeles by John G. Martin and Jack Morgan to promote vodka and ginger beer.,,,,,,2026-12-29
+Aperol Spritz,Sparkling,"3 parts prosecco
+2 parts Aperol
+1 part soda water","3 oz prosecco
+2 oz Aperol
+1 oz soda water","90 ml prosecco
+60 ml Aperol
+30 ml soda water","Fill a large wine glass with ice
+Pour in prosecco, followed by Aperol and soda water
+Stir gently once and garnish with an orange slice","Use Campari instead of Aperol for a drier, more bitter spritz.",Born in northern Italy's Veneto region in the 1950s as a low-ABV aperitivo.,,,,,,2026-12-29
+Espresso Martini,Vodka,"5 parts vodka
+3 parts coffee liqueur (such as Kahlúa)
+3 parts freshly brewed espresso
+1 part simple syrup","1¾ oz vodka
+1 oz coffee liqueur (such as Kahlúa)
+1 oz freshly brewed espresso
+⅓ oz simple syrup","50 ml vodka
+30 ml coffee liqueur (such as Kahlúa)
+30 ml freshly brewed espresso
+10 ml simple syrup","Shake all ingredients vigorously with ice to build foam
+Double strain into a chilled coupe glass
+Garnish with three whole coffee beans","Swap vodka for reposado tequila or aged rum for a richer, warmer variation.",Created in London in the 1980s by bartender Dick Bradsell.,,,,,,2026-12-29
+Paloma,Tequila,"8 parts grapefruit soda
+4 parts blanco tequila
+1 part fresh lime juice
+1 pinch salt","4 oz grapefruit soda
+2 oz blanco tequila
+½ oz fresh lime juice
+1 pinch salt","120 ml grapefruit soda
+60 ml blanco tequila
+15 ml fresh lime juice
+1 pinch salt","Rim a highball glass with salt and fill with ice
+Add tequila and lime juice, then top with grapefruit soda
+Stir gently and garnish with a grapefruit wedge","Use fresh ruby red grapefruit juice, simple syrup, and club soda in place of grapefruit soda.",A beloved Mexican highball often attributed to Don Javier Delgado Corona of La Capilla in Tequila.,,,,,,2026-12-29
+Tom Collins,Gin,"4 parts London dry gin
+4 parts club soda
+2 parts fresh lemon juice
+1 part simple syrup","2 oz London dry gin
+2 oz club soda
+1 oz fresh lemon juice
+½ oz simple syrup","60 ml London dry gin
+60 ml club soda
+30 ml fresh lemon juice
+15 ml simple syrup","Shake gin, lemon juice, and simple syrup with ice
+Strain into a tall Collins glass filled with fresh ice
+Top with club soda and garnish with a lemon wheel and cherry","Old Tom gin yields a slightly sweeter, rounder classic profile.","Named after the 1874 ""Tom Collins"" hoax in New York and published by Jerry Thomas in 1876.",,,,,,2026-12-29
+Boulevardier,Whisky,"1.5 parts bourbon or rye
+1 part Campari
+1 part sweet vermouth","1½ oz bourbon or rye
+1 oz Campari
+1 oz sweet vermouth","45 ml bourbon or rye
+30 ml Campari
+30 ml sweet vermouth","Stir all ingredients with ice until well chilled
+Strain into a rocks glass over a large ice cube
+Garnish with an orange peel",Use equal parts (1:1:1) for a more Campari-forward balance like a Negroni.,"Created in 1920s Paris for Erskine Gwynne, publisher of the Boulevardier magazine.",,,,,,2026-12-29
+Piña Colada,Rum,"4 parts white rum
+6 parts pineapple juice
+3 parts cream of coconut
+1 part fresh lime juice","2 oz white rum
+3 oz pineapple juice
+1½ oz cream of coconut
+½ oz fresh lime juice","60 ml white rum
+90 ml pineapple juice
+45 ml cream of coconut
+15 ml fresh lime juice","Blend all ingredients with crushed ice until smooth
+Pour into a hurricane or chilled tall glass
+Garnish with a pineapple wedge and maraschino cherry","Float 15 ml (½ oz) dark rum on top for extra depth, or omit lime for a sweeter version.","Created in San Juan, Puerto Rico in the 1950s and named the island's official drink in 1978.",,,,,,2026-12-29
+Mamie Taylor,Whisky,"2 parts blended Scotch whisky
+0.5 part fresh lime juice
+5 parts ginger ale","2 oz blended Scotch whisky
+½ oz fresh lime juice
+5 oz ginger ale","60 ml blended Scotch whisky
+15 ml fresh lime juice
+150 ml ginger ale","Add lime juice and Scotch to an ice-filled glass
+Top with ginger ale and lemon slice",Ginger beer is a great substitution here too,"Bartenders and chefs used to more commonly name new creations after celebrities and popular figures of their time. Mayme Taylor was a late 19th-century American opera singer, comic stage performer, and actress. This cocktail comes from the Rochester, New York area.",,,,,,2026-12-29
+Dark 'n' Stormy,Rum,"4 parts dark rum
+8 parts ginger beer
+1 part fresh lime juice","2 oz dark rum
+4 oz ginger beer
+½ oz fresh lime juice","60 ml dark rum
+120 ml ginger beer
+15 ml fresh lime juice","Fill a tall highball glass with ice
+Pour in ginger beer and fresh lime juice
+Float dark rum gently on top
+Garnish with a lime wedge","Use spiced rum for extra warmth, or stir the rum in before serving for a uniform flavor.","Created in Bermuda after World War I, traditionally made with Goslings Black Seal rum and ginger beer.",,,,,,2026-12-29
+Gimlet,Gin,"4 parts gin
+1.5 parts fresh lime juice
+1.5 parts simple syrup","2 oz gin
+¾ oz fresh lime juice
+¾ oz simple syrup","60 ml gin
+22.5 ml fresh lime juice
+22.5 ml simple syrup","Shake all ingredients with ice until well chilled
+Double strain into a chilled coupe glass
+Garnish with a lime wheel","Swap gin for vodka for a Vodka Gimlet, or replace fresh lime juice and simple syrup with lime cordial.","Popularized in the late 19th century, often linked to British Royal Navy Surgeon Rear Admiral Sir Thomas Gimlette.",,,,,,2026-12-29
+White Russian,Vodka,"2 parts vodka
+1 part coffee liqueur (such as Kahlúa)
+1 part heavy cream","2 oz vodka
+1 oz coffee liqueur (such as Kahlúa)
+1 oz heavy cream","60 ml vodka
+30 ml coffee liqueur (such as Kahlúa)
+30 ml heavy cream","Fill an old fashioned glass with ice
+Add vodka and coffee liqueur and stir gently
+Float heavy cream on top by pouring over the back of a spoon","Using oat milk instead can help if you'd like to drink several in an evening.
+Adding Baileys Irish Cream, orange Angostura bitters, chocolate bitters, and a splash of triple sec can add depth.",Emerged in the 1960s as a creamy spin on the Black Russian and gained cult fame from the 1998 film The Big Lebowski.,,,,,,2026-12-29
+Tequila Sunrise,Tequila,"4 parts blanco tequila
+8 parts fresh orange juice
+1 part grenadine","2 oz blanco tequila
+4 oz fresh orange juice
+½ oz grenadine","60 ml blanco tequila
+120 ml fresh orange juice
+15 ml grenadine","Fill a highball glass with ice
+Add tequila and orange juice, then stir
+Slowly pour grenadine down the inside of the glass so it settles at the bottom
+Garnish with an orange slice and maraschino cherry","Use reposado tequila for deeper agave notes, or substitute blood orange juice for a richer color.","Modernized in the early 1970s by bartenders Bobby Lozoff and Billy Rice at the Trident in Sausalito, California.",,,,,,2026-12-29
+Amaretto Sour,Liqueur,"3 parts amaretto
+2 parts fresh lemon juice
+1.5 parts cask-strength bourbon
+1 part simple syrup
+1 part egg white (optional)","1½ oz amaretto
+1 oz fresh lemon juice
+¾ oz cask-strength bourbon
+½ oz simple syrup
+½ oz egg white (optional)","45 ml amaretto
+30 ml fresh lemon juice
+22.5 ml cask-strength bourbon
+15 ml simple syrup
+15 ml egg white (optional)","Dry shake all ingredients without ice
+Add ice and shake vigorously until well chilled
+Strain into a rocks glass over fresh ice
+Garnish with a lemon peel and maraschino cherry","Omit bourbon for a sweeter, lower-ABV version, or use aquafaba instead of egg white.",A 1970s classic elevated in 2012 by bartender Jeffrey Morgenthaler with the addition of high-proof bourbon.,,,,,,2026-12-29
+Aviation,Gin,"8 parts gin
+3 parts fresh lemon juice
+2 parts maraschino liqueur
+1 part crème de violette","2 oz gin
+¾ oz fresh lemon juice
+½ oz maraschino liqueur
+¼ oz crème de violette","60 ml gin
+22.5 ml fresh lemon juice
+15 ml maraschino liqueur
+7.5 ml crème de violette","Shake all ingredients with ice until well chilled
+Double strain into a chilled coupe glass
+Garnish with a maraschino cherry",Use crème Yvette in place of crème de violette for a slightly fruitier floral note.,"Created in the early 1900s by Hugo Ensslin at the Hotel Wallick in New York City, named for its pale sky-blue hue.",,,,,,2026-12-29
+Mimosa,Sparkling,"1 part brut champagne
+1 part fresh orange juice","2½ oz brut champagne
+2½ oz fresh orange juice","75 ml brut champagne
+75 ml fresh orange juice","Pour chilled champagne into a flute glass
+Top gently with fresh orange juice
+Garnish with an orange twist","Use prosecco or cava instead of champagne, or swap orange juice for grapefruit or blood orange juice.","Often attributed to Frank Meier at the Hôtel Ritz Paris in 1925, named after the yellow mimosa flower.",,,,,,2026-12-29
+Caipirinha,Cachaça,"4 parts cachaça
+1 lime, cut into wedges
+1 part simple syrup (or 2 tsp raw sugar)","2 oz cachaça
+1 lime, cut into wedges
+½ oz simple syrup (or 2 tsp raw sugar)","60 ml cachaça
+1 lime, cut into wedges
+15 ml simple syrup (or 2 tsp raw sugar)","Muddle lime wedges and sugar or simple syrup firmly in a rocks glass
+Add cachaça and fill the glass with ice
+Stir well and serve without straining","Replace cachaça with vodka for a Caipiroska, or with white rum for a Caipiríssima.","Brazil's national cocktail, originating in São Paulo in the early 20th century as a sugarcane-spirit refresher.",,,,,,2026-12-29
+Paper Plane,Whisky,"1 part bourbon
+1 part Aperol
+1 part Amaro Nonino
+1 part fresh lemon juice","¾ oz bourbon
+¾ oz Aperol
+¾ oz Amaro Nonino
+¾ oz fresh lemon juice","22.5 ml bourbon
+22.5 ml Aperol
+22.5 ml Amaro Nonino
+22.5 ml fresh lemon juice","Shake all ingredients with ice until well chilled
+Double strain into a chilled coupe glass
+Serve without garnish or clip a small paper plane to the rim",Substitute Amaro Montenegro or Averna if Amaro Nonino is unavailable.,"Created in 2008 by Sam Ross in Chicago for The Violet Hour, named after the M.I.A. song.",,,,,,2026-12-29
+Irish Coffee,Whisky,"3 parts Irish whiskey
+8 parts hot brewed coffee
+2 parts lightly whipped heavy cream
+1 part brown sugar syrup","1½ oz Irish whiskey
+4 oz hot brewed coffee
+1 oz lightly whipped heavy cream
+½ oz brown sugar syrup","45 ml Irish whiskey
+120 ml hot brewed coffee
+30 ml lightly whipped heavy cream
+15 ml brown sugar syrup","Warm a heat-proof glass mug with hot water and discard
+Add brown sugar syrup, Irish whiskey, and hot coffee, then stir
+Float lightly whipped cream over the back of a spoon without stirring","Use demerara sugar instead of brown sugar syrup, or grate nutmeg lightly over the cream.",Invented in the 1940s by Joe Sheridan at Foynes Airbase in Ireland to warm weary transatlantic passengers.,,,,,,2026-12-29

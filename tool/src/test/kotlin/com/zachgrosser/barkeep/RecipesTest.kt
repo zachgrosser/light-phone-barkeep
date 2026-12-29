@@ -218,7 +218,7 @@ class RecipesTest {
 
     @Test
     fun aBottleListsItsCocktails() {
-        assertEquals(listOf("Negroni"), real.recipesWith(bottle("Campari", Category.Liqueur, "Amaro")).map { it.name })
+        assertEquals(listOf("Boulevardier", "Negroni"), real.recipesWith(bottle("Campari", Category.Liqueur, "Amaro")).map { it.name })
     }
 
     // Searching
@@ -238,6 +238,29 @@ class RecipesTest {
         val recipes = RecipeBook.parseRecipes("Name,Category,Imperial\nKir,Wine,5 oz white wine\nBellini,Sparkling,5 oz prosecco\nMartini,Gin,2 oz gin\nPimm's Cup,Other,2 oz Pimm's")
         assertEquals(Category.Wine, recipes.first { it.name == "Bellini" }.category)
         assertEquals(listOf("Gin", "Sparkling", "Wine", "Other"), sortRecipes(recipes, RecipeSort.Category, emptySet(), emptyMap(), 1).map { it.title })
+    }
+
+    @Test
+    fun recipesHaveHeadingsOfTheirOwn() {
+        val titles = sortRecipes(real.recipes, RecipeSort.Category, emptySet(), emptyMap(), 1).map { it.title }
+        assertEquals(listOf("Cachaça", "Cognac", "Gin", "Liqueur", "Rum", "Shot", "Sparkling", "Tequila", "Vodka", "Whisky"), titles)
+        assertTrue(real.recipes.all { it.section in RECIPE_HEADINGS || it.section in Category.Wine.styles })
+        // One the owner writes ends up next to those.
+        fun section(line: String) = real.read(OwnRecipe("1", "Mine", ingredients = line)).section
+        assertEquals(listOf("Tequila", "Mezcal", "Cognac", "Cachaça", "Liqueur"), listOf("2 oz reposado tequila", "2 oz mezcal", "2 oz cognac", "60 ml cachaca", "1 oz amaretto").map(::section))
+    }
+
+    @Test
+    fun namedBottlesAreNotJustAnyBottle() {
+        fun fits(line: String, bottle: Bottle) = real.bottlesFor(Ingredient.parse(line), listOf(bottle)).isNotEmpty()
+        assertFalse(fits("22.5 ml Amaro Nonino", bottle("Campari", Category.Liqueur, "Amaro")))
+        assertTrue(fits("22.5 ml Amaro Nonino", bottle("Averna", Category.Liqueur, "Amaro")))
+        assertFalse(fits("7.5 ml Lagavulin 16y whisky", bottle("Buffalo Trace", Category.Whiskey, "Bourbon")))
+        assertTrue(fits("7.5 ml Lagavulin 16y whisky", bottle("Ardbeg 10", Category.Whiskey, "Single Malt Scotch").copy(region = "Islay")))
+        assertFalse(fits("60 ml bourbon", bottle("Glenfiddich 14 Bourbon Barrel Reserve", Category.Whiskey, "Single Malt Scotch")))
+        assertFalse(fits("2 dashes Angostura bitters", bottle("Angostura Orange Bitters", Category.Bitters, "Orange")))
+        assertTrue(fits("60 ml cachaça", bottle("Leblon", Category.Rum, "Cachaça")))
+        assertTrue(fits("7.5 ml crème de framboise", bottle("Chambord", Category.Liqueur, "Fruit")))
     }
 
     @Test

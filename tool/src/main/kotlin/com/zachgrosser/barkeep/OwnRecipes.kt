@@ -38,8 +38,9 @@ fun unitsOf(lines: List<String>): Units = when (lines.firstNotNullOfOrNull { Ing
 fun RecipeBook.read(own: OwnRecipe): Recipe {
     val lines = ingredientLines(own.ingredients)
     // The first bottle in it, which is usually what it's built on.
-    val base = lines.map(Ingredient::parse).firstNotNullOfOrNull { i -> kindsOf(i).firstNotNullOfOrNull { it.bottles.firstOrNull() } }
-    val (category, section) = heading(own.heading) ?: (base ?: Category.Other).let { it to it.title }
+    val base = lines.map(Ingredient::parse).firstNotNullOfOrNull { i -> kindsOf(i).firstOrNull { it.bottles.isNotEmpty() } }
+    val narrower = HEADINGS.keys.firstOrNull { h -> base != null && Fuzzy.plain(h) in Fuzzy.tokens(base.name) }
+    val (category, section) = heading(own.heading) ?: heading(narrower.orEmpty()) ?: (base?.bottles?.first() ?: Category.Other).let { it to it.heading }
     return Recipe(
         name = own.name,
         category = category,
@@ -53,7 +54,21 @@ fun RecipeBook.read(own: OwnRecipe): Recipe {
 
 fun RecipeBook.with(own: List<OwnRecipe>) = if (own.isEmpty()) this else RecipeBook(recipes + own.map(::read), kinds)
 
-// A category, or a style of wine, which gets its own heading in the list.
+// Recipes are listed by category too, but a few drinks are better known by something narrower.
+private val HEADINGS = mapOf(
+    "Cachaça" to Category.Rum,
+    "Cognac" to Category.Brandy,
+    "Shot" to Category.Other,
+    "Tequila" to Category.Mezcal,
+)
+
+// One drink is a liqueur, a shelf of them is Liqueurs.
+private val Category.heading: String get() = if (this == Category.Liqueur) "Liqueur" else title
+
+val RECIPE_HEADINGS: List<String> = Category.entries.map { it.heading } + HEADINGS.keys
+
+// A category or one of the above, or a style of wine, which also gets its own.
 fun heading(text: String): Pair<Category, String>? =
-    Category.parse(text)?.let { it to it.title }
+    HEADINGS.entries.firstOrNull { Fuzzy.plain(it.key) == Fuzzy.plain(text.trim()) }?.let { it.value to it.key }
+        ?: Category.parse(text)?.let { it to it.heading }
         ?: Category.Wine.styles.firstOrNull { it.equals(text.trim(), ignoreCase = true) }?.let { Category.Wine to it }

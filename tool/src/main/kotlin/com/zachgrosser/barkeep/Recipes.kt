@@ -52,7 +52,7 @@ data class Kind(
     fun fits(bottle: Bottle): Boolean {
         if (bottle.category !in bottles) return false
         if (matches.isEmpty()) return true
-        val words = Fuzzy.tokens("${bottle.name} ${bottle.style} ${bottle.details[TYPE].orEmpty()} ${bottle.producer}").toSet()
+        val words = Fuzzy.tokens("${bottle.name} ${bottle.style} ${bottle.details[TYPE].orEmpty()} ${bottle.producer} ${bottle.region} ${bottle.country}").toSet()
         return matches.any { m -> m.needs.all { it in words } && m.not.none { it in words } }
     }
 }

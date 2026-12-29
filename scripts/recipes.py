@@ -23,10 +23,12 @@ HEADERS = {
     "Ingredients (Metric)": "Metric", "Ingredients (Imperial)": "Imperial",
     "Ingredients (Part)": "Parts", "Ingredients (Parts)": "Parts", "Steps": "Instructions",
 }
-CATEGORIES = ["Whisky", "Rum", "Gin", "Vodka", "Mezcal", "Brandy", "Wine", "Malt", "Liqueurs", "Bitters", "Other"]
-# These get a heading of their own in the recipe list.
+CATEGORIES = ["Whisky", "Rum", "Gin", "Vodka", "Mezcal", "Brandy", "Wine", "Malt", "Liqueur", "Bitters", "Other"]
+# These get a heading of their own in the recipe list, like in HEADINGS in OwnRecipes.kt.
+NARROWER = ["Cachaça", "Cognac", "Shot", "Tequila"]
 WINES = ["Red", "White", "Orange", "Rosé", "Sparkling", "Dessert", "Fortified", "Aromatized"]
-ALSO = {"whiskey": "Whisky", "whisk(e)y": "Whisky", "liqueur": "Liqueurs"}
+ALSO = {"whiskey": "Whisky", "whisk(e)y": "Whisky", "liqueurs": "Liqueur", "cachaca": "Cachaça", "shots": "Shot"}
+GLYPHS = {"½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8"}
 
 
 def key(name):
@@ -40,7 +42,7 @@ AMOUNT = re.compile(r"(\d+ \d+/\d+|\d+/\d+|\d*\.\d+|\d+)\s*(ml|cl|oz|parts?)?\b\
 
 def amount(line):
     """The number a line starts with, its unit and the rest: (60.0, "ml", "white rum")."""
-    match = AMOUNT.match(line.strip())
+    match = AMOUNT.match(re.sub("[½¼¾⅓⅔⅛⅜⅝⅞]", lambda m: f" {GLYPHS[m[0]]}", line).strip())
     if not match:
         return None, "", line
     number = float(sum(fractions.Fraction(piece) for piece in match[1].split()))
@@ -65,15 +67,22 @@ def name_parts(lines):
 
 
 def disagreements(lines):
-    """Columns whose proportions are different drinks. Rounding, like 20 ml for 3/4 oz, is fine."""
+    """Columns that are different drinks. Rounding, like 20 ml for 3/4 oz, is fine."""
     out = []
     names = list(lines)
     for i, first in enumerate(names):
         for second in names[i + 1:]:
             pairs = [(amount(a), amount(b)) for a, b in zip(lines[first], lines[second])]
-            ratios = [a[0] / b[0] for a, b in pairs if a[1] and b[1] and a[0] and b[0]]
+            # 5 ml of syrup next to parts is as much as it says, and not a proportion.
+            fixed = "Parts" in (first, second)
+            ratios = [a[0] / b[0] for a, b in pairs if a[1] and b[1] and a[0] and b[0] and not (fixed and a[1] == b[1])]
             if ratios and max(ratios) / min(ratios) > 1.2:
-                out.append(f"{first} and {second}")
+                out.append(f"{first} and {second} have different proportions")
+    # An ounce is about 30 ml, though some drinks have it as 25.
+    for ml, oz in zip(lines.get("Metric", []), lines.get("Imperial", [])):
+        (many, metric, name), (few, imperial, _) = amount(ml), amount(oz)
+        if (metric, imperial) == ("ml", "oz") and not 24 <= many / few <= 36:
+            out.append(f"{ml} isn't {oz}")
     return out
 
 
@@ -97,13 +106,13 @@ def main():
         name = row.get("Name", "")
         label = name or f"Recipe {number}"
         wanted = row.get("Category", "").lower()
-        category = ALSO.get(wanted) or next((c for c in CATEGORIES + WINES if c.lower() == wanted), None)
+        category = ALSO.get(wanted) or next((c for c in CATEGORIES + NARROWER + WINES if c.lower() == wanted), None)
         if not name:
             problems.append(f"{label}: no name")
         if key(name) in seen:
             problems.append(f"{label}: in the file twice")
         if category is None:
-            problems.append(f"{label}: category “{row.get('Category', '')}” isn't one of {', '.join(CATEGORIES)}, or a wine: {', '.join(WINES)}")
+            problems.append(f"{label}: category “{row.get('Category', '')}” isn't one of {', '.join(CATEGORIES + NARROWER)}, or a wine: {', '.join(WINES)}")
         lines = {units: row[units].split("\n") for units in UNITS if row.get(units)}
         if not lines:
             problems.append(f"{label}: no ingredients in Metric, Imperial or Parts")
@@ -113,7 +122,7 @@ def main():
         elif "Parts" in lines and len(lines) > 1:
             lines["Parts"] = name_parts(lines)
             row["Parts"] = "\n".join(lines["Parts"])
-        warnings += [f"{label}: {pair} have different proportions" for pair in disagreements(lines)]
+        warnings += [f"{label}: {problem}" for problem in disagreements(lines)]
         seen.add(key(name))
         added = row.get("Added") or old.get(key(name), {}).get("Added") or datetime.date.today().isoformat()
         recipes.append({**{c: row.get(c, "") for c in COLUMNS}, "Category": category, "Added": added})

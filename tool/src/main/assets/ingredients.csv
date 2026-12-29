@@ -1,9 +1,9 @@
 Ingredient,Also,Bottle,Matches,Groups
 whiskey,whisky,Whisky,,
-bourbon,bourbon whiskey,Whisky,bourbon,whiskey
+bourbon,bourbon whiskey,Whisky,bourbon -scotch -irish,whiskey
 rye,rye whiskey; rye whisky,Whisky,rye,whiskey
 scotch,scotch whisky; blended scotch,Whisky,scotch,whiskey
-islay scotch,islay whisky; islay single malt; smoky scotch; peated scotch,Whisky,islay; peated; smoky,whiskey
+islay scotch,islay whisky; islay single malt; smoky scotch; peated scotch; lagavulin; laphroaig; ardbeg,Whisky,islay; peated; smoky,whiskey
 irish whiskey,,Whisky,irish,whiskey
 japanese whisky,,Whisky,japanese,whiskey
 tennessee whiskey,,Whisky,tennessee,whiskey
@@ -66,7 +66,8 @@ campari,red bitter,Liqueurs,campari; red bitter,amaro
 aperol,,Liqueurs,aperol,amaro
 cynar,,Liqueurs,cynar,amaro
 fernet branca,fernet,Liqueurs,fernet,amaro
-amaro,amaro nonino; amaro montenegro; averna,Liqueurs,amaro; averna; montenegro; nonino; ramazzotti; meletti,
+amaro nonino,amaro montenegro; montenegro; averna,Liqueurs,nonino; montenegro; averna,amaro
+amaro,,Liqueurs,amaro; averna; montenegro; nonino; ramazzotti; meletti,
 suze,gentian liqueur; salers,Liqueurs,suze; salers; gentian,
 orange liqueur,triple sec; cointreau; curacao; dry curacao; orange curacao; grand marnier,Liqueurs,orange; triple sec; cointreau; curacao; grand marnier,
 blue curacao,,Liqueurs,blue curacao,
@@ -83,7 +84,8 @@ creme de cassis,cassis,Liqueurs,cassis,
 creme de cacao,white creme de cacao; dark creme de cacao; chocolate liqueur,Liqueurs,cacao; chocolate,
 creme de menthe,green creme de menthe; white creme de menthe,Liqueurs,menthe,mint
 creme de violette,violette,Liqueurs,violette,
-creme de mure,blackberry liqueur; chambord; raspberry liqueur,Liqueurs,mure; blackberry; chambord; raspberry,berry
+creme de mure,blackberry liqueur,Liqueurs,mure; blackberry,berry
+creme de framboise,raspberry liqueur; chambord; framboise,Liqueurs,framboise; raspberry; chambord,berry
 peach liqueur,creme de peche; peach schnapps,Liqueurs,peach; peche,
 banana liqueur,creme de banane,Liqueurs,banana; banane,
 allspice dram,pimento dram,Liqueurs,allspice; pimento,
@@ -92,7 +94,7 @@ galliano,,Liqueurs,galliano,
 strega,,Liqueurs,strega,
 limoncello,,Liqueurs,limoncello,
 ginger liqueur,,Liqueurs,ginger; canton,ginger
-angostura bitters,aromatic bitters; bitters; angostura,Bitters,angostura; aromatic,
+angostura bitters,aromatic bitters; bitters; angostura,Bitters,angostura -orange -cocoa; aromatic,
 orange bitters,,Bitters,orange,
 peychauds bitters,peychaud's bitters; peychaud's; creole bitters,Bitters,peychaud; creole,
 chocolate bitters,mole bitters,Bitters,chocolate; mole,
@@ -161,6 +163,7 @@ clove,cloves,,,spice
 orange flower water,orange blossom water,,,
 rose water,,,,
 hot sauce,tabasco,,,spice
+horseradish,,,,spice
 worcestershire,worcestershire sauce,,,
 celery salt,celery,,,
 olive,olive brine; olives,,,

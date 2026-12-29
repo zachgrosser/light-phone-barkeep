@@ -186,7 +186,8 @@ internal fun RecipesContent(
                 detail = if (state.view == RecipeView.OneShort) {
                     "Needs " + book.missing(recipe, state.bar.bottles).joinToString(", ") { it.name }
                 } else {
-                    capitalized(recipe.ingredients.joinToString(", ") { it.name })
+                    // Just the lime, and not that it's cut into wedges.
+                    capitalized(recipe.ingredients.joinToString(", ") { it.name.substringBefore(',') })
                 },
                 onClick = { onRecipe(recipe) },
                 trailing = if (recipe.key in state.bar.bookmarks) {
