@@ -22,7 +22,7 @@ Light builds tools from a public GitHub repo and reviews them before they go in 
 3. Add a screenshot or two from the emulator.
 4. Submit a build with a tag made on `main`:
    ```bash
-   git tag barkeep-v1.0.0 && git push origin barkeep-v1.0.0
+   git tag barkeep-v1.0.1 && git push origin barkeep-v1.0.1
    ```
 5. If the build fails, the dashboard shows why. Once it works, Light reviews it and emails feedback. Questions go to tools@thelightphone.com.
 

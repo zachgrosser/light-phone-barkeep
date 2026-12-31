@@ -11,6 +11,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.InitialScreen
@@ -115,20 +117,25 @@ internal fun HomeContent(state: HomeState, onCollections: () -> Unit, onRecipes:
         ) {
             state.messages.forEach { StatusLine(it) }
             val tile = Modifier.weight(1f)
-            Tile("Collections", state.bottles?.let(::bottles).orEmpty(), onCollections, tile)
-            Tile("Recipes", state.recipes?.let(::cocktails).orEmpty(), onRecipes, tile)
+            Tile("Collections", state.bottles?.let(::bottles).orEmpty(), COLLECTION_ART, onCollections, tile)
+            Tile("Recipes", state.recipes?.let(::cocktails).orEmpty(), RECIPE_ART, onRecipes, tile)
         }
     }
 }
 
 fun cocktails(n: Int) = if (n == 1) "1 cocktail" else "$n cocktails"
 
+private const val ROOMY = 320
+
 @Composable
-private fun Tile(title: String, detail: String, onClick: () -> Unit, modifier: Modifier) {
+private fun Tile(title: String, detail: String, art: TileArt, onClick: () -> Unit, modifier: Modifier) {
+    val color = LightThemeTokens.colors.content
+    // The Light Flip's screen is too narrow for more than the words.
+    val roomy = LocalConfiguration.current.screenWidthDp >= ROOMY
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .border(1.dp, LightThemeTokens.colors.content)
+            .then(if (roomy) Modifier.border(1.dp, color).drawBehind { drawArt(art, color.copy(alpha = 0.3f)) } else Modifier)
             .lightClickable(onClick = onClick),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
